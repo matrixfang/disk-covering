@@ -1,6 +1,23 @@
 # 引用与数据来源
 
-## 直接使用的数据
+## 历史文献
+
+Gábor Fejes Tóth (2005). [*Thinnest Covering of a Circle by Eight, Nine, or Ten Congruent Circles*](https://library.slmath.org/books/Book52/files/18fejes.pdf). In *Combinatorial and Computational Geometry*, MSRI Publications 52, pp. 361–376。第 361 页回顾五圆游戏、Neville 1915 年的猜想、Bezdek 对五圆与六圆的工作，以及 Melissen 和 Schuur 给出的十一圆反例。这里的历史叙述依据该文引言，游戏是五圆问题的一条历史线索。
+
+论文把小圆盘半径固定为 1，求能覆盖的最大目标半径，记为 $R_n$。将整幅图按 $1/R_n$ 缩放，就得到本仓库的单位目标圆盘，故 $r_n=1/R_n$。论文证明
+
+$$
+r_n=\frac{1}{1+2\cos(2\pi/(n-1))},\qquad n=8,9,10.
+$$
+
+把 11 代入右侧得到 $(3-\sqrt{5})/2\approx 0.381966$。仅凭本仓库的[有理上界](Proof/ElevenUpper.lean)就能看出这个数过大。要证明更小的候选半径已经无法改进，还需[全局下界](Proof/ElevenContinuous.lean)。
+
+## PiKaChu345 的视频与公开基准
+
+- **PiKaChu345**，[《透过圆盘覆盖问题看四代AI模型的发展与局限》](https://www.bilibili.com/video/BV1pjkQzrES5/)，哔哩哔哩，BV1pjkQzrES5。参见 [27:22](https://www.bilibili.com/video/BV1pjkQzrES5/?t=1642) 和 [27:43](https://www.bilibili.com/video/BV1pjkQzrES5/?t=1663) 附近关于十一圆构型规模及筛选判据的介绍。视频为本项目研究构型筛选提供了思路。仓库里 49 → 7 → 1 的具体归约见 [ElevenPreserved.lean](Proof/ElevenPreserved.lean)。
+- **pikaaa345**，[*Unit Disk Covering Benchmark*](https://github.com/pikaaa345/disk-covering-benchmark)。见[项目说明](https://pikaaa345.github.io/disk-covering-benchmark/about.html)、[十一圆中文题面](https://pikaaa345.github.io/disk-covering-benchmark/n11.zh.html)和[机器可读条目](https://pikaaa345.github.io/disk-covering-benchmark/problems/n11.json)。基准将构型、连续覆盖、全局最优性和最小多项式纳入同一道题。公开答案指纹只用于比对答案数据。本仓库的 [global11](Proof/ElevenStatement.lean) 不依赖指纹或排行榜，也没有断言任何一元多项式不可约。
+
+## Yixuan Ma 的形式化与坐标数据
 
 **Yixuan Ma (2026).** [*disk-covering-lean: Optimal Coverings of the Unit Disk Formalized in Lean 4*](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d), v1.1.0. 作者、题名和版本依照上游 [CITATION.cff](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/CITATION.cff)。上游已给出包括十一圆在内的最优性形式化，可对照其 [N11 证明](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N11)和[分类方法](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N11/Lower/Classification)。
 
