@@ -12,6 +12,12 @@ $$
 
 把 11 代入右侧得到 $(3-\sqrt{5})/2\approx 0.381966$。仅凭本仓库的[有理上界](Proof/ElevenUpper.lean)就能看出这个数过大。要证明更小的候选半径已经无法改进，还需[全局下界](Proof/ElevenContinuous.lean)。
 
+## MinMax Arena 竞技场
+
+[MinMax Arena](https://minmaxarena.com/) 的 [P87 · Equal discs covering a disc](https://minmaxarena.com/en/problems/circles-cover-disc) 以单位半径的小圆盘能覆盖的目标圆盘半径 $R$ 计分。若一个构型的得分为 $R$，等比缩放后便得到 $r_n \le 1/R$。要证明等号成立，还需排除所有半径小于 $1/R$ 的覆盖。
+
+[十一圆子题](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n11-v1)沿用 P87 的提交约定。编辑器把单位目标圆盘的圆心放在 $(1,1)$，要求各圆心互异且位于目标盘内。将每个圆心平移 $(-1,-1)$ 即可与本项目的坐标对照。[global11](Proof/ElevenStatement.lean) 对平面上任意十一圆心成立，允许重合。此处引用竞技场供比较构型和计分方式，证明数据来源见下文 Yixuan Ma 一节。
+
 ## PiKaChu345 的视频与公开基准
 
 - **PiKaChu345**，[《透过圆盘覆盖问题看四代AI模型的发展与局限》](https://www.bilibili.com/video/BV1pjkQzrES5/)，哔哩哔哩，BV1pjkQzrES5。参见 [27:22](https://www.bilibili.com/video/BV1pjkQzrES5/?t=1642) 和 [27:43](https://www.bilibili.com/video/BV1pjkQzrES5/?t=1663) 附近关于十一圆构型规模及筛选判据的介绍。视频为本项目研究构型筛选提供了思路。仓库里 49 → 7 → 1 的具体归约见 [ElevenPreserved.lean](Proof/ElevenPreserved.lean)。
@@ -47,4 +53,4 @@ Gunnar Brinkmann, Heidi Van den Camp and Brendan McKay, [*plantri* 5.8](https://
 
 ## 引用本仓库
 
-引用时请注明仓库标题 *Eleven-disk covering in Lean 4*、所用 Git 提交的永久链接，以及 [global11](Proof/ElevenStatement.lean) 或所用定理的名称。使用上面的舍入坐标时请同时引用 Ma 的软件与数据。
+引用时请注明仓库标题 *Disk Covering — 单位圆盘最优覆盖的 Lean 证明*、所用 Git 提交的永久链接，以及 [global11](Proof/ElevenStatement.lean) 或所用定理的名称。使用上面的舍入坐标时请同时引用 Ma 的软件与数据。

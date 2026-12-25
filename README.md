@@ -1,4 +1,13 @@
-# Eleven-disk covering in Lean 4
+# Disk Covering — 单位圆盘最优覆盖的 Lean 证明
+
+给定正整数 $n$，用 $n$ 个等半径闭圆盘覆盖闭单位圆盘，求最小公共半径 $r_n$。本仓库按圆盘数量整理构型、全局最优性证明和可重放的 Lean 证书。
+
+## 相关平台
+
+- [MinMax Arena](https://minmaxarena.com/) 的 [P87 · Equal discs covering a disc](https://minmaxarena.com/en/problems/circles-cover-disc) 可用于比较不同构型。竞技场公布的目标半径为 $R=1/r$，分数越大，对应本项目的覆盖半径越小。可直接查看[十一圆子题](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n11-v1)。
+- PiKaChu345 的 [Unit Disk Covering Benchmark](https://pikaaa345.github.io/disk-covering-benchmark/) 同时考查构型、全局最优性和最小多项式。两种平台与本仓库证明的关系见[引用说明](REFERENCES.md)。
+
+## 当前结果 · 十一圆
 
 **用 11 个等半径闭圆盘覆盖闭单位圆盘，最小半径约为 0.37998385311983868972。** 圆心可以取平面上任意点，可以重合。[全局定理 `global11`](Proof/ElevenStatement.lean) 同时断言最小值可达到、任何更小半径均不可行，并给出严格区间
 
