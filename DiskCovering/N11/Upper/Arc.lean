@@ -5,7 +5,7 @@ open Real Cover11
 noncomputable section
 set_option maxHeartbeats 1600000
 
-theorem close_angle {p : P} {a : ℝ} (one : sq p = 1)
+theorem close_angle11 {p : P} {a : ℝ} (one : sq p = 1)
     (close : d p (pt a) ≤ 1/1000000) :
     ∃ t, pt t = p ∧ |t-a| ≤ 100000*unit := by
   let u := cos a*p.1+sin a*p.2
@@ -38,7 +38,7 @@ theorem close_angle {p : P} {a : ℝ} (one : sq p = 1)
   · linear_combination p.1 * cos_sq_add_sin_sq a
   · linear_combination p.2 * cos_sq_add_sin_sq a
 
-theorem arc_inside {a b s : ℝ} {c : P} (len : b-a < π) (cap : s ≤ 1)
+theorem arc_inside11 {a b s : ℝ} {c : P} (len : b-a < π) (cap : s ≤ 1)
     (ha : d (pt a) c ≤ s) (hb : d (pt b) c ≤ s) :
     ∀ t ∈ Set.Icc a b, d (pt t) c ≤ s := by
   intro t ht

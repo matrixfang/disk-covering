@@ -1,0 +1,20 @@
+import DiskCovering.N21.Classification.CommonTrails
+import DiskCovering.N21.Classification.ProjectionWords
+import DiskCovering.N21.Classification.AngleSplit
+open DiskCover.ProjectionWords
+namespace DiskCover.FaceProjection.SplitGroup3
+open LocalProjection
+set_option maxHeartbeats 80000000
+set_option maxRecDepth 18000
+def fs : List Pattern := [[[0,1,14],[1,2,14],[2,3,14],[3,4,15],[4,5,15],[5,6,15],[6,7,16],[7,8,16],[8,9,17],[9,10,17],[10,11,18],[11,12,18],[12,13,19],[13,0,19],[0,14,19],[14,3,15],[15,6,16],[12,19,18],[10,18,20],[10,20,17],[8,17,20],[8,20,16],[14,15,16],[14,16,20]],
+[[0,1,14],[1,2,14],[2,3,14],[3,4,15],[4,5,15],[5,6,15],[6,7,16],[7,8,16],[8,9,17],[9,10,17],[10,11,18],[11,12,18],[12,13,19],[13,0,19],[0,14,19],[14,3,15],[15,6,16],[12,19,18],[10,18,20],[10,20,17],[8,17,20],[8,20,16],[14,15,20]]]
+def leaf0 : Tree := (.leaf DiskCover.Shared.path83 (rowData% "w5gV)zS${Gy2aT#[7P[$Y3x5Rk#yc#o8{P#p#]7}*}LS:wg${g$p8p<i~#g;gOZ1T:n4ux$z<Z6oEh;pDs%_>r-sX#{<WJS.r?fz#u[%`>jo&zBVAvU&}c#s?ta#f_$jBfz#mj#WA|~#Yv&}C~P%`k#kBgz#lj#bEYt#n>~C]k$dl%uFp>rg#cEkn#c1YHl*~P#vFgx#wCl6jx%{A~7zA|=SJgj&|%P8Qs#Z$c9r4[{#TJuV$Ry#d9f#j#v:<n#UJLZ%[<t,|4n=Z1l#jKd&k6o=s&|7R?aV#{1kKS[#R(S?o%p(f@Z1e$~Lx4]&g@R|$rOyA{[#wU$PM|X&SV#VFo']/iGY4x%yOk.b+jGm#e*|H[*`%^Q#o(S'y6#!_Q#$!z6zw&IbJgv&SO`Q#e#}OcJY{#eg&T;rT$Q`'uK}P&mHvKYw$nT#^?_q%QAYMSJqt#oGWJa@cQ#U*xJPP#_R#i,zDP9a|%QP#x_#U#vR#yGY{%{D[$eZ#wR#]$dZ#WBwJX'xR#vJW'XBR~%]W#yR#YY%o&_MvEz[#jJpn#U/|Ku(j0`M{g#q=kJr})hS'aMws&n%{R#{Y%XW'!!!ah)jOPr{~jH#!Tkc3Rv%oQ#u}QQj5$`}s(XVvDyY#]KVRsbR)%diW:]qYV#V{#eg&wPzcu8&rUeAk^g^#w<PY%PWzQX1'vpwR#oxyo#f0cIVYRP]&(z[[e#sd^R$zU#oLTqxtv()~vnv#{zoU$Qk(yi$qamh`E*ScRY$PgSh$lg'hKu_oz{=+W}ek$TRgy$dz%l[%]Pykg;,[ix|$Xmy[%hU#|U%P{lcp2-`T]`%]X^n%RGSZ&oQyrj7.dooq%aspP&yP#`W#Xrkds)/hZST&e_Tc&yo#W/g`blV*"))
+def leaf1 : Tree := (.leaf DiskCover.Shared.path84 (rowData% "w5u%W$[7V#3x5DP#o8L!]7$T#S:V#c#p8?R#g;B2T:Cm#z<*>h;;#_>9L{<?/r?Q#H`>f$S#VAO.s?-AjB70WAKW$}C=7kB8/bE#!~CFp#uF!#cE$!vF$!l6`$F~7;ASJ{$%P8=!c9#ETJ@Fd9+-v:*+UJ$8[<'/n=0!jK)0o=*/R?D2kKK#S?('f@*&~L/$g@V#+yA6T#PMj#Iz6W$4bJX$5`Q#!$cJn#R$T;;t$uKZ$DvK`#E^?V$#YMEHoG#$cQ#!#PP#$!zD%]#QP##!vR#([#{D%LwR#&KXBg#HyR#W#%_M/CjJU#/|K,+`ML:kJ~$f$aMR$,{R#N]$!!!u%W$__vd5#Wgb%Tkc3y#>sUox+$[Ru6XVvDNT#ezZ])%`mXH]qYV#8e$u`Ze.&nYfOk^g^##}#sPpu+'rtxa#oxyo#3<ajZd%(v`]s#sd^R$W#>kf{m()zzoU$w~pd$h%-sVqo3*ScRY${jTv$[#5][cT(+W}ek$PVhX%b#x#{Ytt,,[ix|$Tqzj%'EZwkn%-`T]`%X]_|%Dp#e|Qm*.dooq%]wq_&$#XiW./hZST&muff&$!mZx*"))
+def leaf2 : Tree := (.leaf DiskCover.Shared.path83 (rowData% "w5w:n){Gk#i&[7})j#x5Z'V'o8}%)]7:i%S:V-R.p8v$g)g;V'a%T:^$e.z<X$}'h;x&k#_>?_&{<[&-r?&{-`>S9~$VA|8})s?/v-jB[)a'WAx&f1}Cf.[+kB])`'bEl)r$~Ca.Y8uFr$[(cEP)a#YHEY&vFw)V%l6d.i$~7[$W$SJq01P8Y(,c9U#^)TJa)T)w:x#Y#Z<:p$iKa#{%[<EY$n=]#3jK7m$o=H^'R?q/JkKh0e&S?$#~L#$g@,%yA!*PM+%rD#!xO$!VF>c#iGx#3yO]#OjG*F|HE/^Q#>7z6l3!bJg3Q&`Q#(R&cJj)V1T;|([9uKi0V*vKY,,^?P,U$YM,{#oGb%s$cQ#Cj%PP#V&HzDT#R6QP#d'*vR#a&Y6{DKe-wR#Ld-WB}-s$xR#|-r$XBy1m&yR#z1r$_M$x#jJ|Av3|Ka+^5zR#m8VG!!!c<U%VPVk|$#!Tkc3X/k%aiylf#$`}s(XVvDg&a%]]QR<%diW:]qYV#_*i5oaYSW$&rUeAk^g^#w$u1TQWum#'vpwR#oxyo#p$i)asYYG(z[[e#sd^R$z&R&q}dq?)~vnv#{zoU$~8{*uimup$*ScRY$PgSh$[9x%i|Q_k$+W}ek$TRgy$U.U,XPb_r#,[ix|$Xmy[%Y'l0c|Wxp#-`T]`%]X^n%s&|:_Wtft$.dooq%aspP&]&z&]mblB/hZST&e_Tc&R)S#abgPD"))
+def leaf3 : Tree := (.leaf DiskCover.Shared.path112 (rowData% "w5{Bp5[7e+d%x5y'e*o8V*-]7#e+S:]-a1p8n(s*g;])T(T:Q*e2z<q#})h;Y)B_>r%R*{<Y*z#r?Y$_)`>[?W.VAt0T$s?w#Y)jBf&a$WAn%t.}Cp'~(kBg&`$~CV-S<l6W6e)~7f&W(SJo:[#P8z&*c9$d(TJy&](d9h#Q$v:g#v#UJ$y%w:n#[#Z<P#~#iK@]%[<Q#t&n=s%1jKp$V'o=u$p'R?V3V&kKz5k#g@4%yA%.PM/)z6l4w%bJm4v%cJr1a2T;Q%p>uKu4a.vKf1f$^?y1!YM3g$zD|$P4vR#}$~3{Df$T1wR#g$S1WB_)k%xR#^)j%XBZ-y(yR#z-j&_MB^$jJdBb7|Ko4v5zR#u/ZK!!!{Bp5qfXSp%#Wgb%Tkc3_1P'i[qts#$[Ru6XVvDT*X+Rija`#%`mXH]qYV#m&T:aipSp$&nYfOk^g^#Ei8s||Sf$'rtxa#oxyo#h'o*cVrgU#(v`]s#sd^R$|-V({}hdf#)zzoU$w~pd$fAx&P_mzb%*ScRY${jTv$|.U'Z`_Td#+W}ek$PVhX%U*d,uw}t`#,[ix|$Tqzj%Y#`+yoeQN-`T]`%X]_|%V-S<cgdgy$"))
+def ts : List Tree := [(.fork ⟨0,7,4753500⟩ leaf0 leaf1),
+(.fork ⟨0,7,4753500⟩ leaf2 leaf3)]
+theorem verified : treeBatch fs ts = true := by decide +kernel
+theorem excluded : ∀ f ∈ fs, Excluded f := trees verified
+#print axioms excluded
+end DiskCover.FaceProjection.SplitGroup3

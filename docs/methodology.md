@@ -29,6 +29,12 @@
 
 [十一圆方程组](../DiskCovering/N11/Exact/Input.lean)固定整体旋转，使用 [root_unique](../DiskCovering/N11/Exact/Root.lean) 证明指定盒内恰有一根。由此得到[可行见证](../DiskCovering/N11/Upper/Cover.lean)，并与[排除严格改进的定理](../DiskCovering/N11/Lower/Continuous.lean)合并，得到 [optimum](../DiskCovering/N11/Optimal.lean)。[坐标形式的结论](../DiskCovering/N11/Statement.lean)可以直接核对全部量词。
 
+## 5. 在其他规模复用下界
+
+[二十一圆](n21/proof.md)将局部几何排除合并到待补边的整行候选上，最后在一张 27 面图上使用[有限指标集的受力不等式](../DiskCovering/Optimization/FiniteStress.lean)与[二次型消元](../DiskCovering/Optimization/QuadraticElimination.lean)。两条通用工具都不导入具体案例。
+
+已证半径也能限制更大的布局。在完全位于目标内的测试子盘上，把长度按子盘半径缩放，便可应用小规模下界。[moving21](../DiskCovering/N21/Transfer.lean)给出何时至少需要 22 个圆盘。合并多个子盘的计数时必须控制重复使用的圆盘数。
+
 ## 源码组织
 
 共享目录按用途分组，允许互相导入，不导入任何具体案例目录。部分共享引理带有特定外圈数量或角度假设，使用前请核对命题。案例放在 `DiskCovering/N<n>/` 下，生成的分支和整数表集中在各自的 `Tables/` 目录。文件导入路径采用 `DiskCovering.*`，定理沿用已有的 `DiskCover`、`Cover11` 等命名空间。

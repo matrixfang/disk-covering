@@ -14,3 +14,4 @@ check_case() {
 
 # Case, public theorem, expected number of distinct reports.
 check_case N11 global11 780
+check_case N21 Cover21.global21 1527

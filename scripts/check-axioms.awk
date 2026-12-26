@@ -6,12 +6,23 @@ NR == FNR {
             print "Duplicate audit entry:", name
             bad = 1
         }
-        expected[name] = 1
+        expected[name] = "[propext, Classical.choice, Quot.sound]"
+        # Some declarations use fewer axioms. Pin these subsets explicitly.
+        if ($4 == "--") {
+            if ($5 == "[propext]" && NF == 5)
+                expected[name] = "[propext]"
+            else if ($5 == "[propext," && $6 == "Quot.sound]" && NF == 6)
+                expected[name] = "[propext, Quot.sound]"
+            else {
+                print "Invalid axiom annotation:", $0
+                bad = 1
+            }
+        }
     }
     next
 }
 / depends on axioms: / {
-    if (!($1 in expected) || $0 != $1 " depends on axioms: [propext, Classical.choice, Quot.sound]") {
+    if (!($1 in expected) || $0 != $1 " depends on axioms: " expected[$1]) {
         print "Unexpected report:", $0
         bad = 1
     }

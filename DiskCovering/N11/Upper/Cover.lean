@@ -12,7 +12,7 @@ def labels11 (i : ℕ) : Fin 11 := ([0, 1, 4, 5, 8, 9, 10, 7, 3, 0] : List (Fin 
 def triangles11 (i : Fin 11) : Face 11 := ([(0, 1, 2), (0, 2, 3), (1, 4, 2), (2, 6, 3), (2, 4, 5), (2, 5, 6), (3, 6, 7), (5, 8, 6), (6, 10, 7), (6, 8, 9), (6, 9, 10)] : List (Face 11))[i.val]?.getD (0,0,0)
 theorem candidate_witness {z : Z} (h : Root z) : Witness targetRow (candidate z).center (z 56) := by
   have cap : z 56 ≤ 1 := (range11 h.1).2.trans (by norm_num [cap11])
-  choose t ht near using fun i => close_angle (p:=(candidate z).rim i)
+  choose t ht near using fun i => close_angle11 (p:=(candidate z).rim i)
     (a:=refAngle i*unit) (pinned_unit h i) ((aligned11 h.1).2 i)
   let θ : ℕ → ℝ := fun i => if hi : i < 9 then t ⟨i,hi⟩ else t 0+2*π
   have hit (i : Fin 51) := allRods h i
@@ -92,7 +92,7 @@ theorem candidate_witness {z : Z} (h : Root z) : Witness targetRow (candidate z)
       exact ⟨fun ⟨i,e⟩ => ⟨i,i.isLt,e⟩,fun ⟨i,hi,e⟩ => ⟨⟨i,hi⟩,e⟩⟩
     intro i hi
     obtain ⟨a,b,c,d⟩ := arcs ⟨i,hi⟩
-    exact ⟨a,arc_inside b cap c d⟩
+    exact ⟨a,arc_inside11 b cap c d⟩
   intro x hx
   obtain ⟨i,rfl⟩ := (by decide +kernel : ∀ y ∈ targetRow.f, ∃ i : Fin 11, y = triangles11 i) x hx
   refine ⟨faces11 z i,inDisk h.1 i,?_⟩

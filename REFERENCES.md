@@ -32,6 +32,12 @@ $$
 - 本项目对这些有理坐标取半径 0.37998385311983868974，用 [Rational.check_iff](DiskCovering/Certificates/Rational.lean) 验证覆盖。此半径留有舍入余量。
 - 上述布局还用于数值求根的初值。按精确见证的圆心编号 0 至 10，依次取原编号 `4, 1, 0, 6, 3, 5, 2, 8, 7, 9, 10`，再将各点绕原点旋转 π。迭代所得近似值用于构造隔离盒。精确最优见证由 [110 元方程组](DiskCovering/N11/Exact/Input.lean) 的盒内根构造，坐标编号和朝向见 [Frame.lean](DiskCovering/N11/Exact/Frame.lean)。本仓库未导入上游 Lean 库或将其最优性结论作为前提。
 
+## 二十一圆的坐标与证书
+
+- Yixuan Ma, [*disk-covering-lean* 的 N21 形式化](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N21)。版本、作者与许可同上。[n21.json](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/data/configurations/n21.json) 的本地原件 SHA-256 为 `2d72306389ed5bff3b14e65543f5db093c789e7f18d2a1fe34e7e21e9ea93493`。
+- [Upper21.lean](DiskCovering/N21/Upper/Upper21.lean) 按原编号将 21 对小数坐标转为有理数，42 项均与原文件逐项核对。原始数据和接触关系用于寻找候选。[精确根](DiskCovering/N21/Exact/E21Root.lean)、[覆盖](DiskCovering/N21/Upper/Realized21.lean)及[最优性](DiskCovering/N21/Optimal.lean)在本仓库内验证。原始材料沿用[第三方许可](third_party/disk-covering-lean-LICENSE)。
+- 本项目合入的是 `circles_on_circle` 中的 Sieve IV 定稿。原始源码包 `Cover21-IV.zip` 的 SHA-256 为 `3ac1fa3822c101e6c526d04f411e9ab71fe1b0e7b182b11d97bb437086bd7a32`。388 个模块中复用已有 57 个，新增 331 个，按目录重写导入路径。全部证明正文与原包一致。此校验值对应合入前的 ZIP，重放无需下载它。
+
 ## 十一圆的相关工作
 
 以下列出同一问题的其他公开证明项目，便于比较证明路线。本仓库未重放这些外部项目，也不主张首次解决十一圆问题。
