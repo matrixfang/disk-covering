@@ -41,8 +41,8 @@ lake exe cache get
 
 ## 相关工作与平台
 
-- [MinMax Arena](https://minmaxarena.com/) 的 [P87 · Equal discs covering a disc](https://minmaxarena.com/en/problems/circles-cover-disc) 可用于比较不同构型。竞技场公布的目标半径为 $R=1/r$，目标半径越大，对应本项目的覆盖半径越小。可直接查看[十一圆子题](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n11-v1)。
+- [MinMax Arena](https://minmaxarena.com/) 的 [P87 · Equal discs covering a disc](https://minmaxarena.com/en/problems/circles-cover-disc) 可用于比较不同构型。竞技场公布的目标半径为 $R=1/r$，目标半径越大，对应本项目的覆盖半径越小。本项目从[十一圆](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n11-v1)和[二十一圆](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n21-v1)的九位小数坐标出发，重新求解两个方程组。[数据快照](third_party/minmax-p87.json)沿用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，可按[复算说明](docs/arena.md)核对每一个隔离盒分子和有理圆心。
 - PiKaChu345 的 [Unit Disk Covering Benchmark](https://pikaaa345.github.io/disk-covering-benchmark/) 同时考查构型、全局最优性和最小多项式。两种平台与本仓库证明的关系见[引用说明](REFERENCES.md)。
-- [PiKaChu345 的视频](https://www.bilibili.com/video/BV1pjkQzrES5/?t=1642)介绍了构型枚举与筛选。[Yixuan Ma 的 Lean 项目](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d)已包含十一圆和二十一圆最优性证明，其公开圆心数据用于本仓库十一圆和二十一圆的有理上界和求根初值。
+- [PiKaChu345 的视频](https://www.bilibili.com/video/BV1pjkQzrES5/?t=1642)介绍了构型枚举与筛选。[Yixuan Ma 的 Lean 项目](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d)已包含十一圆和二十一圆最优性证明。早期探索曾参考其坐标、接触关系和筛选方法。
 
 [引用与数据来源](REFERENCES.md)列出历史文献、其他公开证明、坐标转换与第三方许可。本仓库从 `circles_on_circle` 的十一圆成果起步，保留原定理名称。

@@ -17,7 +17,7 @@
 <circle cx="266.2624" cy="320.4094" r="74.1223" fill="#bb5418" fill-opacity=".105" stroke="#bb5418" stroke-width="2"/>
 <circle cx="364.7175" cy="508.4836" r="74.1223" fill="#bb5418" fill-opacity=".105" stroke="#bb5418" stroke-width="2"/>
 <circle cx="478.7825" cy="476.7993" r="74.1223" fill="#bb5418" fill-opacity=".105" stroke="#bb5418" stroke-width="2"/>
-<circle cx="501.2600" cy="380.0000" r="74.1223" fill="#bb5418" fill-opacity=".105" stroke="#bb5418" stroke-width="2"/>
+<circle cx="504.0800" cy="380.0000" r="74.1223" fill="#bb5418" fill-opacity=".105" stroke="#bb5418" stroke-width="2"/>
 <circle cx="478.7825" cy="283.2007" r="74.1223" fill="#bb5418" fill-opacity=".105" stroke="#bb5418" stroke-width="2"/>
 <circle cx="364.7175" cy="251.5164" r="74.1223" fill="#bb5418" fill-opacity=".105" stroke="#bb5418" stroke-width="2"/>
 <circle cx="384.4651" cy="380.0000" r="74.1223" fill="#bb5418" fill-opacity=".105" stroke="#bb5418" stroke-width="2"/>
@@ -66,7 +66,7 @@
 <circle cx="266.2624" cy="320.4094" r="15" fill="#ac4c13"/><text x="266.2624" y="326.4094" fill="white" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="600">11</text>
 <circle cx="364.7175" cy="508.4836" r="15" fill="#ac4c13"/><text x="364.7175" y="514.4836" fill="white" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="600">12</text>
 <circle cx="478.7825" cy="476.7993" r="15" fill="#ac4c13"/><text x="478.7825" y="482.7993" fill="white" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="600">13</text>
-<circle cx="501.2600" cy="380.0000" r="15" fill="#ac4c13"/><text x="501.2600" y="386.0000" fill="white" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="600">14</text>
+<circle cx="504.0800" cy="380.0000" r="15" fill="#ac4c13"/><text x="504.0800" y="386.0000" fill="white" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="600">14</text>
 <circle cx="478.7825" cy="283.2007" r="15" fill="#ac4c13"/><text x="478.7825" y="289.2007" fill="white" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="600">15</text>
 <circle cx="364.7175" cy="251.5164" r="15" fill="#ac4c13"/><text x="364.7175" y="257.5164" fill="white" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="600">16</text>
 <circle cx="384.4651" cy="380.0000" r="15" fill="#ac4c13"/><text x="384.4651" y="386.0000" fill="white" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="600">17</text>

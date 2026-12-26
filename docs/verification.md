@@ -11,6 +11,8 @@ lake exe cache get
 
 缓存用于外部依赖。所有本地证明和证书都以 Lean 源文件提供。要测试从零构建，请在新的克隆中运行以上命令。有内存压力时可用 `LEAN_NUM_THREADS=4 ./scripts/verify.sh` 限制并发。
 
+若要另外复算两个 Newton 根，参见[从竞技场数据重建候选](arena.md)。Lean 重放无需执行 Python。
+
 ## 验证了什么
 
 [脚本](../scripts/verify.sh)先执行 `lake build DiskCovering`。[统一入口](../DiskCovering.lean)同时导入两个案例和子盘推论。以下计数包括各入口本身。

@@ -49,7 +49,7 @@ $$
 
 ## 上界与 Lean 接口
 
-[RationalBound](../../DiskCovering/N11/Upper/RationalBound.lean) 取 [Yixuan Ma 的 n11.json](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/data/configurations/n11.json) 中 11 对小数坐标作为有理数。坐标逐项转为分数，见[来源和许可](../../REFERENCES.md)。由本项目 [Rational.check_iff](../../DiskCovering/Certificates/Rational.lean) 在 Lean 内核验证半径 0.37998385311983868974 的覆盖。因此任何最优解都严格落在 0.38 之下。
+[RationalBound](../../DiskCovering/N11/Upper/RationalBound.lean) 使用从 [MinMax Arena 初值重新求根](../arena.md)后舍入到小数点后 24 位的 11 对圆心，与精确见证采用相同编号。由本项目 [Rational.check_iff](../../DiskCovering/Certificates/Rational.lean) 在 Lean 内核验证半径 0.37998385311983868974 的覆盖。因此任何最优解都严格落在 0.38 之下。
 
 [Setup](../../DiskCovering/N11/Classification/Setup.lean) 取 α = arccos(889/1250)，证明 8α < 2π。原点需要内盘，故外圈 B 只能为 9 或 10。跨度界 k = 5 排除跨度超过 B−7 的外圈边。定理 `fixed` 保留相同平方半径的见证，`optimum_witness` 适用于达到最小值的布局，`preserves` 给出严格改进的存在性保留。其目标 `both` 是两个未启用角度过滤的固定外圈生成器的并集。
 

@@ -6,4 +6,4 @@
 
 [PiKaChu345 的视频](https://www.bilibili.com/video/BV1pjkQzrES5/?t=1642)介绍了如何从大量候选构型中筛选可能的最优解。[Unit Disk Covering Benchmark 的十一圆题面](https://pikaaa345.github.io/disk-covering-benchmark/n11.zh.html)还要求列出最优半径的最小多项式并证明其不可约。本仓库证明了覆盖和全局最优性，采用隔离方程组根的方式给出精确值，未完成该基准的最小多项式部分。
 
-[Yixuan Ma 的 Lean 形式化](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N11)已给出十一圆的全局最优性证明。本项目以其公开的 11 对圆心坐标验证有理上界，并用作求根初值。[引用说明](../REFERENCES.md)记录了坐标转换、固定版本和许可。
+[Yixuan Ma 的 Lean 形式化](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N11)已给出十一圆的全局最优性证明。早期探索用过 Ma 的坐标。当前版本从 MinMax Arena 的九位小数构型[重新求根](arena.md)，再生成有理上界。[引用说明](../REFERENCES.md)记录了坐标转换、固定版本和许可。

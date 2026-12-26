@@ -18,7 +18,7 @@ IsLeast {r : ℝ | 0 ≤ r ∧ ∃ c : Layout 21, Covers c (r^2)} candidate
 
 <p align="center"><img src="../../assets/n21/layout.svg" width="480" alt="二十一圆覆盖，外圈十三盘，内部八盘，14 号盘位于横轴上"></p>
 
-按[隔离盒中心](../../DiskCovering/N21/Exact/E21Input.lean)和[坐标定义](../../DiskCovering/N21/Exact/Coords21.lean)绘图。深色小点标出 13 个边界接触点和 14 个内部三圆接触点。14 号盘的圆心取 $(43/100,0)$，它不参与确定半径的 68 条活跃距离方程，但参与最终覆盖验证。
+按[隔离盒中心](../../DiskCovering/N21/Exact/E21Input.lean)和[坐标定义](../../DiskCovering/N21/Exact/Coords21.lean)绘图。深色小点标出 13 个边界接触点和 14 个内部三圆接触点。14 号盘的圆心取 $(44/100,0)$，它不参与确定半径的 68 条活跃距离方程，但参与最终覆盖验证。
 
 ## 如何核对
 

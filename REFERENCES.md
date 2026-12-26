@@ -16,27 +16,33 @@ $$
 
 [MinMax Arena](https://minmaxarena.com/) 的 [P87 · Equal discs covering a disc](https://minmaxarena.com/en/problems/circles-cover-disc) 以单位半径的小圆盘能覆盖的目标圆盘半径 $R$ 计分。若一个构型的得分为 $R$，等比缩放后便得到 $r_n \le 1/R$。要证明等号成立，还需排除所有半径小于 $1/R$ 的覆盖。
 
-[十一圆子题](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n11-v1)沿用 P87 的提交约定。编辑器把单位目标圆盘的圆心放在 $(1,1)$，要求各圆心互异且位于目标盘内。将每个圆心平移 $(-1,-1)$ 即可与本项目的坐标对照。[global11](DiskCovering/N11/Statement.lean) 对平面上任意十一圆心成立，允许重合。此处引用竞技场供比较构型和计分方式，证明数据来源见下文 Yixuan Ma 一节。
+**MinMax Arena, *Equal discs covering a disc*, P87**，[数据集](https://minmaxarena.com/data/circles-cover-disc.json)，`generatedAt` 为 `2026-12-26T02:22:34.581Z`，许可为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[本地节选](third_party/minmax-p87.json)仅保留两个实例的标识、完整 `answer` 和来源元数据，并附下载原文件的 SHA-256。在线文件会更新。
+
+| 实例 | 数据集所列历史构型 | 输入半径 | 复算后的 Lean 有理上界 |
+| --- | --- | --- | --- |
+| [p87-n11-v1](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n11-v1) | Hans Melissen，1997 | 0.379983854 | [0.37998385311983868974](DiskCovering/N11/Upper/RationalBound.lean) |
+| [p87-n21-v1](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n21-v1) | Jeremy Tan，2018 | 0.262845073 | [0.26284507240358458070](DiskCovering/N21/Upper/Upper21.lean) |
+
+构型署名依据数据集的 `knownBest.source` 及 Erich Friedman 汇编的 [*Circles Covering Circles*](https://erich-friedman.github.io/packing/circovcir/)。这些署名指历史构型。九位小数的具体坐标取自 MinMax Arena，两个实例的 `holder` 均为空。
+
+**改动说明**　将圆心平移 $(-1,-1)$，重排、旋转，重新计算接触点和方程组根，再生成有理圆心。二十一圆另调整非活跃盘的位置。详见[复算步骤](docs/arena.md)。平台编辑器要求圆心互异且位于目标盘内，两个 Lean 全局定理允许任意平面圆心，包括重合圆心。平台分数和状态均不作为证明前提。
 
 ## PiKaChu345 的视频与公开基准
 
 - **PiKaChu345**，[《透过圆盘覆盖问题看四代AI模型的发展与局限》](https://www.bilibili.com/video/BV1pjkQzrES5/)，哔哩哔哩，BV1pjkQzrES5。参见 [27:22](https://www.bilibili.com/video/BV1pjkQzrES5/?t=1642) 和 [27:43](https://www.bilibili.com/video/BV1pjkQzrES5/?t=1663) 附近关于十一圆构型规模及筛选判据的介绍。视频为本项目研究构型筛选提供了思路。仓库里 49 → 7 → 1 的具体归约见 [Preserved.lean](DiskCovering/N11/Classification/Preserved.lean)。
 - **pikaaa345**，[*Unit Disk Covering Benchmark*](https://github.com/pikaaa345/disk-covering-benchmark)。见[项目说明](https://pikaaa345.github.io/disk-covering-benchmark/about.html)、[十一圆中文题面](https://pikaaa345.github.io/disk-covering-benchmark/n11.zh.html)和[机器可读条目](https://pikaaa345.github.io/disk-covering-benchmark/problems/n11.json)。基准将构型、连续覆盖、全局最优性和最小多项式纳入同一道题。公开答案指纹只用于比对答案数据。本仓库的 [global11](DiskCovering/N11/Statement.lean) 不依赖指纹或排行榜，也没有断言任何一元多项式不可约。
 
-## Yixuan Ma 的形式化与坐标数据
+## Yixuan Ma 的形式化与早期研究输入
 
 **Yixuan Ma (2026).** [*disk-covering-lean: Optimal Coverings of the Unit Disk Formalized in Lean 4*](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d), v1.1.0. 作者、题名和版本依照上游 [CITATION.cff](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/CITATION.cff)。上游已给出包括十一圆在内的最优性形式化，可对照其 [N11 证明](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N11)和[分类方法](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N11/Lower/Classification)。
 
-- 固定提交为 `88645cdcbf05f58dde6e8ec48b9a3a8817c8769d`。[原始 n11.json](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/data/configurations/n11.json) 的本地副本 SHA-256 为 `9f71e3f9b62922c78a42a2572ffc39ac9879e5ca4c122331d9f9de3f369d5eb4`。
-- [RationalBound.lean](DiskCovering/N11/Upper/RationalBound.lean) 按原顺序将 11 对 `centers[i].x.decimal` 和 `centers[i].y.decimal` 转成约分后的有理数。全部 22 项已逐项核对。数据沿用上游 [Apache-2.0 许可](third_party/disk-covering-lean-LICENSE)，该文件仅适用于相应的第三方材料。
-- 本项目对这些有理坐标取半径 0.37998385311983868974，用 [Rational.check_iff](DiskCovering/Certificates/Rational.lean) 验证覆盖。此半径留有舍入余量。
-- 上述布局还用于数值求根的初值。按精确见证的圆心编号 0 至 10，依次取原编号 `4, 1, 0, 6, 3, 5, 2, 8, 7, 9, 10`，再将各点绕原点旋转 π。迭代所得近似值用于构造隔离盒。精确最优见证由 [110 元方程组](DiskCovering/N11/Exact/Input.lean) 的盒内根构造，坐标编号和朝向见 [Frame.lean](DiskCovering/N11/Exact/Frame.lean)。本仓库未导入上游 Lean 库或将其最优性结论作为前提。
+本项目早期版本使用了 Ma 的 [n11.json](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/data/configurations/n11.json) 和 [n21.json](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/data/configurations/n21.json) 作为有理覆盖输入和求根初值，也参考了其[二十一圆形式化](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N21)的接触与筛选思路。探索阶段的预算估计曾采用 [ResourcePairs.lean](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N21/Lower/Classification/ResourcePairs.lean) 的斜率和截距。历史版本中的相应材料保留 [Apache-2.0 许可](third_party/disk-covering-lean-LICENSE)。
 
-## 二十一圆的坐标与证书
+当前版本沿用已建立的方程组和证明结构，从 MinMax Arena 的输入重新计算数值解。复算不读取 Ma 的数据文件，Lean 不导入其库，也不假设其最优性定理。复现相同的根不构成独立发现原构型的主张。
 
-- Yixuan Ma, [*disk-covering-lean* 的 N21 形式化](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N21)。版本、作者与许可同上。[n21.json](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/data/configurations/n21.json) 的本地原件 SHA-256 为 `2d72306389ed5bff3b14e65543f5db093c789e7f18d2a1fe34e7e21e9ea93493`。
-- [Upper21.lean](DiskCovering/N21/Upper/Upper21.lean) 按原编号将 21 对小数坐标转为有理数，42 项均与原文件逐项核对。原始数据和接触关系用于寻找候选。[精确根](DiskCovering/N21/Exact/E21Root.lean)、[覆盖](DiskCovering/N21/Upper/Realized21.lean)及[最优性](DiskCovering/N21/Optimal.lean)在本仓库内验证。原始材料沿用[第三方许可](third_party/disk-covering-lean-LICENSE)。
-- 本项目合入的是 `circles_on_circle` 中的 Sieve IV 定稿。原始源码包 `Cover21-IV.zip` 的 SHA-256 为 `3ac1fa3822c101e6c526d04f411e9ab71fe1b0e7b182b11d97bb437086bd7a32`。388 个模块中复用已有 57 个，新增 331 个，按目录重写导入路径。全部证明正文与原包一致。此校验值对应合入前的 ZIP，重放无需下载它。
+## 二十一圆证书版本
+
+最初合入的 Sieve IV 源码包 `Cover21-IV.zip` 的 SHA-256 为 `3ac1fa3822c101e6c526d04f411e9ab71fe1b0e7b182b11d97bb437086bd7a32`。合入时 388 个模块中复用了 57 个，新增 331 个。此后更新了有理上界、14 号圆心及其[覆盖不等式](DiskCovering/N21/Upper/Slack21.lean)。重放只需当前仓库。
 
 ## 十一圆的相关工作
 
@@ -59,4 +65,4 @@ Gunnar Brinkmann, Heidi Van den Camp and Brendan McKay, [*plantri* 5.8](https://
 
 ## 引用本仓库
 
-引用时请注明仓库标题 *Disk Covering — 单位圆盘最优覆盖的 Lean 证明*、所用 Git 提交的永久链接，以及 [global11](DiskCovering/N11/Statement.lean) 或所用定理的名称。使用上面的舍入坐标时请同时引用 Ma 的软件与数据。
+引用时请注明仓库标题 *Disk Covering — 单位圆盘最优覆盖的 Lean 证明*、所用 Git 提交的永久链接，以及 [global11](DiskCovering/N11/Statement.lean) 或所用定理的名称。使用当前坐标时请同时注明 MinMax Arena、数据时间戳、CC BY 4.0 和所作改动，并保留相应历史构型的署名。
