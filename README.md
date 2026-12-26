@@ -1,5 +1,7 @@
 # Disk Covering — 单位圆盘最优覆盖的 Lean 证明
 
+**matrixfang** · [学术引用](REFERENCES.md#引用本仓库) · [CITATION.cff](CITATION.cff) · [代码 MIT](LICENSE) · [文稿、图示与数据 CC BY 4.0](LICENSE-CC-BY-4.0.txt)
+
 给定 $n$ 个等半径闭圆盘，怎样放置它们才能用最小的半径盖住整个闭单位圆盘？本项目用 Lean 4 验证具体构型确实覆盖单位盘，并证明任何更小的半径都不可行。
 
 设 $D=\{x\in\mathbb R^2:\|x\|_2\le 1\}$。对每个正整数 $n$，目标是求
@@ -46,3 +48,9 @@ lake exe cache get
 - [PiKaChu345 的视频](https://www.bilibili.com/video/BV1pjkQzrES5/?t=1642)介绍了构型枚举与筛选。[Yixuan Ma 的 Lean 项目](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d)已包含十一圆和二十一圆最优性证明。早期探索曾参考其坐标、接触关系和筛选方法。
 
 [引用与数据来源](REFERENCES.md)列出历史文献、其他公开证明、坐标转换与第三方许可。本仓库从 `circles_on_circle` 的十一圆成果起步，保留原定理名称。
+
+## 引用与许可
+
+研究中使用本项目时，建议引用 **matrixfang**、仓库标题、实际使用的 Git 提交和定理名。可复制 [BibTeX 示例](REFERENCES.md#引用本仓库)。
+
+原创 Lean 源码和脚本采用 MIT。原创研究文稿、图示和数据采用 CC BY 4.0。转载或改编图文时请保留署名、来源和许可链接，并说明改动。MinMax Arena 数据及历史第三方材料的署名见[许可范围](REFERENCES.md#许可范围)。

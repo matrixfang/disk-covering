@@ -1,0 +1,67 @@
+cff-version: 1.2.0
+type: software
+title: "Disk Covering — 单位圆盘最优覆盖的 Lean 证明"
+authors:
+  - name: matrixfang
+    website: "https://github.com/matrixfang"
+message: >-
+  Please cite matrixfang, the repository title, the exact Git revision and
+  the theorem(s) used. See REFERENCES.md for dataset and figure credits.
+repository-code: "https://github.com/matrixfang/disk-covering"
+# This record describes the software. A license array in CFF would mean OR.
+license: MIT
+abstract: >-
+  Lean 4 proofs of optimal coverings of the closed unit disk by congruent
+  closed disks, including n = 11 and n = 21. Original research text, figures
+  and data are licensed separately under CC BY 4.0. Third-party credits and
+  licensing details are in REFERENCES.md.
+keywords:
+  - disk covering
+  - discrete geometry
+  - formal verification
+  - Lean 4
+references:
+  - type: data
+    authors:
+      - name: MinMax Arena
+    title: "P87 — Equal discs covering a disc"
+    url: "https://minmaxarena.com/data/circles-cover-disc.json"
+    version: "2026-12-26T02:22:34.581Z"
+    license: CC-BY-4.0
+    notes: "Instances p87-n11-v1 and p87-n21-v1. Version is the generatedAt timestamp."
+  - type: website
+    authors:
+      - given-names: Erich
+        family-names: Friedman
+    title: "Circles Covering Circles"
+    url: "https://erich-friedman.github.io/packing/circovcir/"
+    notes: "Historical configurations credited to Hans Melissen (1997) and Jeremy Tan (2018)."
+  - type: software
+    authors:
+      - given-names: Yixuan
+        family-names: Ma
+    title: "disk-covering-lean: Optimal Coverings of the Unit Disk Formalized in Lean 4"
+    version: "1.1.0"
+    commit: "88645cdcbf05f58dde6e8ec48b9a3a8817c8769d"
+    repository-code: "https://github.com/TonyMaYiXuan/disk-covering-lean"
+    license: Apache-2.0
+  - type: video
+    authors:
+      - name: PiKaChu345
+    title: "透过圆盘覆盖问题看四代AI模型的发展与局限"
+    url: "https://www.bilibili.com/video/BV1pjkQzrES5/"
+  - type: website
+    authors:
+      - name: pikaaa345
+    title: "Unit Disk Covering Benchmark"
+    url: "https://pikaaa345.github.io/disk-covering-benchmark/"
+  - type: book
+    authors:
+      - given-names: Gábor
+        family-names: Fejes Tóth
+    title: "Thinnest Covering of a Circle by Eight, Nine, or Ten Congruent Circles"
+    collection-title: "Combinatorial and Computational Geometry"
+    year: 2005
+    start: 361
+    end: 376
+    url: "https://library.slmath.org/books/Book52/files/18fejes.pdf"

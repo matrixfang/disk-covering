@@ -65,4 +65,31 @@ Gunnar Brinkmann, Heidi Van den Camp and Brendan McKay, [*plantri* 5.8](https://
 
 ## 引用本仓库
 
-引用时请注明仓库标题 *Disk Covering — 单位圆盘最优覆盖的 Lean 证明*、所用 Git 提交的永久链接，以及 [global11](DiskCovering/N11/Statement.lean) 或所用定理的名称。使用当前坐标时请同时注明 MinMax Arena、数据时间戳、CC BY 4.0 和所作改动，并保留相应历史构型的署名。
+建议在论文或研究报告中注明实际使用的 Git 提交及定理名。[CITATION.cff](CITATION.cff) 提供软件引用元数据。以下示例指向从 MinMax Arena 数据重建并通过 Lean 审计的证明版本。引用其他版本时，请将提交号、链接和年份换成相应版本的信息。
+
+> matrixfang (2026). *Disk Covering — 单位圆盘最优覆盖的 Lean 证明* [Lean 4 软件与形式化证明]. GitHub, [17779ff](https://github.com/matrixfang/disk-covering/tree/17779ff324e955269321edd3a021808b582d236d). 定理 [global11](DiskCovering/N11/Statement.lean) 与 [Cover21.global21](DiskCovering/N21/Statement.lean)。
+
+```bibtex
+@misc{matrixfang2026diskcovering,
+  author = {{matrixfang}},
+  title  = {{Disk Covering} — 单位圆盘最优覆盖的 {Lean} 证明},
+  year   = {2026},
+  url    = {https://github.com/matrixfang/disk-covering/tree/17779ff324e955269321edd3a021808b582d236d},
+  note   = {Lean 4, commit 17779ff, theorems global11 and Cover21.global21}
+}
+```
+
+## 许可范围
+
+© 2026 matrixfang。按材料类型适用以下许可。上面的学术引用格式是建议，使用 MIT 代码无需额外承诺论文引用。
+
+| 材料 | 适用许可与署名 |
+| --- | --- |
+| 原创 Lean 证明源码、审计源码和脚本，包括 `DiskCovering.lean`、`DiskCovering/`、`audits/`、`scripts/` | [MIT](LICENSE)。分发软件副本或实质性部分时保留版权与许可声明。 |
+| 原创研究文稿、证明讲解、图示与数据，包括 README、路线图、`docs/`、`assets/` | [CC BY 4.0](LICENSE-CC-BY-4.0.txt)。分享时注明 matrixfang、作品来源和许可，标明所作修改并保留已有改动说明。 |
+| [MinMax Arena 数据节选](third_party/minmax-p87.json)及其在圆心表和图示中的改编 | 原数据采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。复用这些数据时保留 [P87 来源、时间戳、历史构型署名与改动说明](#minmax-arena-竞技场)。代码中的数据也保留相应署名。 |
+| 早期提交中取自 Yixuan Ma 的材料 | 继续适用 [Apache-2.0](third_party/disk-covering-lean-LICENSE)。详见[早期研究输入](#yixuan-ma-的形式化与早期研究输入)。 |
+
+转载二十一圆图示时可参考以下署名，若有改动请补充说明。
+
+> 图示 © 2026 [matrixfang](https://github.com/matrixfang/disk-covering)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。历史构型由 Jeremy Tan 于 2018 年发现，Erich Friedman 收录。坐标源自 [MinMax Arena P87](https://minmaxarena.com/data/circles-cover-disc.json)（2026-12-26T02:22:34.581Z，CC BY 4.0），经平移、重排、旋转、重新求根和调整非活跃圆心后绘制。
