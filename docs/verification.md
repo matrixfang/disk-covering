@@ -71,3 +71,13 @@ lake env lean audits/N22.lean
 每组命令的最后一条输出完整公理报告。自动逐项比对请使用统一验证脚本。
 
 [十一圆](n11/README.md) · [二十一圆](n21/README.md) · [证明方法](methodology.md) · [版本与来源](../REFERENCES.md)
+
+## 额外重放二十二圆的三个入口
+
+以下可选步骤逐个重放编译产物中的新增声明。请先完成上面的构建。在本次 macOS 验证中，Lean 4.36.0 的 `leanchecker` 同时处理两个入口时发生过进程崩溃，分别运行均通过。
+
+```sh
+LEAN_NUM_THREADS=1 lake env leanchecker -v DiskCovering.N22.Upper.Grid
+LEAN_NUM_THREADS=1 lake env leanchecker -v DiskCovering.N22.Optimal22
+LEAN_NUM_THREADS=1 lake env leanchecker -v DiskCovering.N22.Statement
+```

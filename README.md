@@ -24,7 +24,7 @@ $$
 
 三项定理均将最小半径夹在相邻的两个 $10^{-60}$ 的整数倍之间，同时提供初等实坐标形式与基于 [Spec.lean](DiskCovering/Spec.lean) 中 `EuclideanSpace ℝ (Fin 2)` 及 `Metric.closedBall` 的标准度量空间形式（并提供规范命名 `DiskCovering.N11.global`、`DiskCovering.N21.global`、`DiskCovering.N22.global` 及其 `_metric` 版本）。定理允许任意竞争布局，未断言最优布局唯一。二十一圆的[子盘推论](DiskCovering/N21/Transfer.lean)还可用于其他规模的覆盖下界。后续研究方向见[路线图](ROADMAP.md)。
 
-二十二圆有闭式解。令 $c=\cos(\pi/7)$，则 $r_{22}=1/\sqrt{32c^4-8c^2+1}$。[精确值定理](DiskCovering/N22/Statement.lean)还给出了 P87 的最大目标半径。若输入半径最多保留九位小数，最小可行值为 **0.253251460**，见[构型和验证方法](docs/n22/README.md#p87-九位小数构型)。
+二十二圆有闭式解。令 $c=\cos(\pi/7)$，则 $r_{22}=1/\sqrt{32c^4-8c^2+1}$。[精确值定理](DiskCovering/N22/Statement.lean)还给出了 P87 的最大目标半径。若输入半径最多保留九位小数，最小可行值为 **0.253251460**，见[构型和验证方法](docs/n22/README.md#p87-九位小数构型)。另附 [P87 英文投稿草稿](docs/n22/minmax-arena.md)和[可导入的 JSON](docs/n22/p87-n22-v1.json)。
 
 ## 证明路线
 

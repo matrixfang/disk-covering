@@ -50,6 +50,8 @@ $$
 
 ## P87 九位小数构型
 
+[英文投稿草稿](minmax-arena.md) · [输入 JSON](p87-n22-v1.json) · [P87 证明讨论入口](https://minmaxarena.com/en/community?view=issues&type=proof&problem=circles-cover-disc&instance=p87-n22-v1#new-thread)
+
 [竞技场题页](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n22-v1)的输入半径最多有九位小数。[JSON](p87-n22-v1.json) 将上述构型整体旋转约 0.02074373737176855 弧度、平移至 $(1,1)$，圆心取最近的九位小数，半径取 **0.253251460**。该构型由本项目生成。得分为 $10^9/253251460$，约为 3.948644560627607。
 
 - [Grid.lean](../../DiskCovering/N22/Upper/Grid.lean) 以十亿分之一为单位记录圆心相对 $(1,1)$ 的整数偏移。`Grid.sites` 检查互异性及盘内约束，`Grid.covers` 通过有理数判据检查全盘覆盖。
