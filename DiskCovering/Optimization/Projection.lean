@@ -55,7 +55,5 @@ theorem eliminate {J : Type} [Fintype I] [DecidableEq I] [Fintype J]
   rw [sum_sub_distrib,regroup,regroup,← sum_sub_distrib] at h
   exact gap.not_ge (h.trans (sum_le_sum fun j _ => projection (hit j) (pos j) (sqcost j)))
 
-#print axioms tighten
-#print axioms eliminate
 end
 end DiskCover.Plantri.Cuts

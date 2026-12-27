@@ -43,7 +43,7 @@ theorem optimum :
 | 57–101 | 45 | 活跃距离的权重 |
 | 102–109 | 8 | 可动边界点的径向乘子 |
 
-方程由 45 个等距条件、8 个单位圆条件、56 个坐标平衡条件和权重和为 1 组成。盒中心取同文件中 `numerator` 各项除以 10⁸⁸，最大范数半径为 10⁻⁶⁵。没有左右对称方程。[RootData.lean](../../DiskCovering/N11/Exact/RootData.lean) 和 [Root.lean](../../DiskCovering/N11/Exact/Root.lean) 以压缩映射定理，核验近似逆、中心残差与二次余项，得到盒内存在唯一根。数值近似和整数表都由 Lean 检查。
+方程由 45 个等距条件、8 个单位圆条件、56 个坐标平衡条件和权重和为 1 组成。盒中心取同文件中 `numerator` 各项除以 10⁸⁸，最大范数半径为 10⁻⁶⁵。没有左右对称方程。[Polys11.lean](../../DiskCovering/N11/Exact/Polys11.lean) 和 [Root.lean](../../DiskCovering/N11/Exact/Root.lean) 以压缩映射定理，核验近似逆、中心残差与二次余项，得到盒内存在唯一根。数值近似和整数表都由 Lean 检查。
 
 [Frame.lean](../../DiskCovering/N11/Exact/Frame.lean) 给出根到几何对象的对应证明。两个非活跃面分别选用 (0.385883,±0.295977) 为交点。全部面交点均在单位盘中，所有 51 条距离均不超过候选半径。[Arc.lean](../../DiskCovering/N11/Upper/Arc.lean) 由单位圆端点选出有序角，利用宽度小于 π 的弧上投影下界证明整段责任弧被覆盖。由合法剖分的 `sound` 得到整个闭单位盘被覆盖。
 

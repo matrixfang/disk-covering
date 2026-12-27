@@ -144,5 +144,4 @@ theorem Rim.all_two {a : ℕ} (al : a+2 < l)
   exact (h.line (h.ends x).1).sameTip (h.memN.mpr x) (h.memN.mpr y)
     (Surface.tip (h.fringeRev (w.free _ (by omega)))) (Surface.tip (w.free (a+1) (by omega)))
     (h.swap f) (h.memN.mpr e)
-#print axioms Rim.peel
 end DiskCover.Plantri

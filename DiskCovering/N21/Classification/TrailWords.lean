@@ -32,13 +32,13 @@ def buildRows (s : String) : Array Row := Id.run do
     let k := data[i]!
     if k < 16 then
       out := out.push (.arc k (signed data[i+1]!) (signed data[i+2]!)
-        (500000*signed data[i+3]!) (500000*signed data[i+4]!) (signed data[i+5]!))
+        (signed data[i+3]!) (signed data[i+4]!) (signed data[i+5]!))
       i := i+6
     else
       let x := signed data[i+1]!
       let y := signed data[i+2]!
       let c := Nat.sqrt (131423^2 * (x*x+y*y).natAbs) + 1
-      out := out.push (.rod ((k-16)%64) ((k-16)/64) (500000*x) (500000*y) c)
+      out := out.push (.rod ((k-16)%64) ((k-16)/64) x y c)
       i := i+3
   return out
 
@@ -47,7 +47,7 @@ elab "routeData%" s:str : term => do
   let ty := Lean.mkConst ``Bound
   let rawExpr ← Meta.mkListLit ty (p.input.map litBound)
   let nodes ← Meta.mkListLit (mkApp2 (mkConst ``Node) ty (mkConst ``Nat)) (p.code.map litNode)
-  return mkApp3 (mkConst ``Program.mk) rawExpr nodes (mkNatLit p.anchor)
+  return mkApp3 (mkConst ``Program.mk) rawExpr nodes (mkRawNatLit p.anchor)
 
 elab "rowData%" s:str : term =>
   Meta.mkListLit (mkConst ``Row) ((buildRows s.getString).toList.map litRow)

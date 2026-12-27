@@ -64,10 +64,5 @@ theorem radius_interval :
   norm_num [digits]
   constructor <;> nlinarith only [h,square,a]
 
-#print axioms certificate
-#print axioms optimum_sq
-#print axioms realized
-#print axioms optimum
-#print axioms radius_interval
 end
 end DiskCover.Plantri.FixedRim.Eleven

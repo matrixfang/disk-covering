@@ -35,11 +35,5 @@ theorem optimum :
     IsLeast {r : ℝ | 0 ≤ r ∧ ∃ c : Layout 21, Covers c (r^2)} candidate :=
   sufficientNear noNear
 
-theorem minimum_eq : TwentyOne.R = candidate :=
-  TwentyOne.attained.unique optimum
 
-#print axioms noRival
-#print axioms noNear
-#print axioms optimum
-#print axioms minimum_eq
 end Cover21

@@ -1,19 +1,9 @@
 import DiskCovering.Geometry.Rim.TenConstants
+import DiskCovering.Geometry.Turn
 namespace DiskCover.Plantri.Force
 open Real FixedRim.Ten
 noncomputable section
 set_option maxHeartbeats 1500000
-
-def turn (a : ℝ) (p : P) : P :=
-  (cos a*p.1+sin a*p.2,cos a*p.2-sin a*p.1)
-
-theorem turn_d (a : ℝ) (p q : P) : d (turn a p) (turn a q) = d p q := by
-  unfold d turn
-  dsimp
-  linear_combination ((p.1-q.1)^2+(p.2-q.2)^2)*sin_sq_add_cos_sq a
-
-theorem turn_pt (a b : ℝ) : turn a (pt b) = pt (b-a) := by
-  simp [turn,pt,cos_sub,sin_sub,mul_comm]
 
 def α := arccos (8151/11849)
 def β := arccos (-6641/26641)

@@ -88,7 +88,4 @@ theorem outer_rank (z : Layout n) (a : P) (t : ℝ) (B : Finset (Fin n))
   have := card_union_add_card_inter B (nearby z a t)
   omega
 
-#print axioms subdisk_transfer
-#print axioms moving
-#print axioms outer_rank
 end DiskCover

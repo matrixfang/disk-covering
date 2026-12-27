@@ -1,5 +1,5 @@
 import DiskCovering.N21.Classification.AngleDag
-import DiskCovering.N21.Classification.LocalProjection
+import DiskCovering.Optimization.LocalProjection
 namespace DiskCover.ProjectionWords
 open AngleDag LocalProjection ProofDag
 
@@ -20,22 +20,31 @@ def row (w : ℕ) : Row :=
       (500000 * signed ((w >>> 55)%4194304)) (500000 * signed ((w >>> 77)%4194304))
       (signed (w >>> 99))
 def rows (ws : List ℕ) := ws.map row
-#print axioms rows
-#print axioms steps
 end DiskCover.ProjectionWords
 
 -- Produce data constructors only. No proof, Boolean result or equality is synthesized.
 namespace DiskCover.ProjectionWords
 open Lean Elab Term AngleDag LocalProjection ProofDag
+
+private def rawIntLit (z : Int) : Expr :=
+  if z ≥ 0 then
+    mkApp (mkConst ``Int.ofNat) (mkRawNatLit z.toNat)
+  else
+    mkApp (mkConst ``Int.negSucc) (mkRawNatLit (-z - 1).toNat)
+
+private def rawNatList (xs : List Nat) : Expr :=
+  xs.foldr (fun x acc => mkApp3 (mkConst ``List.cons [.zero]) (mkConst ``Nat) (mkRawNatLit x) acc)
+    (mkApp (mkConst ``List.nil [.zero]) (mkConst ``Nat))
+
 def litBound (e : Bound) := mkApp3 (mkConst ``Bound.mk)
-  (mkNatLit e.src) (mkNatLit e.dst) (mkIntLit e.cost)
+  (mkRawNatLit e.src) (mkRawNatLit e.dst) (rawIntLit e.cost)
 def litRow : Row → Expr
-  | .rod i j x y c => mkApp5 (mkConst ``Row.rod) (mkNatLit i) (mkNatLit j)
-      (mkIntLit x) (mkIntLit y) (mkIntLit c)
-  | .arc i l h x y g => mkApp6 (mkConst ``Row.arc) (mkNatLit i) (mkIntLit l)
-      (mkIntLit h) (mkIntLit x) (mkIntLit y) (mkIntLit g)
+  | .rod i j x y c => mkApp5 (mkConst ``Row.rod) (mkRawNatLit i) (mkRawNatLit j)
+      (rawIntLit x) (rawIntLit y) (rawIntLit c)
+  | .arc i l h x y g => mkApp6 (mkConst ``Row.arc) (mkRawNatLit i) (rawIntLit l)
+      (rawIntLit h) (rawIntLit x) (rawIntLit y) (rawIntLit g)
 def litNode (e : Node Bound ℕ) := mkApp5 (mkConst ``Node.mk)
-  (mkConst ``Bound) (mkConst ``Nat) (litBound e.state) (mkNatLit e.cert) (toExpr e.refs)
+  (mkConst ``Bound) (mkConst ``Nat) (litBound e.state) (mkRawNatLit e.cert) (rawNatList e.refs)
 
 elab "packedRows[" ws:num,* "]" : term =>
   Meta.mkListLit (mkConst ``Row) (ws.getElems.toList.map fun w => litRow (row w.getNat))

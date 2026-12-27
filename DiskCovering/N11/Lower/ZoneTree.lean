@@ -1,54 +1,9 @@
-import DiskCovering.N11.Lower.Tables.EZ00
-import DiskCovering.N11.Lower.Tables.EZ01
-import DiskCovering.N11.Lower.Tables.EZ02
-import DiskCovering.N11.Lower.Tables.EZ03
-import DiskCovering.N11.Lower.Tables.EZ04
-import DiskCovering.N11.Lower.Tables.EZ05
-import DiskCovering.N11.Lower.Tables.EZ06
-import DiskCovering.N11.Lower.Tables.EZ07
-import DiskCovering.N11.Lower.Tables.EZ08
-import DiskCovering.N11.Lower.Tables.EZ09
-import DiskCovering.N11.Lower.Tables.EZ10
-import DiskCovering.N11.Lower.Tables.EZ11
-import DiskCovering.N11.Lower.Tables.EZ12
-import DiskCovering.N11.Lower.Tables.EZ13
-import DiskCovering.N11.Lower.Tables.EZ14
-import DiskCovering.N11.Lower.Tables.EZ15
-import DiskCovering.N11.Lower.Tables.EZ16
-import DiskCovering.N11.Lower.Tables.EZ17
-import DiskCovering.N11.Lower.Tables.EZ18
-import DiskCovering.N11.Lower.Tables.EZ19
-import DiskCovering.N11.Lower.Tables.EZ20
-import DiskCovering.N11.Lower.Tables.EZ21
-import DiskCovering.N11.Lower.Tables.EZ22
-import DiskCovering.N11.Lower.Tables.EZ23
-import DiskCovering.N11.Lower.Tables.EZ24
-import DiskCovering.N11.Lower.Tables.EZ25
-import DiskCovering.N11.Lower.Tables.EZ26
-import DiskCovering.N11.Lower.Tables.EZ27
-import DiskCovering.N11.Lower.Tables.EZ28
-import DiskCovering.N11.Lower.Tables.EZ29
-import DiskCovering.N11.Lower.Tables.EZ30
-import DiskCovering.N11.Lower.Tables.EZ31
-import DiskCovering.N11.Lower.Tables.EZ32
-import DiskCovering.N11.Lower.Tables.EZ33
-import DiskCovering.N11.Lower.Tables.EZ34
-import DiskCovering.N11.Lower.Tables.EZ35
-import DiskCovering.N11.Lower.Tables.EZ36
-import DiskCovering.N11.Lower.Tables.EZ37
-import DiskCovering.N11.Lower.Tables.EZ38
-import DiskCovering.N11.Lower.Tables.EZ39
-import DiskCovering.N11.Lower.Tables.EZ40
-import DiskCovering.N11.Lower.Tables.EZ41
-import DiskCovering.N11.Lower.Tables.EZ42
-import DiskCovering.N11.Lower.Tables.EZ43
-import DiskCovering.N11.Lower.Tables.EZ44
-import DiskCovering.N11.Lower.Tables.EZ45
-import DiskCovering.N11.Lower.Tables.EZ46
-import DiskCovering.N11.Lower.Tables.EZ47
-import DiskCovering.N11.Lower.Tables.EZ48
-import DiskCovering.N11.Lower.Tables.EZ49
-import DiskCovering.N11.Lower.Tables.EZ50
+import DiskCovering.N11.Lower.Tables.EZBatch0
+import DiskCovering.N11.Lower.Tables.EZBatch1
+import DiskCovering.N11.Lower.Tables.EZBatch2
+import DiskCovering.N11.Lower.Tables.EZBatch3
+import DiskCovering.N11.Lower.Tables.EZBatch4
+import DiskCovering.N11.Lower.Tables.EZBatch5
 import DiskCovering.N11.Classification.Target
 import Mathlib.Tactic.FinCases
 namespace DiskCover.Plantri.Grid
@@ -1330,5 +1285,4 @@ theorem localized {z s} (strict : s < cap11) (w : Witness targetRow z s) :
   · exact f10a
   · exact f10b
   · exact f10c
-#print axioms localized
 end DiskCover.Plantri.Grid

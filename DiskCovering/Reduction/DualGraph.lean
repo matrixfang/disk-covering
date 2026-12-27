@@ -175,7 +175,6 @@ theorem connected_delete (w : Cycle c v) (strict : StrictCells c v)
   rcases le_total a b with l|l
   · exact yb ((compare a b ha hb na nb l).mp ya)
   exact yb ((compare b a hb ha nb na l).mpr ya)
-#print axioms connected_delete
 
 def AdditiveOn (E : Fin n → Fin n → Prop) (T : Fin n → Fin n → Fin n → Prop) :=
   ∀ W : Fin n → Fin n → ℤ, (∀ i, W i i = 0) → (∀ i j, W i j = -W j i) →
@@ -228,5 +227,4 @@ theorem kept_exact (w : Cycle c v) (strict : StrictCells c v) :
   · rw [h,diag,zero_sub,rev i j]
   rw [h,diag,sub_zero]
 
-#print axioms kept_exact
 end DiskCover.Plantri

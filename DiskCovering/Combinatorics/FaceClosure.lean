@@ -157,8 +157,4 @@ theorem compact_hit {R : List (Pair n)} {allow : Fin n → Fin n → Bool}
   refine ⟨_,mem_image_of_mem _ u,?_⟩
   exact (Dominates.of_subset (h := mesh R A) (g := mesh R T) rfl v).trans (Same.dominates ⟨σ,.inl e⟩)
 
-#print axioms paired
-#print axioms face_budget
-#print axioms grow_hit
-#print axioms compact_hit
 end DiskCover.Plantri.FixedRim

@@ -174,5 +174,4 @@ def perm (n : ℕ) [NeZero n] (s t : ℕ)
     (r : ∀ x, unpack n s (unpack n t x) = x) : Equiv.Perm (Fin n) :=
   ⟨unpack n s,unpack n t,l,r⟩
 
-#print axioms fast
 end DiskCover.Plantri.Cert

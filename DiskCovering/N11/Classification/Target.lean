@@ -29,6 +29,4 @@ theorem sound {s : ℝ} {z : Layout 11} (w : Witness targetRow z s) : Covers z s
   obtain ⟨g,d,_,e⟩ := legal
   exact witness_covers d (transfer e w)
 
-#print axioms legal
-#print axioms sound
 end DiskCover.Plantri.FixedRim.Eleven

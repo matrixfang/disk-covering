@@ -97,6 +97,4 @@ theorem dead_rim (angle : 0 < α) (total : (m : ℝ)*α ≤ 2*π)
     unfold rimCapacity at p
     omega
 
-#print axioms rim_required
-#print axioms dead_rim
 end DiskCover.Plantri

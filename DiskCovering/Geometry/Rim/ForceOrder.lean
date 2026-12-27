@@ -54,11 +54,4 @@ theorem order {l : ℕ} (w : Witness g z s) (lt : s < R^2) (v : ℕ → Fin n)
   rw [← labels i hi.le]
   exact (next (a+i) (by omega)).2
 
-theorem rotated {p q : P} (a : ℝ) (h : d p q ≤ s) : d (turn a p) (turn a q) ≤ s := by
-  rwa [turn_d]
-
-theorem ends {p : P} {a b : ℝ} (h : d (pt b) p ≤ s) :
-    d (pt (b-a)) (turn a p) ≤ s := by rw [← turn_pt]; exact rotated a h
-
-#print axioms order
 end DiskCover.Plantri.Force

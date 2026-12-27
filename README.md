@@ -16,12 +16,12 @@ $$
 
 | 圆盘数 | 最小半径（近似） | 精确值与全局最优性 | Lean 入口 | 最小多项式 |
 | --- | --- | --- | --- | --- |
-| [11](docs/n11/README.md) | 0.37998385311983868972 | [隔离根、构型与证明](docs/n11/proof.md) | [global11](DiskCovering/N11/Statement.lean) | 未完成 |
-| [21](docs/n21/README.md) | 0.26284507240358458065 | [隔离根、构型与证明](docs/n21/proof.md) | [Cover21.global21](DiskCovering/N21/Statement.lean) | 未完成 |
+| [11](docs/n11/README.md) | 0.37998385311983868972 | [隔离根、构型与证明](docs/n11/proof.md) | [global11 / global11_metric](DiskCovering/N11/Statement.lean) | 未完成 |
+| [21](docs/n21/README.md) | 0.26284507240358458065 | [隔离根、构型与证明](docs/n21/proof.md) | [Cover21.global21 / global21_metric](DiskCovering/N21/Statement.lean) | 未完成 |
 
 <p align="center"><img src="assets/n11/layout.svg" width="360" alt="十一圆构型，外圈九个圆盘，内部两个圆盘"> <img src="assets/n21/layout.svg" width="360" alt="二十一圆构型，外圈十三个圆盘，内部八个圆盘"></p>
 
-两项定理均将最小半径夹在相邻的两个 $10^{-60}$ 的整数倍之间。定理允许任意竞争布局，未断言最优布局唯一。二十一圆的[子盘推论](DiskCovering/N21/Transfer.lean)还可用于其他规模的覆盖下界。后续研究方向见[路线图](ROADMAP.md)。
+两项定理均将最小半径夹在相邻的两个 $10^{-60}$ 的整数倍之间，同时提供初等实坐标形式与基于 [Spec.lean](DiskCovering/Spec.lean) 中 `EuclideanSpace ℝ (Fin 2)` 及 `Metric.closedBall` 的标准度量空间形式（并提供规范命名 `DiskCovering.N11.global`、`DiskCovering.N21.global` 及其 `_metric` 版本）。定理允许任意竞争布局，未断言最优布局唯一。二十一圆的[子盘推论](DiskCovering/N21/Transfer.lean)还可用于其他规模的覆盖下界。后续研究方向见[路线图](ROADMAP.md)。
 
 ## 证明路线
 

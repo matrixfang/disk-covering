@@ -21,7 +21,6 @@ theorem shared_budget {n m k : ℕ} {z : Layout n}
   have := card_le_card sub
   omega
 
-#print axioms shared_budget
 end DiskCover
 
 namespace Cover21
@@ -41,7 +40,4 @@ theorem moving21 {n : ℕ} {z : Layout n} {s r ρ : ℝ} {a : P}
     21 < (nearby z a (ρ+r)).card :=
   moving rational_bound cov pos size inside rp small lt
 
-#print axioms exact_bound
-#print axioms rational_bound
-#print axioms moving21
 end Cover21

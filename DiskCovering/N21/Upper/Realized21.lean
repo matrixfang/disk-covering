@@ -8,7 +8,7 @@ namespace Cover21
 open DiskCover DiskCover.Plantri DiskCover.Plantri.Grid Real
 noncomputable section
 set_option maxRecDepth 8192
-set_option maxHeartbeats 6000000
+set_option maxHeartbeats 2000000
 variable {x : Z}
 
 def labels (i : ℕ) : Fin 21 := ([0, 1, 2, 3, 4, 5, 6, 20, 19, 7, 8, 9, 10, 0] : List (Fin 21))[i]?.getD 0
@@ -27,6 +27,53 @@ def ref : Fin 13 → ℝ
   | 10 => 7677885*Grid.unit
   | 11 => 8417734*Grid.unit
   | _ => 9224463*Grid.unit
+
+private def refIdx : Fin 13 → ℤ
+  | 0 => 0
+  | 1 => 775537
+  | 2 => 1582266
+  | 3 => 2322115
+  | 4 => 3146349
+  | 5 => 3823668
+  | 6 => 4659170
+  | 7 => 5340830
+  | 8 => 6176332
+  | 9 => 6853651
+  | 10 => 7677885
+  | 11 => 8417734
+  | _ => 9224463
+
+private theorem ref_eq (i : Fin 13) : ref i = (refIdx i : ℝ) * Grid.unit := by
+  fin_cases i <;> norm_num [ref, refIdx]
+
+private theorem arc_step {t1 t2 : ℝ} {i1 i2 : Fin 13}
+    (h1 : |t1 - ref i1| ≤ 100000 * Grid.unit)
+    (h2 : |t2 - ref i2| ≤ 100000 * Grid.unit)
+    (ok : intLeBool (refIdx i1 + 200000) (refIdx i2) = true ∧
+          intLtBool (refIdx i2 - refIdx i1 + 200000) 5000000 = true) :
+    t1 ≤ t2 ∧ t2 - t1 < π := by
+  rw [ref_eq] at h1 h2
+  rw [intLeBool_iff] at ok
+  have hle : (refIdx i1 : ℝ) + 200000 ≤ (refIdx i2 : ℝ) := by exact_mod_cast ok.1
+  have hlt : (refIdx i2 : ℝ) - (refIdx i1 : ℝ) + 200000 < 5000000 := by
+    exact_mod_cast (intLtBool_iff _ _).mp ok.2
+  have hu : 0 < Grid.unit := by unfold Grid.unit; positivity
+  have a := abs_le.mp h1
+  have b := abs_le.mp h2
+  constructor
+  · nlinarith [mul_le_mul_of_nonneg_right hle hu.le]
+  · have hpi : 5000000 * Grid.unit = π := by unfold Grid.unit; ring
+    nlinarith [mul_lt_mul_of_pos_right hlt hu]
+
+private theorem arc_wrap {t12 t0 : ℝ}
+    (h12 : |t12 - ref 12| ≤ 100000 * Grid.unit)
+    (h0 : |t0 - ref 0| ≤ 100000 * Grid.unit) :
+    t12 ≤ t0 + 2 * π ∧ (t0 + 2 * π) - t12 < π := by
+  have a := abs_le.mp h12
+  have b := abs_le.mp h0
+  norm_num [ref, Grid.unit] at a b
+  exact ⟨by linarith [pi_pos], by linarith [pi_pos]⟩
+
 theorem angle (h : Root x) (i : Fin 13) :
     ∃ t, Plantri.pt t = corners x i ∧ |t-ref i| ≤ 100000*Grid.unit := by
   apply close_angle
@@ -58,143 +105,82 @@ theorem angle (h : Root x) (i : Fin 13) :
   · exact along10 h
   · exact along11 h
   · exact along12 h
-set_option maxHeartbeats 30000000 in
-theorem witness (h : Root x) : Witness target (centers x) (x 92) := by
-  choose t ht near using angle h
-  let θ : ℕ → ℝ := fun i => if hi : i < 13 then t ⟨i,hi⟩ else t 0 + 2*π
-  have arcs (i : Fin 13) : θ i ≤ θ (i.val+1) ∧ θ (i.val+1)-θ i < π ∧
+
+private theorem labels_inj : ∀ i j : Fin 13, labels i = labels j → i.val = j.val := by
+  decide
+
+private theorem targetB_eq :
+    targetB = (List.finRange 13).map (fun i : Fin 13 => (labels i, labels (i.val + 1))) := rfl
+
+private theorem targetF_eq :
+    targetF = (List.finRange 27).map triangles := rfl
+
+private theorem witness_arcs (h : Root x) (t : Fin 13 → ℝ)
+    (ht : ∀ i, Plantri.pt (t i) = corners x i)
+    (near : ∀ i, |t i - ref i| ≤ 100000 * Grid.unit) :
+    let θ : ℕ → ℝ := fun i => if hi : i < 13 then t ⟨i, hi⟩ else t 0 + 2 * π
+    ∀ i : Fin 13, θ i ≤ θ (i.val + 1) ∧ θ (i.val + 1) - θ i < π ∧
       d (Plantri.pt (θ i)) (centers x (labels i)) ≤ x 92 ∧
-      d (Plantri.pt (θ (i.val+1))) (centers x (labels i)) ≤ x 92 := by
-    fin_cases i
-    · change t 0 ≤ t 1 ∧ t 1-t 0 < π ∧
-          d (Plantri.pt (t 0)) (centers x 0) ≤ x 92 ∧
-          d (Plantri.pt (t 1)) (centers x 0) ≤ x 92
-      have a := abs_le.mp (near 0)
-      have b := abs_le.mp (near 1)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [ht 0,ht 1]
-      exact ⟨(rod2 h).le,(rod0 h).le⟩
-    · change t 1 ≤ t 2 ∧ t 2-t 1 < π ∧
-          d (Plantri.pt (t 1)) (centers x 1) ≤ x 92 ∧
-          d (Plantri.pt (t 2)) (centers x 1) ≤ x 92
-      have a := abs_le.mp (near 1)
-      have b := abs_le.mp (near 2)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [ht 1,ht 2]
-      exact ⟨(rod1 h).le,(rod4 h).le⟩
-    · change t 2 ≤ t 3 ∧ t 3-t 2 < π ∧
-          d (Plantri.pt (t 2)) (centers x 2) ≤ x 92 ∧
-          d (Plantri.pt (t 3)) (centers x 2) ≤ x 92
-      have a := abs_le.mp (near 2)
-      have b := abs_le.mp (near 3)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [ht 2,ht 3]
-      exact ⟨(rod5 h).le,(rod6 h).le⟩
-    · change t 3 ≤ t 4 ∧ t 4-t 3 < π ∧
-          d (Plantri.pt (t 3)) (centers x 3) ≤ x 92 ∧
-          d (Plantri.pt (t 4)) (centers x 3) ≤ x 92
-      have a := abs_le.mp (near 3)
-      have b := abs_le.mp (near 4)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [ht 3,ht 4]
-      exact ⟨(rod7 h).le,(rod8 h).le⟩
-    · change t 4 ≤ t 5 ∧ t 5-t 4 < π ∧
-          d (Plantri.pt (t 4)) (centers x 4) ≤ x 92 ∧
-          d (Plantri.pt (t 5)) (centers x 4) ≤ x 92
-      have a := abs_le.mp (near 4)
-      have b := abs_le.mp (near 5)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [ht 4,ht 5]
-      exact ⟨(rod9 h).le,(rod10 h).le⟩
-    · change t 5 ≤ t 6 ∧ t 6-t 5 < π ∧
-          d (Plantri.pt (t 5)) (centers x 5) ≤ x 92 ∧
-          d (Plantri.pt (t 6)) (centers x 5) ≤ x 92
-      have a := abs_le.mp (near 5)
-      have b := abs_le.mp (near 6)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [ht 5,ht 6]
-      exact ⟨(rod11 h).le,(rod12 h).le⟩
-    · change t 6 ≤ t 7 ∧ t 7-t 6 < π ∧
-          d (Plantri.pt (t 6)) (centers x 6) ≤ x 92 ∧
-          d (Plantri.pt (t 7)) (centers x 6) ≤ x 92
-      have a := abs_le.mp (near 6)
-      have b := abs_le.mp (near 7)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [ht 6,ht 7]
-      exact ⟨(rod13 h).le,(rod14 h).le⟩
-    · change t 7 ≤ t 8 ∧ t 8-t 7 < π ∧
-          d (Plantri.pt (t 7)) (centers x 20) ≤ x 92 ∧
-          d (Plantri.pt (t 8)) (centers x 20) ≤ x 92
-      have a := abs_le.mp (near 7)
-      have b := abs_le.mp (near 8)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [ht 7,ht 8]
-      exact ⟨(rod15 h).le,(rod25 h).le⟩
-    · change t 8 ≤ t 9 ∧ t 9-t 8 < π ∧
-          d (Plantri.pt (t 8)) (centers x 19) ≤ x 92 ∧
-          d (Plantri.pt (t 9)) (centers x 19) ≤ x 92
-      have a := abs_le.mp (near 8)
-      have b := abs_le.mp (near 9)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [ht 8,ht 9]
-      exact ⟨(rod24 h).le,(rod19 h).le⟩
-    · change t 9 ≤ t 10 ∧ t 10-t 9 < π ∧
-          d (Plantri.pt (t 9)) (centers x 7) ≤ x 92 ∧
-          d (Plantri.pt (t 10)) (centers x 7) ≤ x 92
-      have a := abs_le.mp (near 9)
-      have b := abs_le.mp (near 10)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [ht 9,ht 10]
-      exact ⟨(rod18 h).le,(rod16 h).le⟩
-    · change t 10 ≤ t 11 ∧ t 11-t 10 < π ∧
-          d (Plantri.pt (t 10)) (centers x 8) ≤ x 92 ∧
-          d (Plantri.pt (t 11)) (centers x 8) ≤ x 92
-      have a := abs_le.mp (near 10)
-      have b := abs_le.mp (near 11)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [ht 10,ht 11]
-      exact ⟨(rod17 h).le,(rod20 h).le⟩
-    · change t 11 ≤ t 12 ∧ t 12-t 11 < π ∧
-          d (Plantri.pt (t 11)) (centers x 9) ≤ x 92 ∧
-          d (Plantri.pt (t 12)) (centers x 9) ≤ x 92
-      have a := abs_le.mp (near 11)
-      have b := abs_le.mp (near 12)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [ht 11,ht 12]
-      exact ⟨(rod21 h).le,(rod22 h).le⟩
-    · change t 12 ≤ t 0 + 2*π ∧ t 0 + 2*π-t 12 < π ∧
-          d (Plantri.pt (t 12)) (centers x 10) ≤ x 92 ∧
-          d (Plantri.pt (t 0 + 2*π)) (centers x 10) ≤ x 92
-      have a := abs_le.mp (near 12)
-      have b := abs_le.mp (near 0)
-      norm_num [ref,Grid.unit] at a b
-      refine ⟨by linarith only [a,b,pi_pos],by linarith only [a,b,pi_pos],?_⟩
-      rw [Plantri.wrap,ht 12,ht 0]
-      exact ⟨(rod23 h).le,(rod3 h).le⟩
-  constructor
-  · refine ⟨13,by decide,labels,θ,rfl,rfl,?_,?_,?_⟩
-    · intro i hi j hj eq
-      exact (by decide +kernel : ∀ i j : Fin 13, labels i = labels j → i.val = j.val) ⟨i,hi⟩ ⟨j,hj⟩ eq
-    · intro p
-      rw [(by decide +kernel : ∀ y, y ∈ target.b ↔ ∃ i : Fin 13, y = (labels i,labels (i.val+1))) p]
-      exact ⟨fun ⟨i,e⟩ => ⟨i,i.isLt,e⟩,fun ⟨i,hi,e⟩ => ⟨⟨i,hi⟩,e⟩⟩
-    intro i hi
-    obtain ⟨a,b,c,d⟩ := arcs ⟨i,hi⟩
-    exact ⟨a,arc_inside b (rangeSq h).2 c d⟩
-  intro p hp
-  obtain ⟨i,rfl⟩ := (by decide +kernel : ∀ y ∈ target.f, ∃ i : Fin 27, y = triangles i) p hp
+      d (Plantri.pt (θ (i.val + 1))) (centers x (labels i)) ≤ x 92 := by
+  intro θ i
+  fin_cases i
+  · obtain ⟨u, v⟩ := arc_step (near 0) (near 1) ⟨rfl, rfl⟩
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 0)) (centers x 0) ≤ x 92 ∧ d (Plantri.pt (t 1)) (centers x 0) ≤ x 92
+    rw [ht 0, ht 1]; exact ⟨(rod2 h).le, (rod0 h).le⟩
+  · obtain ⟨u, v⟩ := arc_step (near 1) (near 2) ⟨rfl, rfl⟩
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 1)) (centers x 1) ≤ x 92 ∧ d (Plantri.pt (t 2)) (centers x 1) ≤ x 92
+    rw [ht 1, ht 2]; exact ⟨(rod1 h).le, (rod4 h).le⟩
+  · obtain ⟨u, v⟩ := arc_step (near 2) (near 3) ⟨rfl, rfl⟩
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 2)) (centers x 2) ≤ x 92 ∧ d (Plantri.pt (t 3)) (centers x 2) ≤ x 92
+    rw [ht 2, ht 3]; exact ⟨(rod5 h).le, (rod6 h).le⟩
+  · obtain ⟨u, v⟩ := arc_step (near 3) (near 4) ⟨rfl, rfl⟩
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 3)) (centers x 3) ≤ x 92 ∧ d (Plantri.pt (t 4)) (centers x 3) ≤ x 92
+    rw [ht 3, ht 4]; exact ⟨(rod7 h).le, (rod8 h).le⟩
+  · obtain ⟨u, v⟩ := arc_step (near 4) (near 5) ⟨rfl, rfl⟩
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 4)) (centers x 4) ≤ x 92 ∧ d (Plantri.pt (t 5)) (centers x 4) ≤ x 92
+    rw [ht 4, ht 5]; exact ⟨(rod9 h).le, (rod10 h).le⟩
+  · obtain ⟨u, v⟩ := arc_step (near 5) (near 6) ⟨rfl, rfl⟩
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 5)) (centers x 5) ≤ x 92 ∧ d (Plantri.pt (t 6)) (centers x 5) ≤ x 92
+    rw [ht 5, ht 6]; exact ⟨(rod11 h).le, (rod12 h).le⟩
+  · obtain ⟨u, v⟩ := arc_step (near 6) (near 7) ⟨rfl, rfl⟩
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 6)) (centers x 6) ≤ x 92 ∧ d (Plantri.pt (t 7)) (centers x 6) ≤ x 92
+    rw [ht 6, ht 7]; exact ⟨(rod13 h).le, (rod14 h).le⟩
+  · obtain ⟨u, v⟩ := arc_step (near 7) (near 8) ⟨rfl, rfl⟩
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 7)) (centers x 20) ≤ x 92 ∧ d (Plantri.pt (t 8)) (centers x 20) ≤ x 92
+    rw [ht 7, ht 8]; exact ⟨(rod15 h).le, (rod25 h).le⟩
+  · obtain ⟨u, v⟩ := arc_step (near 8) (near 9) ⟨rfl, rfl⟩
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 8)) (centers x 19) ≤ x 92 ∧ d (Plantri.pt (t 9)) (centers x 19) ≤ x 92
+    rw [ht 8, ht 9]; exact ⟨(rod24 h).le, (rod19 h).le⟩
+  · obtain ⟨u, v⟩ := arc_step (near 9) (near 10) ⟨rfl, rfl⟩
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 9)) (centers x 7) ≤ x 92 ∧ d (Plantri.pt (t 10)) (centers x 7) ≤ x 92
+    rw [ht 9, ht 10]; exact ⟨(rod18 h).le, (rod16 h).le⟩
+  · obtain ⟨u, v⟩ := arc_step (near 10) (near 11) ⟨rfl, rfl⟩
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 10)) (centers x 8) ≤ x 92 ∧ d (Plantri.pt (t 11)) (centers x 8) ≤ x 92
+    rw [ht 10, ht 11]; exact ⟨(rod17 h).le, (rod20 h).le⟩
+  · obtain ⟨u, v⟩ := arc_step (near 11) (near 12) ⟨rfl, rfl⟩
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 11)) (centers x 9) ≤ x 92 ∧ d (Plantri.pt (t 12)) (centers x 9) ≤ x 92
+    rw [ht 11, ht 12]; exact ⟨(rod21 h).le, (rod22 h).le⟩
+  · obtain ⟨u, v⟩ := arc_wrap (near 12) (near 0)
+    refine ⟨u, v, ?_⟩
+    change d (Plantri.pt (t 12)) (centers x 10) ≤ x 92 ∧ d (Plantri.pt (t 0 + 2 * π)) (centers x 10) ≤ x 92
+    rw [Plantri.wrap, ht 12, ht 0]; exact ⟨(rod23 h).le, (rod3 h).le⟩
+
+private theorem witness_face (h : Root x) (i : Fin 27) :
+    let p := triangles i
+    ∃ q ∈ D, d q (centers x p.1) ≤ x 92 ∧
+      d q (centers x p.2.1) ≤ x 92 ∧ d q (centers x p.2.2) ≤ x 92 := by
   fin_cases i
   · exact ⟨(x 64, x 65),inside0 h,(rod26 h).le,(rod27 h).le,(rod28 h).le⟩
   · exact ⟨((5787861/10000000), (2154336/10000000)),inside2 h,slack2_0 h,slack2_15 h,slack2_14 h⟩
@@ -223,12 +209,34 @@ theorem witness (h : Root x) : Witness target (centers x) (x 92) := by
   · exact ⟨((-1416546/10000000), (-2089838/10000000)),inside21 h,slack21_12 h,slack21_17 h,slack21_18 h⟩
   · exact ⟨(x 88, x 89),inside22 h,(rod64 h).le,(rod62 h).le,(rod63 h).le⟩
   · exact ⟨((-5594855/10000000), (-4209104/10000000)),inside26 h,slack26_19 h,slack26_18 h,slack26_20 h⟩
+
+theorem witness (h : Root x) : Witness target (centers x) (x 92) := by
+  choose t ht near using angle h
+  let θ : ℕ → ℝ := fun i => if hi : i < 13 then t ⟨i,hi⟩ else t 0 + 2*π
+  have arcs := witness_arcs h t ht near
+  constructor
+  · refine ⟨13,by decide,labels,θ,rfl,rfl,?_,?_,?_⟩
+    · intro i hi j hj eq
+      exact labels_inj ⟨i,hi⟩ ⟨j,hj⟩ eq
+    · intro p
+      change p ∈ targetB.toFinset ↔ _
+      rw [List.mem_toFinset, targetB_eq, List.mem_map]
+      constructor
+      · rintro ⟨i, _, heq⟩; exact ⟨i.val, i.isLt, heq.symm⟩
+      · rintro ⟨i, hi, rfl⟩; exact ⟨⟨i, hi⟩, List.mem_finRange _, rfl⟩
+    intro i hi
+    obtain ⟨a,b,c,d⟩ := arcs ⟨i,hi⟩
+    exact ⟨a,arc_inside b (rangeSq h).2 c d⟩
+  intro p hp
+  change p ∈ targetF.toFinset at hp
+  rw [List.mem_toFinset, targetF_eq, List.mem_map] at hp
+  obtain ⟨i, _, rfl⟩ := hp
+  exact witness_face h i
+
 theorem realized : Covers (centers solution) (candidate^2) := by
   have hs : 0 ≤ solution 92 := by linarith [(rangeSq root).1]
   rw [candidate,sq_sqrt hs]
   exact witness_covers disk (witness root)
 
-#print axioms witness
-#print axioms realized
 end
 end Cover21

@@ -22,5 +22,4 @@ theorem done13 : Closed [] := piece13 done9 done11 done12
 theorem noB12 {g : Mesh 21} (disk : Disk g) (better : FeasibleBelow TwentyOne.limit g)
     (size : g.b.card=12) : False :=
   Rim12.noRim disk better size library done13
-#print axioms noB12
 end B12Forest

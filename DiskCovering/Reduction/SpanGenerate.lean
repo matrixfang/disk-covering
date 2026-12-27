@@ -100,7 +100,4 @@ theorem walk_distance {n m : ℕ} {g : Mesh n} {i j : Fin n} {z : Layout n} {s :
       sq_nonneg (l*((z i).1-(z j).1)-((z j).1-(z a).1)),
       sq_nonneg (l*((z i).2-(z j).2)-((z j).2-(z a).2))]
 
-#print axioms FixedRim.generate_span
-#print axioms FixedRim.layers_complete
-#print axioms walk_distance
 end DiskCover.Plantri

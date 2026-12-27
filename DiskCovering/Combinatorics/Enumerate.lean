@@ -158,10 +158,4 @@ theorem audit_target {cat : Finset (Mesh n)} (pass : audit cat = true)
     ∃ g ∈ cat, ∃ (z : Layout n) (s : ℝ), s < t ∧ Witness g z s :=
   unoriented_target hn ht le ((audit_iff cat).mp pass) better
 
-#print axioms enumerate_up_to_mirror
-#print axioms audit_target
-#print axioms mem_enumerate
-#print axioms enumerate_complete
-#print axioms enumerate_target
-#print axioms audit_iff
 end DiskCover.Plantri

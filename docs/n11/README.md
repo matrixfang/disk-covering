@@ -8,7 +8,7 @@
 0.379983853119838689722261606136093214308718956152215317016389
 ```
 
-[精确值](../../DiskCovering/N11/Optimal.lean) 为 √(z₅₆)，其中 z 是 [110 元方程组](../../DiskCovering/N11/Exact/Input.lean) 在指定闭盒内的唯一实根，下标从 0 开始。证明对竞争布局没有对称性假设。根的唯一性限于这个盒子，最优布局的全局唯一性未证。
+[精确值](../../DiskCovering/N11/Optimal.lean) 为 √(z₅₆)，其中 z 是 [110 元方程组](../../DiskCovering/N11/Exact/Input.lean) 在指定闭盒内的唯一实根，下标从 0 开始。[Statement.lean](../../DiskCovering/N11/Statement.lean) 还同步提供 `global11_metric`、显式覆盖构造 `covering_construction11`、通用下界 `lower_bound11`、Arena $(1,1)$ 容器形式 `global11_arena` 以及 11 个单位闭圆盘最大被覆盖半径 $R_{11}=1/r_{11}$ 的 `global11_max_disc`（`2.631690772619808205521501159505696105167116847823853445969749` 与末位 `+1` 之间）。证明对竞争布局没有对称性假设。根的唯一性限于这个盒子，最优布局的全局唯一性未证。
 
 <p align="center"><img src="../../assets/n11/layout.svg" width="480" alt="十一圆覆盖示意图，2 和 6 为内盘，其余九盘覆盖边界"></p>
 

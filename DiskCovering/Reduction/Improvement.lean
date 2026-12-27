@@ -118,12 +118,4 @@ theorem Reduction.weaker_sound : Reduction.Sound (Reduction.weaker n) (FeasibleB
   obtain ⟨b,f⟩ := (of_decide_eq_true e : h.b = g.b ∧ h.f ⊆ g.f)
   exact (Dominates.of_subset b f).below
 
-#print axioms ImprovementPreserved.exclude
-#print axioms CompleteBelow.preserves
-#print axioms PrunedSafe.preserves
-#print axioms Same.dominates
-#print axioms Reduction.retain
-#print axioms Reduction.dedup_sound
-#print axioms Reduction.weaker_sound
-#print axioms ImprovementPreserved.trim
 end DiskCover.Plantri

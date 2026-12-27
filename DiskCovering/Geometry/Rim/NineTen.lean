@@ -93,10 +93,5 @@ theorem preserves : ImprovementPreserved catalogue ((radius 9)^2) := by
   exact complete g d f ⟨z,s,lt.trans candidate.1,w⟩
 
 end Ten
-#print axioms Nine.candidate
-#print axioms Nine.unique_layer
-#print axioms Nine.preserves
-#print axioms Ten.candidate
-#print axioms Ten.preserves
 end
 end DiskCover.Plantri.FixedRim

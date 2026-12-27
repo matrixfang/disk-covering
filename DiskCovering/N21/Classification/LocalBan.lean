@@ -1,5 +1,6 @@
 import DiskCovering.N21.Classification.LocalSeed
 import DiskCovering.N21.Classification.Radial21
+import DiskCovering.Geometry.Turn
 namespace DiskCover.TwentyOne
 open Plantri Plantri.Grid Real LocalProjection
 variable {n : ℕ} {z : Layout n} {s : ℝ} {u : ℕ → Fin n} {θ : ℕ → ℝ}
@@ -120,5 +121,4 @@ theorem forbidden (lt : s < limit) (arc : Arcs z s 14 u θ) (lap : θ 14=θ 0+2*
   all_goals unfold Grid.unit at g1 g2 g3 g4
   all_goals norm_num [Grid.B,Grid.unit]
   all_goals linarith
-#print axioms forbidden
 end DiskCover.TwentyOne

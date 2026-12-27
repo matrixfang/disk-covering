@@ -18,10 +18,10 @@ $$
 
 **MinMax Arena, *Equal discs covering a disc*, P87**，[数据集](https://minmaxarena.com/data/circles-cover-disc.json)，`generatedAt` 为 `2026-12-26T02:22:34.581Z`，许可为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[本地节选](third_party/minmax-p87.json)仅保留两个实例的标识、完整 `answer` 和来源元数据，并附下载原文件的 SHA-256。在线文件会更新。
 
-| 实例 | 数据集所列历史构型 | 输入半径 | 复算后的 Lean 有理上界 |
+| 实例 | 数据集所列历史构型 | 输入半径 | Lean 覆盖上界与见证 |
 | --- | --- | --- | --- |
 | [p87-n11-v1](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n11-v1) | Hans Melissen，1997 | 0.379983854 | [0.37998385311983868974](DiskCovering/N11/Upper/RationalBound.lean) |
-| [p87-n21-v1](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n21-v1) | Jeremy Tan，2018 | 0.262845073 | [0.26284507240358458070](DiskCovering/N21/Upper/Upper21.lean) |
+| [p87-n21-v1](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n21-v1) | Jeremy Tan，2018 | 0.262845073 | [精确根覆盖见证 Realized21](DiskCovering/N21/Upper/Realized21.lean) |
 
 构型署名依据数据集的 `knownBest.source` 及 Erich Friedman 汇编的 [*Circles Covering Circles*](https://erich-friedman.github.io/packing/circovcir/)。这些署名指历史构型。九位小数的具体坐标取自 MinMax Arena，两个实例的 `holder` 均为空。
 

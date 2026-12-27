@@ -15,25 +15,29 @@ lake exe cache get
 
 ## 验证了什么
 
-[脚本](../scripts/verify.sh)先执行 `lake build DiskCovering`。[统一入口](../DiskCovering.lean)同时导入两个案例和子盘推论。以下计数包括各入口本身。
+[脚本](../scripts/verify.sh)先执行 `lake build DiskCovering`。[统一入口](../DiskCovering.lean)同时导入标准题面规格 [Spec.lean](../DiskCovering/Spec.lean)、两个案例和子盘推论。以下计数包括各入口本身。
 
 | 案例 | 本地依赖闭包 | 审计清单 | 不重复报告数 |
 | --- | ---: | --- | ---: |
-| [十一圆](n11/README.md) | 317 | [N11.lean](../audits/N11.lean) | 780 |
-| [二十一圆及子盘推论](n21/README.md) | 389 | [N21.lean](../audits/N21.lean) | 1,527 |
+| [十一圆](n11/README.md) | 127 | [N11.lean](../audits/N11.lean) | 796 |
+| [二十一圆及子盘推论](n21/README.md) | 156 | [N21.lean](../audits/N21.lean) | 1,281 |
 
-两个闭包重叠 58 个模块，加上统一入口共 649 个本地库模块。二十一圆复用十一圆目录下的角度网格和有向边唯一性引理，没有导入十一圆最优性定理。原始 Sieve IV 包的 388 个模块合入时，复用的 [Unique](../DiskCovering/N11/Classification/Unique.lean) 还导入了 [Collapse](../DiskCovering/Reduction/Collapse.lean)，所以二十一圆闭包增加一个模块。
+两个闭包仅共享 42 个与具体圆盘数无关的核心模块（包括 [Spec](../DiskCovering/Spec.lean)、[CosineBounds](../DiskCovering/Optimization/CosineBounds.lean)、[AngleGrid](../DiskCovering/Optimization/AngleGrid.lean)、[UniqueSides](../DiskCovering/Reduction/UniqueSides.lean)、[QuadraticElimination](../DiskCovering/Optimization/QuadraticElimination.lean) 等），`DiskCovering/N11/` 与 `DiskCovering/N21/` 之间零交叉导入，加上统一入口共 242 个本地库模块。
 
-随后脚本在 Lake 环境中分别执行两份审计清单。Sieve IV 原包的 1,532 份报告中有 5 次重复。合入时按定理名去重。[核对程序](../scripts/check-axioms.awk)按名称和预期公理列表逐条检查，拒绝缺项、重复和额外公理。二十一圆中 9 个定理的公理列表较短，已在审计清单中逐项标注。成功时末尾应显示
+随后脚本在 Lake 环境中依次执行两份公理清单与独立内核常量图审计：
+
+1. [核对程序](../scripts/check-axioms.awk)按名称和预期公理列表逐条检查 `audits/N11.lean` 与 `audits/N21.lean`，拒绝缺项、重复和任何非标公理。成功时输出：
 
 ```text
 'global11' depends on axioms: [propext, Classical.choice, Quot.sound]
-780 axiom reports verified
+796 axiom reports verified
 'Cover21.global21' depends on axioms: [propext, Classical.choice, Quot.sound]
-1527 axiom reports verified
+1281 axiom reports verified
 ```
 
-这些报告反映所列定理的传递公理依赖。请同时阅读坐标形式的主定理，核对它是否确实表达了想证明的问题。定理允许任意平面圆心，半径非负，覆盖整个闭单位圆盘。最小多项式和布局唯一性不在结论中。
+2. [KernelAudit.lean](../audits/KernelAudit.lean) 首先通过无证明转换的 `example` 锁死所有公开定理（`global11`、`global11_metric`、`DiskCovering.N11.global`、`DiskCovering.N11.global_metric`、`Cover21.global21`、`Cover21.global21_metric`、`DiskCovering.N21.global`、`DiskCovering.N21.global_metric`、`DiskCovering.feasibleRadiiSq_eq_metric`）的字面类型签名，随后遍历内核 `Environment` 中上述公开入口与推论传递可达的全部 `ConstantInfo` 依赖 DAG，确保零 `unsafe`、零项目 `opaque`、零 `@[extern]` / `@[implemented_by]` 替换，且公理严格限于 `[propext, Classical.choice, Quot.sound]`（不含 `sorryAx`、`Lean.ofReduceBool` 或 `Lean.trustCompiler`）。
+
+请同时阅读 [Spec.lean](../DiskCovering/Spec.lean) 与各案例 `Statement.lean`，可直接对照初等实坐标形式与 Mathlib `Metric.closedBall` 标准度量空间形式。定理允许任意平面圆心，半径非负，覆盖整个闭单位圆盘。最小多项式和布局唯一性不在结论中。
 
 ## 单独复核十一圆
 

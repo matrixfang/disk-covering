@@ -105,5 +105,4 @@ theorem aligned {c : Layout 6} {s : ℝ} (cov : Covers c s) (lt : s < (5542/1000
   let j : ↥(univ.erase v) := ⟨i,mem_erase.mpr ⟨ne,mem_univ _⟩⟩
   exact ⟨e j,by simpa only [Equiv.symm_apply_apply,j] using good⟩
 
-#print axioms aligned
 end DiskCover.Probe

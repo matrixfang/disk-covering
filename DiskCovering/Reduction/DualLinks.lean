@@ -102,7 +102,6 @@ theorem lower_link (hi : i ∈ v) (hq : q ∈ D)
   exact rb (step a b ⟨ha,la,_,inside,ir,ar⟩ ⟨hb,lb,_,inside,ir,bs⟩
     ⟨_,inside,ir,ar,bs⟩ ra)
 
-#print axioms lower_link
 
 def closer (c : Layout n) (q : P) (i j : Fin n) := d q (c i) < d q (c j)
 
@@ -212,5 +211,4 @@ theorem exact_weights (strict : StrictCells c v) (ne : v.Nonempty)
     exact add_right_cancel (id.trans (by abel : F l - F i = F j - F i + (F l - F j)))
   exact rev _ _ hi hj touch (down j hj i ⟨hi,gt,swap _ _ touch⟩)
 
-#print axioms exact_weights
 end DiskCover.Plantri

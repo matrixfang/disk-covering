@@ -1,4 +1,6 @@
-import DiskCovering.N11.Classification.Unique
+import DiskCovering.Reduction.UniqueSides
+import DiskCovering.Reduction.Collapse
+import DiskCovering.N11.Classification.Grid
 import DiskCovering.N11.Classification.Target
 
 namespace DiskCover.Plantri.FixedRim.Eleven
@@ -97,7 +99,6 @@ theorem branch {s : State b t} {e : Edge} (h : Need s e) (L : List F)
     rcases List.mem_cons.mp a with rfl|p
     · exact .inl m
     exact .inr (ih p)
-#print axioms normalized
 end DiskCover.Plantri.FixedRim.Eleven
 
 namespace DiskCover.Plantri.FixedRim.Eleven

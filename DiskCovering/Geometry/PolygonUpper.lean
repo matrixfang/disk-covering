@@ -72,5 +72,4 @@ theorem upper (hm : 5 ≤ m) : Covers (sites m) ((radius m)^2) := by
       rw [add_sub_cancel_left]
       exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr (le_of_not_ge small)) (sub_nonpos.mpr u))
 
-#print axioms upper
 end DiskCover.Polygon

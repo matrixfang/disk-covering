@@ -84,5 +84,4 @@ theorem avoid_ok (w : Witness g z s) (lt : s < limit) (a : Arcs z s B u θ)
     exact forbidden lt arc l (p v) (lift x) (lift y) (lift c) (lift d')
   · rfl
 
-#print axioms avoid_ok
 end DiskCover.TwentyOne

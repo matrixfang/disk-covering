@@ -108,5 +108,4 @@ theorem candidate_witness {z : Z} (h : Root z) : Witness targetRow (candidate z)
   · exact ⟨hit 42,hit 43,hit 44⟩
   · exact ⟨hit 45,hit 46,hit 47⟩
   · exact ⟨hit 48,hit 49,hit 50⟩
-#print axioms candidate_witness
 end DiskCover.Plantri.Grid

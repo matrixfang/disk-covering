@@ -129,6 +129,4 @@ theorem Rim.shrink (al : a+2 < l) (big : 3 < l)
   intro x hx y hy eq
   unfold eraseAt at eq
   split_ifs at eq <;> have := w.inj _ (by omega) _ (by omega) eq <;> omega
-#print axioms Rim.grow
-#print axioms Rim.shrink
 end DiskCover.Plantri

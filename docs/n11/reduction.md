@@ -24,9 +24,9 @@ $$
 
 ## 从任意覆盖到 49 行
 
-[State](../../DiskCovering/N11/Classification/State.lean) 的 `normalized` 从改善覆盖出发，经同半径对偶化、固定外圈和换标得到九外或十外状态，保留面数上界、外边义务、反向面义务和低于阈值的见证。[Unique](../../DiskCovering/N11/Classification/Unique.lean) 对合法剖分的构造归纳，证明每条有向边至多属于一个面，并证明规范换标保持这一性质。
+[State](../../DiskCovering/N11/Classification/State.lean) 的 `normalized` 从改善覆盖出发，经同半径对偶化、固定外圈和换标得到九外或十外状态，保留面数上界、外边义务、反向面义务和低于阈值的见证。[UniqueSides](../../DiskCovering/Reduction/UniqueSides.lean) 对合法剖分的构造归纳，证明每条有向边至多属于一个面，并证明规范换标保持这一性质。
 
-[枚举树](../../DiskCovering/N11/Classification/Tables/ET9D0G0.lean) 每次选择仍未满足的有向边。Lean 的[选择引理](../../DiskCovering/N11/Classification/Tables/EP9.lean) 核验该边的所有可能第三顶点，并对每种选择分别证明结论。分支可因有向边冲突、角差矛盾或超出面数上界而结束。其余终端由 [Motion](../../DiskCovering/N11/Classification/Motion.lean) 验证可以把旧面交点复制给某一行的全部面，同时保持外圈关系。由此构造低于同一阈值的目录见证。搜索顺序、哪个分支可剪、终端应该对应哪一行，都由 Python 提议，Lean 逐项验证。
+[枚举树](../../DiskCovering/N11/Classification/Tables/ET9D0Batch0.lean) 每次选择仍未满足的有向边。Lean 的[选择引理](../../DiskCovering/N11/Classification/Tables/ET9Base.lean) 核验该边的所有可能第三顶点，并对每种选择分别证明结论。分支可因有向边冲突、角差矛盾或超出面数上界而结束。其余终端由 [Motion](../../DiskCovering/N11/Classification/Motion.lean) 验证可以把旧面交点复制给某一行的全部面，同时保持外圈关系。由此构造低于同一阈值的目录见证。搜索顺序、哪个分支可剪、终端应该对应哪一行，都由 Python 提议，Lean 逐项验证。
 
 | 外圈 | 递归节点 | 终端替代 | 超预算分支 | 角差冲突规则 | 代表行 |
 |---|---:|---:|---:|---:|---:|
@@ -40,10 +40,10 @@ $$
 [CosineBounds](../../DiskCovering/Optimization/CosineBounds.lean) 把一整周分成 10⁷ 单位。对于整数 n 满足 |n| ≤ 15000000，`Grid.approx` 证明
 
 $$
- |C(n)-10^{29}\cos(nπ/5000000)|\le 5\cdot10^{17}.
+ |C(n)-10^{18}\cos(n\pi/5000000)|\le 4000.
 $$
 
-先将角度除以 2²⁶，以 π 的有理包围和余弦二次近似得到初始界。每次倍角用整数除法向下取整，误差最多变为原来的四倍再加一。正弦通过余角转换。[Grid](../../DiskCovering/N11/Classification/Grid.lean) 据此证明圆周弧长上界、跨边上界、投影端点和距离代价。端点投影非负时用短弧支持引理，其他情况使用负范数下界。
+先将角度除以 $2^9$，以 $\pi$ 的有理包围和余弦六阶泰勒近似得到初始界，再做 9 次倍角迭代；每次倍角向下取整，误差严格受控。正弦通过余角转换。[Grid](../../DiskCovering/N11/Classification/Grid.lean) 与 [AngleGrid](../../DiskCovering/Optimization/AngleGrid.lean) 据此证明圆周弧长上界、跨边上界、投影端点和距离代价。端点投影非负时用短弧支持引理，其他情况使用负范数下界。
 
 [投影模板](../../DiskCovering/N11/Classification/ProjectionLeaf.lean) 在归约阶段共用于 302 个投影叶证明，含 42 个直接排除和 260 个分段叶。每个叶中，Lean 对距离不等式进行投影并在线性消元时消去全部自由点。分段使用 `Grid.cut`，若加上一个角差上界会导致矛盾，就能在另一侧保留反向不等式。每个新上界的最短路都有由 `Grid.link` 构造的加法证明。六行的全部分段和最后余区间逐一排除。原始权重文件、浮点优化、Python 区间计算及目录统计均不作为 Lean 公理。
 

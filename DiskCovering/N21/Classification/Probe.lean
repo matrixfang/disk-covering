@@ -56,5 +56,4 @@ theorem split5 {l h : ℤ} {z : Layout 5} (cover : Cover l h z) (p : I) (v : Val
   · exact d u
   exact e u
 
-#print axioms clash
 end DiskCover.Probe

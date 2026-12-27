@@ -57,8 +57,5 @@ theorem preserves : ImprovementPreserved both limit := by
   rintro ⟨c,s,lt,cov⟩
   obtain ⟨g,h,z,w⟩ := fixed cov lt
   exact ⟨g,h,z,s,lt,w⟩
-#print axioms fixed
-#print axioms optimum_witness
-#print axioms preserves
 end
 end DiskCover.Plantri.FixedRim.Eleven

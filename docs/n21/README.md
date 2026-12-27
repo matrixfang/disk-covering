@@ -6,13 +6,20 @@
 IsLeast {r : ℝ | 0 ≤ r ∧ ∃ c : Layout 21, Covers c (r^2)} candidate
 ```
 
-[Statement.lean](../../DiskCovering/N21/Statement.lean) 的 `Cover21.global21` 把圆心和距离展开为实坐标，同时给出
+[Statement.lean](../../DiskCovering/N21/Statement.lean) 的 `Cover21.global21`（及 `Metric.closedBall` 标准形式 `Cover21.global21_metric`）把圆心和距离展开为实坐标，同时给出
 
 ```text
 0.262845072403584580653861950178999493509063772851358688245421
   < r₂₁ <
 0.262845072403584580653861950178999493509063772851358688245422
 ```
+
+同文件还单独导出了面向 MinMax Arena P87（`p87-n21-v1`）核验的四项顶层定理：
+
+- **显式覆盖构造（上界）** `Cover21.covering_construction21`：直接给出由 `centers solution`（[Coords21.lean](../../DiskCovering/N21/Exact/Coords21.lean) 中的 20 个活跃圆心与 $(44/100,0)$ 处的 14 号盘）构成的 21 个圆心以半径 `candidate` 覆盖闭单位圆盘（底层证明见 [Realized21.lean](../../DiskCovering/N21/Upper/Realized21.lean) 的 `Cover21.realized`）。
+- **显式通用下界** `Cover21.lower_bound21`：对任意非负半径 $r$ 与任意 21 个圆心 $c : \operatorname{Fin} 21 \to \mathbb R^2$，只要覆盖闭单位圆盘即有 $\text{candidate} \le r$（底层归约与正应力刚性见 [Goal21.lean](../../DiskCovering/N21/Classification/Goal21.lean) 与 [Optimal.lean](../../DiskCovering/N21/Optimal.lean)）。
+- **Arena $[0,2]^2$ 容器形式** `Cover21.global21_arena`：圆心平移至 $(1,1)$ 的闭单位圆盘 $(p_1-1)^2+(p_2-1)^2\le 1$ 的最小覆盖半径 `IsLeast` 定理。
+- **P87 倒数目标形式** `Cover21.global21_max_disc`：21 个单位闭圆盘（半径 $1$）所能覆盖的最大目标圆盘半径 $R_{21}=1/r_{21}$ 的 `IsGreatest` 定理，并夹在 `3.804522530536746642619791670871356364690208294356161797466086` 与末位 `+1` 之间。
 
 竞争布局允许圆心重合、退化和任意不对称。未主张最优布局唯一。上界和下界使用同一实数，即 [Candidate21.lean](../../DiskCovering/N21/Exact/Candidate21.lean) 中 173 元方程组的隔离根第 92 项的平方根，编号从 0 开始。第 92 项自身是平方半径。由 `minimum_eq`，该半径也等于紧性证明得到的 `DiskCover.TwentyOne.R`。
 

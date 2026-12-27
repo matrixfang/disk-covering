@@ -1,6 +1,6 @@
 import DiskCovering.N21.Classification.Debt21
 import DiskCovering.N21.Classification.Six21
-import DiskCovering.N11.Classification.Unique
+import DiskCovering.Reduction.UniqueSides
 
 namespace DiskCover.TwentyOne
 open Plantri Plantri.FixedRim Finset Real Winding
@@ -98,7 +98,6 @@ theorem closed_covers (ok : Surface g) (w : Witness g z s) : Covers z s := by
   rw [close] at eq endpos
   linarith
 
-#print axioms closed_covers
 end DiskCover.TwentyOne
 
 namespace DiskCover.TwentyOne
@@ -165,6 +164,4 @@ theorem enough_ok {R : List (Pair n)} (w : Witness g z s) (lt : s < limit)
     simpa only [boundary,mesh,b] using w.1
   exact used_bound ok m lt
 
-#print axioms used_bound
-#print axioms enough_ok
 end DiskCover.TwentyOne

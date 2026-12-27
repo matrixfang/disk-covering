@@ -20,7 +20,5 @@ theorem interval :
   have nonneg : 0 ≤ candidate := sqrt_nonneg _
   constructor <;> nlinarith only [h.1,h.2,eq,nonneg]
 
-#print axioms root
-#print axioms interval
 end
 end Cover21

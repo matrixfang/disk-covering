@@ -77,5 +77,4 @@ theorem blocked (hp : p ∈ D) (hq : q ∈ D) (ip : Near c v i p) (iq : ¬ Near 
 def Touch (c : Layout n) (v : Finset (Fin n)) (i j : Fin n) :=
   ∃ p ∈ D, Near c v i p ∧ Near c v j p
 
-#print axioms blocked
 end DiskCover.Plantri

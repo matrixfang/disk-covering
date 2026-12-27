@@ -23,5 +23,4 @@ theorem upper : Covers (lift ∘ centers) ((bound : ℝ)^2) := by
   rw [← Rat.cast_pow]
   exact (check_iff _ _).mp (by decide +kernel)
 
-#print axioms upper
 end DiskCover.Eleven

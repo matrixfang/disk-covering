@@ -83,6 +83,4 @@ theorem allow_ok (book : Book) (w : Witness g z s) (lt : s < limit)
     exact ⟨x,sub t,e⟩
   · rfl
 
-#print axioms orbit
-#print axioms allow_ok
 end DiskCover.FaceProjection

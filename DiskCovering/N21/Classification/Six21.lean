@@ -1,5 +1,5 @@
 import DiskCovering.N21.Classification.Blocks
-import DiskCovering.N21.Classification.Hops21
+import DiskCovering.N21.Classification.Origin21
 namespace DiskCover.TwentyOne
 open Plantri Plantri.FixedRim Finset Real
 
@@ -65,7 +65,4 @@ theorem preserved {t : ℝ} (le : t ≤ limit) : ImprovementPreserved remaining 
   have f : FeasibleBelow t h := eq.dominates.below ⟨z,s,lt,w⟩
   exact Exists.intro h (And.intro a f)
 
-#print axioms six_obstruction
-#print axioms rim_range
-#print axioms preserved
 end DiskCover.TwentyOne

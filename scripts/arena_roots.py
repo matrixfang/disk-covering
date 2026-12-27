@@ -154,8 +154,9 @@ def rebuild(n, answer):
         k = max(i for i in range(-100, 101) if works(i))
         if f'| 14 => (({k}/100), 0)' not in (folder / 'Exact/Coords21.lean').read_text():
             raise ValueError('Slack center mismatch')
-        pairs.insert(14, (Fraction(k, 100), 0))
-    target = folder / 'Upper' / ('RationalBound.lean' if n == 11 else 'Upper21.lean')
+        print('Realized21.lean: exact witness and slack disk 14 match')
+        return None
+    target = folder / 'Upper/RationalBound.lean'
     old = target.read_text()
     rows = ''.join(f'  | {i if i<n-1 else "_"} => ({a}, {b})\n' for i, (a, b) in enumerate(pairs))
     new = old.split('open Rational\n')[0] + 'open Rational\n' + (
@@ -170,7 +171,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     ctx.dps = 150
     data = json.loads((ROOT / 'third_party/minmax-p87.json').read_text())
-    tables = [rebuild(n, data['instances'][str(n)]['answer']) for n in ORDER]
+    tables = [res for n in ORDER if (res := rebuild(n, data['instances'][str(n)]['answer'])) is not None]
     for target, new in tables:
         if new != target.read_text():
             if not args.write:

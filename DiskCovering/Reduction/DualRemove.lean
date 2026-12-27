@@ -208,7 +208,4 @@ theorem Rim.conn_drop (al : a+2 < l) (inner : ¬ Outer u l k)
     exact (path ms mr).mpr ar
   exact step _ _ mr ms ⟨edge,ij,ji⟩ ar
 
-#print axioms Surface.lose_vertex
-#print axioms Surface.lose_edge
-#print axioms Rim.conn_drop
 end DiskCover.Plantri

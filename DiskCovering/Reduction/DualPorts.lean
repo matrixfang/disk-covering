@@ -142,7 +142,6 @@ theorem port_strict (strict : StrictCells c v) (hi : i ∈ v) (hj : j ∈ v) (hk
   exact ne (unique_event strict hi hj hk ij jk ki iq jq
     (fun a ha => e.symm.le.trans (iq _ ha)) ip jp kp)
 
-#print axioms events_two
 
 theorem rank_two (a b c x y z : P) :
     dot a x * dot b y * dot c z + dot a y * dot b z * dot c x +
@@ -185,6 +184,5 @@ theorem rays_two (strict : StrictCells c v) (hi : i ∈ v) (ip : Near c v i p)
     (gx _ b.1 b.2.1.symm jk b.2.2.1)) (gy _ r.1 r.2.1.symm h.2.symm r.2.2.1)
   linarith only [e,pos,pos']
 
-#print axioms rays_two
 
 end DiskCover.Plantri

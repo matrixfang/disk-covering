@@ -1,32 +1,13 @@
 import DiskCovering.N21.Upper.Realized21
-import DiskCovering.N21.Classification.Local21
-import DiskCovering.N21.Classification.Bracket21
+import DiskCovering.Reduction.Improvement
 
 namespace Cover21
-open DiskCover DiskCover.Plantri DiskCover.TwentyOne Real
-attribute [local irreducible] localCat
-set_option maxRecDepth 8192
+open DiskCover DiskCover.Plantri Real
 
 theorem square : candidate^2 = solution 92 :=
   sq_sqrt (by linarith [(rangeSq root).1])
 
 theorem nonneg : 0 ≤ candidate := sqrt_nonneg _
-
-theorem upper_exact : R ≤ candidate := attained.2 ⟨nonneg,_,realized⟩
-
-theorem reducedWith (book : FaceProjection.Book) :
-    ImprovementPreserved (catalogue book) (solution 92) := by
-  apply screened_preserved
-  rw [← square]
-  unfold limit
-  nlinarith only [interval.2,nonneg]
-
-#print axioms reducedWith
-theorem reduced : ImprovementPreserved localCat (solution 92) := by
-  apply local_preserved
-  rw [← square]
-  unfold limit
-  nlinarith only [interval.2,nonneg]
 
 theorem goal_iff :
     IsLeast {r : ℝ | 0 ≤ r ∧ ∃ c : Layout 21, Covers c (r^2)} candidate ↔
@@ -44,12 +25,4 @@ theorem goal_iff :
   by_contra! lt
   exact no ⟨c,r^2,by rw [← square]; nlinarith only [hr,lt],w⟩
 
-theorem sufficient (exclude : ∀ g ∈ localCat, ¬FeasibleBelow (solution 92) g) :
-    IsLeast {r : ℝ | 0 ≤ r ∧ ∃ c : Layout 21, Covers c (r^2)} candidate :=
-  goal_iff.mpr (reduced.exclude exclude)
-
-#print axioms upper_exact
-#print axioms reduced
-#print axioms goal_iff
-#print axioms sufficient
 end Cover21

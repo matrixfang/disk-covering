@@ -90,4 +90,3 @@ def FanFace (w : Cycle c v) (f : Face n) : Prop :=
 
 end
 end DiskCover.Plantri
-#print axioms DiskCover.Plantri.pivot_end

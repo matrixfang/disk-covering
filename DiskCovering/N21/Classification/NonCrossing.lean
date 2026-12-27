@@ -1,4 +1,4 @@
-import DiskCovering.N11.Classification.Unique
+import DiskCovering.Reduction.UniqueSides
 namespace DiskCover.Plantri.FixedRim
 open Finset
 variable {n : ℕ} {g : Mesh n} {W : Fin n → Fin n → ℝ}
@@ -80,7 +80,6 @@ theorem integrate (d : Disk g) (rev : ∀ i j, W i j = -W j i)
     have rk := rev k a
     rcases l with ⟨rfl,rfl|rfl|rfl⟩|⟨rfl,rfl|rfl|rfl⟩ <;> split_ifs <;> first | contradiction | linarith
 
-#print axioms integrate
 end DiskCover.Plantri.FixedRim
 
 namespace DiskCover.Plantri.FixedRim
@@ -156,7 +155,6 @@ theorem current_exact (d : Disk g) (source : root ∈ g.b) (red : Fin n → Prop
       m ⟨z,x⟩ ⟨z,y⟩ c b
     simp [current,x,y,z,e]
   · simp [current,x,y,z]
-#print axioms current_exact
 end DiskCover.Plantri.FixedRim
 
 namespace DiskCover.Plantri.FixedRim
@@ -200,7 +198,6 @@ theorem separate (d : Disk g) (iso : Relabel g h σ) (red : Fin n → Prop)
     split_ifs <;> tauto
   exact (sub_eq_zero.mp (e.symm.trans zero)).symm
 
-#print axioms separate
 end DiskCover.Plantri.FixedRim
 
 namespace DiskCover.Plantri.FixedRim
@@ -275,5 +272,4 @@ theorem planar_ok (d : Disk g) (iso : Relabel g h σ)
   have f := run v l (by omega) size (fun _ _ _ => blue _ (by omega) (by omega) (by omega))
   linarith
 
-#print axioms planar_ok
 end DiskCover.Plantri.FixedRim

@@ -1,4 +1,3 @@
-import DiskCovering.N21.Classification.CommonPoint
 import DiskCovering.N21.Classification.Origin21
 import DiskCovering.N21.Classification.Windows21
 
@@ -81,7 +80,6 @@ theorem fee_ok (w : Witness h z s) (lt : s < limit) {v i j : Fin n}
   norm_num [Grid.unit]
   linarith
 
-#print axioms fee_ok
 end DiskCover.TwentyOne
 
 namespace DiskCover.TwentyOne
@@ -175,5 +173,4 @@ theorem room_ok (w : Witness h z s) (lt : s < limit) (origin : ∃ v, d (0,0) (z
   intro i _
   exact paths_ok (radial_ok w lt a lap seq A sub v c) i _ i 0 (by simp [Cost])
 
-#print axioms room_ok
 end DiskCover.TwentyOne

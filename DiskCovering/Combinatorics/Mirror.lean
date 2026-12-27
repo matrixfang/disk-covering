@@ -107,7 +107,4 @@ theorem unoriented_target {cat : Finset (Mesh n)} (hn : 3 ≤ n)
   obtain ⟨h,hh,rfl⟩ := mem_image.mp m
   exact ⟨h,hh,_,s,lt,reflect_witness w⟩
 
-#print axioms both_iff
-#print axioms reflect_witness
-#print axioms unoriented_target
 end DiskCover.Plantri

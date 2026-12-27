@@ -110,5 +110,4 @@ theorem witness_covers (ok : Disk g) (w : Witness g z s) : Covers z s := by
   rw [close] at eq endpos
   linarith
 
-#print axioms witness_covers
 end DiskCover.Plantri

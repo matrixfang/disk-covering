@@ -110,8 +110,4 @@ theorem motions_sound (rank : Pack n → ℕ) {ps : List (Motion n)}
   obtain ⟨p,m,h⟩ := (of_decide_eq_true e : ∃ p ∈ ps, B ⊆ A.image p.face)
   exact p.dominates (valid p m) h
 
-#print axioms by_completions
-#print axioms inclusion_sound
-#print axioms Motion.dominates
-#print axioms motions_sound
 end DiskCover.Plantri.FixedRim

@@ -26,5 +26,4 @@ theorem cycleExclude {width : ℕ} {F : Pattern} {start : ℕ} {es : List Bound}
     obtain ⟨⟨rfl,p⟩,q⟩ := h
     exact ih _ _ q (link b (primitive_ok lt a lap m e p))
 
-#print axioms cycleExclude
 end DiskCover.RimProjection

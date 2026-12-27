@@ -1,5 +1,5 @@
 import DiskCovering.N21.Classification.AngleDag
-import DiskCovering.N21.Classification.LocalProjection
+import DiskCovering.Optimization.LocalProjection
 namespace DiskCover.AngleDag
 open Plantri.Grid ProofDag LocalProjection
 
@@ -37,7 +37,6 @@ theorem checked_pair {ts : List (List Bound × List (Node Bound ℕ) × ℕ)}
         exact ok.1
       | succ n => exact ih ok.2 t d
 
-#print axioms checked_pair
 def incidence (p : ℕ → P) (θ : ℕ → ℝ) (j : ℕ) (s : ℝ) : Row → Prop
   | .rod i k .. => d (p i) (p k) ≤ s
   | .arc i .. => p i = Plantri.pt (θ i-θ j)
@@ -68,5 +67,30 @@ theorem reject_paths {input : List Bound} {steps : List (Node Bound ℕ)}
         linarith
       · simpa [B,Holds] using get _ m ⟨j,i,u⟩ (by simp [asks])
 
-#print axioms reject_paths
+theorem reject_paths_uninflated {input : List Bound} {steps : List (Node Bound ℕ)}
+    {j a b : ℕ} {rs : List Row} {θ : ℕ → ℝ} {s : ℝ} {p : ℕ → P}
+    (projections : checkUninflated a b rs = true) (paths : pathCheck input steps j rs = true)
+    (valid : ∀ e ∈ input, Holds θ e) (small : s ≤ ((a:ℝ)/b)^2)
+    (hit : ∀ r ∈ rs, incidence p θ j s r) : False := by
+  unfold pathCheck at paths
+  cases h : execute (verify input) [] steps with
+  | none => simp [h] at paths
+  | some db =>
+    rw [h] at paths
+    have get (r) (m : r ∈ rs) (e) (k : e ∈ asks j r) : Holds θ e :=
+      bounds valid h _ (of_decide_eq_true (List.all_eq_true.mp paths e
+        (List.mem_flatMap.mpr ⟨r,m,k⟩)))
+    apply reject_uninflated projections small p
+    intro r m
+    cases r with
+    | rod => exact hit _ m
+    | arc i l u x y g =>
+      refine ⟨θ i-θ j,hit _ m,?_,?_⟩
+      · have t := get _ m ⟨i,j,l⟩ (by simp [asks])
+        unfold Holds B at t
+        unfold B
+        dsimp at t
+        linarith
+      · simpa [B,Holds] using get _ m ⟨j,i,u⟩ (by simp [asks])
+
 end DiskCover.AngleDag

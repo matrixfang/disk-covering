@@ -163,5 +163,4 @@ decreasing_by
     have := rim.bound surf
     omega
 
-#print axioms build
 end DiskCover.Plantri

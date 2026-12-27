@@ -71,5 +71,4 @@ theorem certificate_iff {a b c : Fin n} (ab : a ≠ b) (bc : b ≠ c) (ca : c �
     Safe cat (seedTri a b c) ↔ CompleteUpToMirror cat :=
   ⟨closure_complete ab bc ca,fun all => safe_of_complete all (.tri a b c ab bc ca)⟩
 
-#print axioms certificate_iff
 end DiskCover.Plantri

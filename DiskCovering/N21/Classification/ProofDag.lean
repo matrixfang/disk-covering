@@ -81,6 +81,4 @@ theorem reuse {A B I J T : Type} [Preorder T]
   exact old ⟨map a,lt_of_le_of_lt (price a) (lt_of_lt_of_le h le),
     fun j k => lift _ _ (m _ (sub j k))⟩
 
-#print axioms root
-#print axioms reuse
 end DiskCover.ProofDag

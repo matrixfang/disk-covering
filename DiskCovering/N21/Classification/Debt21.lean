@@ -59,6 +59,4 @@ theorem debt_ok {g h : Mesh n} {σ : Equiv.Perm (Fin n)} {allow}
   change A ⊆ T at sub
   exact (side_budget sub back).trans (by omega)
 
-#print axioms side_budget
-#print axioms debt_ok
 end DiskCover.TwentyOne

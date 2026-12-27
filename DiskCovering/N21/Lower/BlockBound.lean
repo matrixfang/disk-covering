@@ -62,7 +62,5 @@ theorem verifyMinor {v : P} {k m w a b c x y t : ℝ} (hx : Close v.1 x) (hy : C
   constructor <;> rw [abs_le] <;> constructor <;>
     linarith only [p,q,r,abs_le.mp h₁,h₂,h₃]
 
-#print axioms verifyMinor
-#print axioms loss_eq
 end
 end Cover21

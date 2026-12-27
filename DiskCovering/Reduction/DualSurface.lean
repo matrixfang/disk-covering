@@ -171,4 +171,3 @@ theorem Surface.sep (e : E i k) {r s u z : Fin n}
 
 end DiskCover.Plantri
 
-#print axioms DiskCover.Plantri.Surface.sep

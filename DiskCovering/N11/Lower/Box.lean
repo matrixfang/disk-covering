@@ -69,5 +69,4 @@ theorem minorChecks {z : Z} (hz : z ∈ box) : BlockBounds (candidate z) (wt z) 
   · exact verifyMinor (narrow (tight10 hz) (by norm_num)) (narrow (tight11 hz) (by norm_num)) (narrow (tight107 hz) (by norm_num)) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   · exact verifyMinor (narrow (tight12 hz) (by norm_num)) (narrow (tight13 hz) (by norm_num)) (narrow (tight108 hz) (by norm_num)) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   · exact verifyMinor (narrow (tight14 hz) (by norm_num)) (narrow (tight15 hz) (by norm_num)) (narrow (tight109 hz) (by norm_num)) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-#print axioms minorChecks
 end DiskCover.Plantri.Grid

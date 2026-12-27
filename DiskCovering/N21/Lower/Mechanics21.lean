@@ -1,11 +1,12 @@
 import DiskCovering.N21.Lower.Weights21
 import DiskCovering.N21.Lower.BlockBound
 import DiskCovering.N21.Upper.Rods21
+
 namespace Cover21
 open DiskCover Finset
 noncomputable section
-set_option maxHeartbeats 24000000
-set_option maxRecDepth 20000
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 8192
 abbrev Frame := ℕ → P
 def X : Frame
   | 0 => (solution 0,solution 1)
@@ -142,26 +143,171 @@ theorem activeA (i : Fin 12) : DiskCover.sq (arc X i) = 1 := by
   · exact sphere11 root
   · exact sphere12 root
   · exact sphere8 root
-theorem expand68 (f : Fin 68 → ℝ) : ∑ i, f i = f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 + f 10 + f 11 + f 12 + f 13 + f 14 + f 15 + f 16 + f 17 + f 18 + f 19 + f 20 + f 21 + f 22 + f 23 + f 24 + f 25 + f 26 + f 27 + f 28 + f 29 + f 30 + f 31 + f 32 + f 33 + f 34 + f 35 + f 36 + f 37 + f 38 + f 39 + f 40 + f 41 + f 42 + f 43 + f 44 + f 45 + f 46 + f 47 + f 48 + f 49 + f 50 + f 51 + f 52 + f 53 + f 54 + f 55 + f 56 + f 57 + f 58 + f 59 + f 60 + f 61 + f 62 + f 63 + f 64 + f 65 + f 66 + f 67 := by
-  simp only [Fin.sum_univ_succ,Fin.sum_univ_zero,add_zero]
-  simp only [← add_assoc]
-  rfl
-theorem expand12 (f : Fin 12 → ℝ) : ∑ i, f i = f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 + f 10 + f 11 := by
-  simp only [Fin.sum_univ_succ,Fin.sum_univ_zero,add_zero]
-  simp only [← add_assoc]
-  rfl
 theorem narrow {i : Fin 173} {a : ℤ} (h : numerator i = a) :
     |solution i - (a:ℝ)/10^88| ≤ 1/10^65 := by
   have u := root.1 i
   rw [mid,h] at u
   exact u
-theorem subClose {x y a b : ℝ} (h : |x-a| ≤ 1/10^65) (g : |y-b| ≤ 1/10^65)
-    (q : |a-b| ≤ 2) : Close (x-y) (a-b) := by
-  refine ⟨abs_le.mpr ?_,q⟩
-  constructor <;> linarith [abs_le.mp h, abs_le.mp g]
-theorem oneClose {x a : ℝ} (h : |x-a| ≤ 1/10^65) (q : |a| ≤ 2) : Close x a :=
-  ⟨h.trans (by norm_num),q⟩
-#print axioms activeR
-#print axioms activeA
+
+private def S68 : ℤ := 100000000000000000000000000000000000000000000000000000000000000000000
+private def S20 : ℤ := 100000000000000000000
+private def S40 : ℤ := 10000000000000000000000000000000000000000
+private def S60 : ℤ := 1000000000000000000000000000000000000000000000000000000000000
+
+def approx20 (idx : ℕ) : ℤ := (numTree.getD 0 idx) / S68
+
+private theorem approx20_close (i : Fin 173) :
+    |solution i - (approx20 i.val : ℝ) / (S20 : ℝ)| ≤ 2 / (S20 : ℝ) := by
+  have hi := abs_le.mp (root.1 i)
+  unfold mid at hi
+  have hnum : numTree.getD 0 i.val = numerator i := numTree_eq i
+  have hpos : (0 : ℤ) < S68 := by decide
+  have hdiv := Int.mul_ediv_add_emod (numerator i) S68
+  have hr0 : (0 : ℝ) ≤ ((numerator i % S68 : ℤ) : ℝ) := by
+    exact_mod_cast Int.emod_nonneg (numerator i) hpos.ne'
+  have hr1 : ((numerator i % S68 : ℤ) : ℝ) ≤ (S68 : ℝ) := by
+    exact_mod_cast (Int.emod_lt_of_pos (numerator i) hpos).le
+  have hcast : (numerator i : ℝ) =
+      (S68 : ℝ) * (approx20 i.val : ℝ) + ((numerator i % S68 : ℤ) : ℝ) := by
+    unfold approx20
+    rw [hnum]
+    exact_mod_cast hdiv.symm
+  have hgap : (numerator i : ℝ) / 10^88 - (approx20 i.val : ℝ) / (S20 : ℝ) =
+      ((numerator i % S68 : ℤ) : ℝ) / 10^88 := by
+    rw [hcast]
+    norm_num [S68, S20]
+    ring
+  have hg0 : (0 : ℝ) ≤ ((numerator i % S68 : ℤ) : ℝ) / 10^88 := div_nonneg hr0 (by positivity)
+  have hg1 : ((numerator i % S68 : ℤ) : ℝ) / 10^88 ≤ 1 / (S20 : ℝ) := by
+    rw [div_le_iff₀ (by positivity : (0 : ℝ) < 10^88)]
+    refine hr1.trans ?_
+    norm_num [S68, S20]
+  have hstep : (1 : ℝ) / 10^65 + 1 / (S20 : ℝ) ≤ 2 / (S20 : ℝ) := by norm_num [S20]
+  rw [abs_le]
+  constructor <;> linarith
+
+def frame20 (u : ℕ) : ℤ × ℤ :=
+  if Nat.ble 46 u then (S20, 0)
+  else (approx20 (2 * u), approx20 (2 * u + 1))
+
+private theorem frame20_close (u : Fin 47) :
+    |(X u.val).1 - ((frame20 u.val).1 : ℝ) / (S20 : ℝ)| ≤ 2 / (S20 : ℝ) ∧
+    |(X u.val).2 - ((frame20 u.val).2 : ℝ) / (S20 : ℝ)| ≤ 2 / (S20 : ℝ) := by
+  by_cases hlt : u.val < 46
+  · have hx : X u.val = (solution ⟨2 * u.val, by omega⟩, solution ⟨2 * u.val + 1, by omega⟩) := by
+      fin_cases u <;> first | rfl | (dsimp at hlt; omega)
+    have hble : Nat.ble 46 u.val = false := by
+      rw [Bool.eq_false_iff]
+      intro h
+      exact Nat.not_le.mpr hlt (Nat.le_of_ble_eq_true h)
+    simp only [frame20, hble, Bool.false_eq_true, ↓reduceIte, hx]
+    exact ⟨approx20_close ⟨2 * u.val, by omega⟩, approx20_close ⟨2 * u.val + 1, by omega⟩⟩
+  · have hu : u.val = 46 := by omega
+    rw [hu]
+    norm_num [X, frame20, S20]
+
+def checkMinor20 (k100 m qx qy qt a b c : ℤ) : Bool :=
+  Plantri.Grid.intLeBool (qx.natAbs : ℤ) (2 * S20) &&
+  Plantri.Grid.intLeBool (qy.natAbs : ℤ) (2 * S20) &&
+  Plantri.Grid.intLeBool (qt.natAbs : ℤ) (2 * S20) &&
+  Plantri.Grid.intLeBool ((10000000000 * qt * m * qx * qy - b * S60).natAbs : ℤ) S60 &&
+  Plantri.Grid.intLeBool ((a + 4) * 100 * S60)
+    (10000000000 * qt * (k100 * S40 + 100 * m * (qx * qx))) &&
+  Plantri.Grid.intLeBool ((c + 4) * 100 * S60)
+    (10000000000 * qt * (k100 * S40 + 100 * m * (qy * qy)))
+
+private theorem minor20_sound {v : P} {w : ℝ} {k100 m qx qy qt a b c : ℤ}
+    (hvx : |v.1 - (qx : ℝ) / (S20 : ℝ)| ≤ 4 / (S20 : ℝ))
+    (hvy : |v.2 - (qy : ℝ) / (S20 : ℝ)| ≤ 4 / (S20 : ℝ))
+    (hw : |w - (qt : ℝ) / (S20 : ℝ)| ≤ 2 / (S20 : ℝ))
+    (hk : |(k100 : ℝ) / 100| ≤ 2) (hm : |(m : ℝ)| ≤ 32)
+    (ok : checkMinor20 k100 m qx qy qt a b c = true) :
+    Minor ((k100 : ℝ) / 100) (m : ℝ) w v (a : ℝ) (b : ℝ) (c : ℝ) := by
+  simp only [checkMinor20, Bool.and_eq_true, Plantri.Grid.intLeBool_iff,
+    Int.natCast_natAbs] at ok
+  rcases ok with ⟨⟨⟨⟨⟨hqx, hqy⟩, hqt⟩, h1⟩, h2⟩, h3⟩
+  have hqx_r : |(qx : ℝ)| ≤ 2 * (S20 : ℝ) := by exact_mod_cast hqx
+  have hqy_r : |(qy : ℝ)| ≤ 2 * (S20 : ℝ) := by exact_mod_cast hqy
+  have hqt_r : |(qt : ℝ)| ≤ 2 * (S20 : ℝ) := by exact_mod_cast hqt
+  have h1_r : |10000000000 * (qt : ℝ) * (m : ℝ) * (qx : ℝ) * (qy : ℝ) - (b : ℝ) * (S60 : ℝ)| ≤ (S60 : ℝ) := by
+    exact_mod_cast h1
+  have h2_r : ((a : ℝ) + 4) * 100 * (S60 : ℝ) ≤
+      10000000000 * (qt : ℝ) * ((k100 : ℝ) * (S40 : ℝ) + 100 * (m : ℝ) * ((qx : ℝ) * (qx : ℝ))) := by
+    exact_mod_cast h2
+  have h3_r : ((c : ℝ) + 4) * 100 * (S60 : ℝ) ≤
+      10000000000 * (qt : ℝ) * ((k100 : ℝ) * (S40 : ℝ) + 100 * (m : ℝ) * ((qy : ℝ) * (qy : ℝ))) := by
+    exact_mod_cast h3
+  have cx : Close v.1 ((qx : ℝ) / (S20 : ℝ)) := by
+    refine ⟨hvx.trans (by norm_num [S20]), ?_⟩
+    rw [abs_div, abs_of_pos (by norm_num [S20] : (0 : ℝ) < S20)]
+    norm_num [S20] at hqx_r ⊢; linarith
+  have cy : Close v.2 ((qy : ℝ) / (S20 : ℝ)) := by
+    refine ⟨hvy.trans (by norm_num [S20]), ?_⟩
+    rw [abs_div, abs_of_pos (by norm_num [S20] : (0 : ℝ) < S20)]
+    norm_num [S20] at hqy_r ⊢; linarith
+  have cw : Close w ((qt : ℝ) / (S20 : ℝ)) := by
+    refine ⟨hw.trans (by norm_num [S20]), ?_⟩
+    rw [abs_div, abs_of_pos (by norm_num [S20] : (0 : ℝ) < S20)]
+    norm_num [S20] at hqt_r ⊢; linarith
+  apply verifyMinor cx cy cw hk hm
+  · rw [abs_le] at h1_r ⊢
+    norm_num [S20, S60] at h1_r ⊢
+    constructor <;> linarith
+  · norm_num [S20, S40, S60] at h2_r ⊢
+    linarith
+  · norm_num [S20, S40, S60] at h3_r ⊢
+    linarith
+
+def checkRodMinor (idx : Fin 68) (a b c : ℤ) : Bool :=
+  let e := ends idx
+  let u := frame20 e.1
+  let v := frame20 e.2
+  checkMinor20 100 12 (u.1 - v.1) (u.2 - v.2) (approx20 (93 + idx.val)) a b c
+
+private theorem ends_lt (idx : Fin 68) : (ends idx).1 < 47 ∧ (ends idx).2 < 47 := by
+  revert idx; decide
+
+theorem rodMinorExplicit (idx : Fin 68) (a b c : ℤ)
+    (ok : checkRodMinor idx a b c = true) :
+    Minor 1 12 (weight idx) (vec X idx) (a : ℝ) (b : ℝ) (c : ℝ) := by
+  have he := ends_lt idx
+  have hu := frame20_close ⟨(ends idx).1, he.1⟩
+  have hv := frame20_close ⟨(ends idx).2, he.2⟩
+  dsimp only at hu hv
+  have hw := approx20_close (wi idx)
+  have hvx : |(vec X idx).1 - (((frame20 (ends idx).1).1 - (frame20 (ends idx).2).1 : ℤ) : ℝ) / (S20 : ℝ)| ≤ 4 / (S20 : ℝ) := by
+    have h24 : (2 : ℝ) / (S20 : ℝ) + 2 / (S20 : ℝ) = 4 / (S20 : ℝ) := by ring
+    simp only [vec, Prod.fst_sub, Int.cast_sub, sub_div]
+    rw [abs_le]
+    constructor <;> linarith [abs_le.mp hu.1, abs_le.mp hv.1, h24]
+  have hvy : |(vec X idx).2 - (((frame20 (ends idx).1).2 - (frame20 (ends idx).2).2 : ℤ) : ℝ) / (S20 : ℝ)| ≤ 4 / (S20 : ℝ) := by
+    have h24 : (2 : ℝ) / (S20 : ℝ) + 2 / (S20 : ℝ) = 4 / (S20 : ℝ) := by ring
+    simp only [vec, Prod.snd_sub, Int.cast_sub, sub_div]
+    rw [abs_le]
+    constructor <;> linarith [abs_le.mp hu.2, abs_le.mp hv.2, h24]
+  have hm := minor20_sound hvx hvy hw (by norm_num : |((100 : ℤ) : ℝ) / 100| ≤ 2)
+    (by norm_num : |((12 : ℤ) : ℝ)| ≤ 32) ok
+  unfold weight
+  simpa using hm
+
+def checkArcMinor (idx : Fin 12) (a b c : ℤ) : Bool :=
+  let u := frame20 (20 + idx.val)
+  checkMinor20 (-111) 32 u.1 u.2 (approx20 (161 + idx.val)) a b c
+
+theorem arcMinorExplicit (idx : Fin 12) (a b c : ℤ)
+    (ok : checkArcMinor idx a b c = true) :
+    Minor (-111/100) 32 (radial idx) (arc X idx) (a : ℝ) (b : ℝ) (c : ℝ) := by
+  have hu := frame20_close ⟨20 + idx.val, by omega⟩
+  have hw := approx20_close (li idx)
+  have hpos : (0 : ℝ) < S20 := by norm_num [S20]
+  have hvx : |(arc X idx).1 - ((frame20 (20 + idx.val)).1 : ℝ) / (S20 : ℝ)| ≤ 4 / (S20 : ℝ) :=
+    hu.1.trans (by norm_num [S20])
+  have hvy : |(arc X idx).2 - ((frame20 (20 + idx.val)).2 : ℝ) / (S20 : ℝ)| ≤ 4 / (S20 : ℝ) :=
+    hu.2.trans (by norm_num [S20])
+  have hm := minor20_sound hvx hvy hw (by norm_num : |((-111 : ℤ) : ℝ) / 100| ≤ 2)
+    (by norm_num : |((32 : ℤ) : ℝ)| ≤ 32) ok
+  unfold radial
+  simpa [div_eq_mul_inv] using hm
+
 end
 end Cover21

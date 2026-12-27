@@ -321,5 +321,4 @@ theorem stiff {X : Frame11} {w : Fin 51 → ℝ} {l : Fin 9 → ℝ}
   have a := pinned x
   simp only [sub_zero,add_zero,← add_assoc] at a ⊢
   exact a
-#print axioms stiff
 end DiskCover.Plantri.Grid

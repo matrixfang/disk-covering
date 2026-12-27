@@ -17,7 +17,7 @@ python3 scripts/arena_roots.py
 | 11 | 9 | 9 | 11 | 110 / 110 |
 | 21 | 13 | 14 | 20 | 173 / 173 |
 
-加上 `--write` 可重新生成 [11 盘](../DiskCovering/N11/Upper/RationalBound.lean)和 [21 盘](../DiskCovering/N21/Upper/Upper21.lean)的有理圆心表。两个有理上界半径是预先选定、留有舍入余量的常数。表格与半径是否构成覆盖由 Lean 的 [Rational.check_iff](../DiskCovering/Certificates/Rational.lean) 验证。
+加上 `--write` 可重新生成 [11 盘](../DiskCovering/N11/Upper/RationalBound.lean)的有理圆心表（该有理上界由 Lean 的 [Rational.check_iff](../DiskCovering/Certificates/Rational.lean) 验证）；21 盘已直接用隔离盒精确根在 [Realized21](../DiskCovering/N21/Upper/Realized21.lean) 中验证覆盖，无需单独维护有理数暴力枚举表，脚本会核对全部 173 个隔离盒分子与 [Slack21](../DiskCovering/N21/Upper/Slack21.lean) / [Coords21](../DiskCovering/N21/Exact/Coords21.lean) 中的第 14 号圆心 $(44/100,0)$。
 
 ```sh
 ./scripts/verify.sh

@@ -83,5 +83,4 @@ theorem early {P : Finset (Pair n)} {m target : ℕ} (t : Closing target P m) :
     have w := (card_le_card sub).trans (card_insert_le _ _)
     omega
 
-#print axioms early
 end DiskCover.TwentyOne

@@ -108,5 +108,4 @@ theorem rim_one_ray (strict : StrictCells c v) (one : Single c v)
   rw [cross0,ax,by'] at id
   linarith only [id,mul_pos ay bx]
 
-#print axioms rim_one_ray
 end DiskCover.Plantri

@@ -52,5 +52,4 @@ theorem restrict {cat : Finset (Mesh n)} (safe : ImprovementPreserved cat t)
   rw [eq] at b
   exact ⟨h,mem_filter.mpr ⟨m,b⟩,z,r,lt,w⟩
 
-#print axioms restrict
 end DiskCover.TwentyOne

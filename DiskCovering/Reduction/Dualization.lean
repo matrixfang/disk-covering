@@ -64,9 +64,5 @@ theorem same_radius {s : ℝ} (cov : Covers c s) (lt : s < 1) :
   obtain ⟨g,du⟩ := dualization n c u ne strict one
   exact pad du.2.1 (extract sub du)
 
-#print axioms dualization
-#print axioms target
-#print axioms catalogue_target
-#print axioms same_radius
 
 end DiskCover.Plantri

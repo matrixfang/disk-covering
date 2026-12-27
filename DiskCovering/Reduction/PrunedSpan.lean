@@ -155,11 +155,4 @@ theorem PrunedSafe.restrict_span {cat : Finset (Mesh n)} {a b c : Fin n} {T : â„
   intro h _ w
   exact or_iff_not_imp_left.mpr fun small => no_diagonal bound big (le_of_not_gt small) w
 
-#print axioms edge_distance
-#print axioms anchor_distance
-#print axioms edge_span
-#print axioms diagonal_span
-#print axioms no_diagonal
-#print axioms PrunedSafe.restrict_test
-#print axioms PrunedSafe.restrict_span
 end DiskCover.Plantri

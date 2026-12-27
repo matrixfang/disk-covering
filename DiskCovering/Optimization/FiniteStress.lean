@@ -45,6 +45,4 @@ theorem reject {I J : Type*} [Fintype I] [Fintype J]
 
 theorem radius21 : (1:ℝ) + 3*(12*(1/400)) + 8*(1/400) ≤ 111/100 := by norm_num
 
-#print axioms reject
-#print axioms radius21
 end DiskCover.FiniteStress

@@ -1,9 +1,14 @@
-import DiskCovering.N21.Classification.Cases
+import DiskCovering.Geometry.Extrema
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 namespace DiskCover
 open Finset
 variable {m n : ℕ}
+
+theorem diameter {p q a : P} {s : ℝ} (h : d p a ≤ s) (g : d q a ≤ s) :
+    d p q ≤ 4*s := by
+  unfold d at *
+  linarith only [h,g,sq_nonneg (p.1+q.1-2*a.1),sq_nonneg (p.2+q.2-2*a.2)]
 
 def Adj (i j : Fin m) : Prop := i.val ≤ j.val + 1 ∧ j.val ≤ i.val + 1 ∨
   i.val = 0 ∧ j.val+1 = m ∨ j.val = 0 ∧ i.val+1 = m
@@ -104,5 +109,4 @@ theorem capacity (v : Valid a k) (hm : 4 ≤ m) {c : Layout n} {s : ℝ}
   rw [card_insert_of_notMem hj', Fintype.card_fin] at up
   exact ⟨by simpa using hsum,by omega⟩
 
-#print axioms capacity
 end DiskCover

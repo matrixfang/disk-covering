@@ -51,6 +51,5 @@ theorem zone_lower {X : Frame11} {s r : ℝ} {t : ℕ → ℝ} {p : ℕ → P} {
   intro i
   rw [rotated_sq]
   exact (hits i).trans_lt h
-#print axioms zone_lower
 end
 end DiskCover.Plantri.Grid

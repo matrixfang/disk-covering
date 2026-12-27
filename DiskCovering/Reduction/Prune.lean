@@ -95,6 +95,4 @@ theorem prune_iff (gs : List (Mesh n)) :
     obtain ⟨k,p,q⟩ := all h (List.mem_toFinset.mp m)
     exact ⟨k,List.mem_toFinset.mpr p,Same.trans e q⟩
 
-#print axioms prune_spec
-#print axioms prune_iff
 end DiskCover.Plantri

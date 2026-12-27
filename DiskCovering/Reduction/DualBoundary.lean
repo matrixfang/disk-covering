@@ -258,6 +258,4 @@ theorem Filling.dual {w : Cycle c v} {g : Mesh n} (h : Filling w g) : Dual c v g
   ⟨h.1,h.2.1,⟨w.l,w.big,w.u,w.θ,w.close,w.turn,w.inj,h.2.2.1,
     fun i hi => ⟨(w.runs i hi).inc.le,(w.runs i hi).own⟩⟩,h.2.2.2⟩
 
-#print axioms cycle_exists
-#print axioms Filling.dual
 end DiskCover.Plantri

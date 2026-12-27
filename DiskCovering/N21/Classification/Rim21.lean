@@ -93,6 +93,4 @@ theorem bounds (cov : Covers c s) (hb : Outer c s B) (lt : s < (131423/500000:�
   have k := six_needed hz (by rw [div_lt_iff₀ (by norm_num : (0:ℝ) < (474308/1000000)^2)]; linarith)
   omega
 
-#print axioms central
-#print axioms bounds
 end DiskCover.TwentyOne

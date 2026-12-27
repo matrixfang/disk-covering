@@ -55,5 +55,4 @@ theorem witness_index {m : ℕ} {rows : Fin m → Row n}
   obtain ⟨i,_,rfl⟩ := mem_image.mp h
   exact ⟨i,w⟩
 
-#print axioms witness_index
 end DiskCover.Plantri.Cert

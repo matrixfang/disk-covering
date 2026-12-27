@@ -1,4 +1,4 @@
-import DiskCovering.N21.Classification.LocalProjection
+import DiskCovering.Optimization.LocalProjection
 namespace DiskCover.LocalProjection
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 8000
@@ -42,5 +42,4 @@ theorem validated : check 131423 500000 seed = true := by decide +kernel
 theorem banned {s : ℝ} (lt : s ≤ (131423/500000:ℝ)^2) (p : ℕ → P)
     (realize : ∀ r ∈ seed, Row.holds p s r) : False :=
   reject validated (by norm_num at lt ⊢; exact lt) p realize
-#print axioms banned
 end DiskCover.LocalProjection

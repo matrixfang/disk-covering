@@ -219,6 +219,4 @@ theorem fixed_complete {u : ℕ → Fin n} {l : ℕ} {allow : Fin n → Fin n �
   obtain ⟨h,m,e⟩ := generated d σ b (safe σ seq)
   exact ⟨h,m,σ,.inl e⟩
 
-#print axioms generated
-#print axioms fixed_complete
 end DiskCover.Plantri.FixedRim

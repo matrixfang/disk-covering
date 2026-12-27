@@ -1,4 +1,4 @@
-import DiskCovering.N21.Classification.Hops21
+import DiskCovering.N21.Classification.Origin21
 import DiskCovering.Reduction.BranchPrune
 
 namespace DiskCover.TwentyOne
@@ -74,9 +74,6 @@ theorem Cost.seam (w : Witness h z s) (lt : s < limit) (a : Arcs z s l u θ)
 theorem Cost.close (lap : θ l = θ 0 + 2*π) : Cost θ l 0 (-10000000) := by
   norm_num [Cost,Grid.unit]; linarith
 
-#print axioms Cost.direct
-#print axioms Cost.seam
-#print axioms Cost.nonnegative
 end DiskCover.TwentyOne
 
 namespace DiskCover.TwentyOne
@@ -166,5 +163,4 @@ theorem solvent_ok (w : Witness h z s) (lt : s < limit) (a : Arcs z s l u θ)
   intro i _
   exact paths_ok (jumps_sound w lt a lap seq A sub) i _ i 0 (by simp [Cost])
 
-#print axioms solvent_ok
 end DiskCover.TwentyOne

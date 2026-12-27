@@ -127,5 +127,4 @@ theorem closure_complete {a b c : Fin n} (ab : a ≠ b) (bc : b ≠ c) (ca : c �
     obtain ⟨k,p,q⟩ := done e
     exact ⟨k,p,Same.trans ⟨σ,.inl s.2⟩ q⟩
 
-#print axioms closure_complete
 end DiskCover.Plantri

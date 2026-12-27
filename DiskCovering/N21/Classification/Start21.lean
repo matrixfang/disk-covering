@@ -1,5 +1,5 @@
-import DiskCovering.N11.Classification.Unique
-import DiskCovering.N21.Classification.Layer21
+import DiskCovering.Reduction.UniqueSides
+import DiskCovering.N21.Classification.Origin21
 namespace DiskCover.TwentyOne
 open Finset Plantri Plantri.FixedRim Real
 variable {n l : ℕ} {g h : Mesh n} {σ : Equiv.Perm (Fin n)}
@@ -93,8 +93,6 @@ theorem first_ok (hl : 0 < l) {f : ℕ → Fin n} (best : Best l f) (A : Pack n)
       rw [fix _ (Nat.mod_lt _ hl) x p,fix _ (Nat.mod_lt _ hl) y q,e])]
   exact Nat.zero_le _
 
-#print axioms first_ok
-#print axioms best_shift
 end DiskCover.TwentyOne
 
 namespace DiskCover.TwentyOne
@@ -163,7 +161,6 @@ theorem roll {a : ℕ} (ha : a < l) (close : u l = u 0) (lap : θ l = θ 0 + 2*�
   rw [← Plantri.wrap (x-2*π),sub_add_cancel] at q
   exact q
 
-#print axioms roll
 end DiskCover.TwentyOne
 
 namespace DiskCover.TwentyOne
@@ -253,5 +250,4 @@ theorem generate_best {g : Mesh n} (d : Disk g) (w : FeasibleBelow t g)
   contradiction
 
 
-#print axioms generate_best
 end DiskCover.TwentyOne

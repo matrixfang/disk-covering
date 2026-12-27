@@ -3,7 +3,7 @@ open DiskCover DiskCover.Plantri DiskCover.Plantri.FixedRim DiskCover.Frontier D
 namespace B12Forest
 set_option maxHeartbeats 24000000
 set_option maxRecDepth 16000
-private def batch10 : List (Node (List (Face 21)) (Rim12.Act 21)) :=
+private noncomputable def batch10 : List (Node (List (Face 21)) (Rim12.Act 21)) :=
   let l0 : List (Face 21) := [(2, 13, 12), (0, 12, 19), (11, 0, 19), (10, 11, 18), (9, 10, 18), (8, 9, 17), (7, 8, 16), (6, 7, 16), (5, 6, 15), (4, 5, 14), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]
   let l1 : List (Face 21) := ((3, 14, 13) :: l0)
   let l2 : List (Face 21) := ((5, 15, 14) :: l1)
@@ -123,9 +123,8 @@ private def batch10 : List (Node (List (Face 21)) (Rim12.Act 21)) :=
 ⟨l0,.split 3 14 20 [12, 13, 15, 16, 17, 18, 19, 20],[104, 6, 5, 4, 3, 2, 1, 0]⟩]
 
 theorem piece10 : Closed [(2, 13, 12), (0, 12, 19), (11, 0, 19), (10, 11, 18), (9, 10, 18), (8, 9, 17), (7, 8, 16), (6, 7, 16), (5, 6, 15), (4, 5, 14), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)] :=
-  stitch (ns:=batch10) (db:=[]) (by decide +kernel) nilDB
-#print axioms piece10
-private def batch11 : List (Node (List (Face 21)) (Rim12.Act 21)) :=
+  stitch12_kernel% ([]) (batch10) ([(2, 13, 12), (0, 12, 19), (11, 0, 19), (10, 11, 18), (9, 10, 18), (8, 9, 17), (7, 8, 16), (6, 7, 16), (5, 6, 15), (4, 5, 14), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]) (nilDB)
+private noncomputable def batch11 : List (Node (List (Face 21)) (Rim12.Act 21)) :=
   let l0 : List (Face 21) := [(6, 7, 16), (5, 6, 15), (4, 5, 14), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]
   let l1 : List (Face 21) := ((7, 8, 16) :: l0)
   let l2 : List (Face 21) := ((8, 9, 17) :: l1)
@@ -270,9 +269,8 @@ private def batch11 : List (Node (List (Face 21)) (Rim12.Act 21)) :=
 ⟨l0,.split 7 8 17 [12, 13, 14, 15, 16, 17],[123, 122, 121, 120, 66, 0]⟩]
 
 theorem piece11 (h0 : Closed [(2, 13, 12), (0, 12, 19), (11, 0, 19), (10, 11, 18), (9, 10, 18), (8, 9, 17), (7, 8, 16), (6, 7, 16), (5, 6, 15), (4, 5, 14), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]) : Closed [(6, 7, 16), (5, 6, 15), (4, 5, 14), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)] :=
-  stitch (ns:=batch11) (db:=[[(2, 13, 12), (0, 12, 19), (11, 0, 19), (10, 11, 18), (9, 10, 18), (8, 9, 17), (7, 8, 16), (6, 7, 16), (5, 6, 15), (4, 5, 14), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]]) (by decide +kernel) (addDB h0 nilDB)
-#print axioms piece11
-private def batch12 : List (Node (List (Face 21)) (Rim12.Act 21)) :=
+  stitch12_kernel% ([[(2, 13, 12), (0, 12, 19), (11, 0, 19), (10, 11, 18), (9, 10, 18), (8, 9, 17), (7, 8, 16), (6, 7, 16), (5, 6, 15), (4, 5, 14), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]]) (batch11) ([(6, 7, 16), (5, 6, 15), (4, 5, 14), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]) ((addDB h0 nilDB))
+private noncomputable def batch12 : List (Node (List (Face 21)) (Rim12.Act 21)) :=
   let l0 : List (Face 21) := [(4, 5, 15), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]
   let l1 : List (Face 21) := ((5, 6, 15) :: l0)
   let l2 : List (Face 21) := ((6, 7, 16) :: l1)
@@ -437,9 +435,8 @@ private def batch12 : List (Node (List (Face 21)) (Rim12.Act 21)) :=
 ⟨l0,.split 5 6 16 [12, 13, 14, 15, 16],[140, 139, 138, 85, 0]⟩]
 
 theorem piece12 : Closed [(4, 5, 15), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)] :=
-  stitch (ns:=batch12) (db:=[]) (by decide +kernel) nilDB
-#print axioms piece12
-private def batch13 : List (Node (List (Face 21)) (Rim12.Act 21)) :=
+  stitch12_kernel% ([]) (batch12) ([(4, 5, 15), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]) (nilDB)
+private noncomputable def batch13 : List (Node (List (Face 21)) (Rim12.Act 21)) :=
   let l0 : List (Face 21) := []
   let l1 : List (Face 21) := ((0, 1, 12) :: l0)
   let l2 : List (Face 21) := ((1, 2, 12) :: l1)
@@ -522,6 +519,5 @@ private def batch13 : List (Node (List (Face 21)) (Rim12.Act 21)) :=
 ⟨l0,.split 0 1 12 [12],[0]⟩]
 
 theorem piece13 (h0 : Closed [(4, 5, 14), (3, 4, 13), (2, 3, 13), (1, 2, 12), (0, 1, 12)]) (h1 : Closed [(6, 7, 16), (5, 6, 15), (4, 5, 14), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]) (h2 : Closed [(4, 5, 15), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]) : Closed [] :=
-  stitch (ns:=batch13) (db:=[[(4, 5, 14), (3, 4, 13), (2, 3, 13), (1, 2, 12), (0, 1, 12)], [(6, 7, 16), (5, 6, 15), (4, 5, 14), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)], [(4, 5, 15), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]]) (by decide +kernel) (addDB h0 (addDB h1 (addDB h2 nilDB)))
-#print axioms piece13
+  stitch12_kernel% ([[(4, 5, 14), (3, 4, 13), (2, 3, 13), (1, 2, 12), (0, 1, 12)], [(6, 7, 16), (5, 6, 15), (4, 5, 14), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)], [(4, 5, 15), (3, 4, 14), (2, 3, 13), (1, 2, 12), (0, 1, 12)]]) (batch13) ([]) ((addDB h0 (addDB h1 (addDB h2 nilDB))))
 end B12Forest

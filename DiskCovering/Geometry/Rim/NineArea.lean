@@ -143,7 +143,5 @@ theorem sector_lower {a x : ℝ} {c : P} (lo : 0 ≤ x) (hi : 2*x ≤ arccos (13
   unfold F at t
   linarith only [t,mul_le_mul_of_nonneg_left f xp]
 
-#print axioms sector_lower
-#print axioms sector_area
 end
 end DiskCover.Plantri.FixedRim.Nine

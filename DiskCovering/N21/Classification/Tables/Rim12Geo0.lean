@@ -6,13 +6,13 @@ namespace DiskCover.FaceProjection.Rim12Geo0
 open LocalProjection
 set_option maxHeartbeats 50000000
 set_option maxRecDepth 16000
-def path0 := DiskCover.AngleDag.certify (routeData% "+/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8`%!#$%&'()*d#f#h#j#l#n#p#r#+,d#-d#m@m@m@m@m@m@m@m@.T7p#") (by decide +kernel)
-def path1 := DiskCover.AngleDag.certify (routeData% "&/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8g#!#$%d#f#h#&'d#(d#)d#*d#+d#,d#-d#m@m@m@.|=k#n#q#t#w#z#") (by decide +kernel)
-def path2 := DiskCover.AngleDag.certify (routeData% "*/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8}$!#$%&'()d#f#h#j#l#n#p#*+d#,d#-d#m@m@m@m@m@m@m@.f8o#r#") (by decide +kernel)
-def path3 := DiskCover.AngleDag.certify (routeData% "%/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8U#!#$d#f#%&d#'d#(d#)d#*d#+d#,d#-d#m@m@._?j#m#p#s#v#y#|#") (by decide +kernel)
-def path4 := DiskCover.AngleDag.certify (routeData% "'/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8x#!#$%&d#f#h#j#'(d#)d#*d#+d#,d#-d#m@m@m@m@.k<l#o#r#u#x#") (by decide +kernel)
-def path5 := DiskCover.AngleDag.certify (routeData% "(/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8Z$!#$%&'d#f#h#j#l#()d#*d#+d#,d#-d#m@m@m@m@m@.Y;m#p#s#v#") (by decide +kernel)
-def path6 := DiskCover.AngleDag.certify (routeData% ",/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8q%!#$%&'()*+d#f#h#j#l#n#p#r#t#,-d#m@m@m@m@m@m@m@m@m@.r5") (by decide +kernel)
+private noncomputable def path0 := certify_kernel% (routeData% "+/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8`%!#$%&'()*d#f#h#j#l#n#p#r#+,d#-d#m@m@m@m@m@m@m@m@.T7p#")
+private noncomputable def path1 := certify_kernel% (routeData% "&/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8g#!#$%d#f#h#&'d#(d#)d#*d#+d#,d#-d#m@m@m@.|=k#n#q#t#w#z#")
+private noncomputable def path2 := certify_kernel% (routeData% "*/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8}$!#$%&'()d#f#h#j#l#n#p#*+d#,d#-d#m@m@m@m@m@m@m@.f8o#r#")
+private noncomputable def path3 := certify_kernel% (routeData% "%/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8U#!#$d#f#%&d#'d#(d#)d#*d#+d#,d#-d#m@m@._?j#m#p#s#v#y#|#")
+private noncomputable def path4 := certify_kernel% (routeData% "'/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8x#!#$%&d#f#h#j#'(d#)d#*d#+d#,d#-d#m@m@m@m@.k<l#o#r#u#x#")
+private noncomputable def path5 := certify_kernel% (routeData% "(/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8Z$!#$%&'d#f#h#j#l#()d#*d#+d#,d#-d#m@m@m@m@m@.Y;m#p#s#v#")
+private noncomputable def path6 := certify_kernel% (routeData% ",/mX`xT$~X`xT$aY`xT$rY`xT$TZ`xT$fZ`xT$wZ`xT$Y[`xT$k[`xT$|[`xT$_]`xT$[e}ns8q%!#$%&'()*+d#f#h#j#l#n#p#r#t#,-d#m@m@m@m@m@m@m@m@m@.r5")
 def fs : List Pattern := [[[0,1,12],[4,5,14],[12,13,14]],
 [[0,1,12],[5,6,15],[12,13,15]],
 [[0,1,12],[6,7,16],[12,13,16]],
@@ -30,7 +30,7 @@ def fs : List Pattern := [[[0,1,12],[4,5,14],[12,13,14]],
 [[0,1,12],[9,10,17],[2,13,12],[4,14,13],[5,15,14],[7,16,15],[8,17,16]],
 [[6,7,15],[9,10,18],[0,12,19],[2,13,12],[4,14,13],[5,15,14],[11,19,18]],
 [[0,1,12],[1,2,12],[3,4,14],[4,5,14],[5,6,15],[7,8,16],[9,10,18],[6,16,15],[11,19,18],[14,15,20],[12,20,19]]]
-def ts : List Trace := [path0,
+private noncomputable def ts : List Trace := [path0,
 path0,
 path1,
 path2,
@@ -47,7 +47,7 @@ path5,
 path6,
 path0,
 path0]
-def db : List (List Row) := [(rowData% "R3T%R%aBh#2f4>a#S3j#4y5:y#g4U$K^79y#z59x#q8U$L_7:x#U:l#3r8>`#i;h#1V:V%Q%|<GGj;i#2a>-O}<HHt?.Ob>.P#XAHGu?-P#lBi#1YAGHt3h#d%W5i#5fD!y%a9i#6s:h#e%]G!x%hD!x%^G!y%!uTnc%`T]`%k#c%}ijY3#qiZQ%[ix|$Ms#eb^X,$m}vn$W}ek$l#NVqjl+%icd]$ScRY$Q#!uT[a'&ewPz#~vnv#l#MVqjl+'a]mh#z[[e#Or#X~}],(]qYV#vpwR#m#b%}a^Y3)XVvDrUeAB7Xqjy%*Tkc3njQ0<)ZY||$+!!:!iS^p$,njQ0Tkc3<*ZY||$-rUeAXVvDB8Xqjy%"),
+private noncomputable def db : List (List Row) := [(rowData% "R3T%R%aBh#2f4>a#S3j#4y5:y#g4U$K^79y#z59x#q8U$L_7:x#U:l#3r8>`#i;h#1V:V%Q%|<GGj;i#2a>-O}<HHt?.Ob>.P#XAHGu?-P#lBi#1YAGHt3h#d%W5i#5fD!y%a9i#6s:h#e%]G!x%hD!x%^G!y%!uTnc%`T]`%k#c%}ijY3#qiZQ%[ix|$Ms#eb^X,$m}vn$W}ek$l#NVqjl+%icd]$ScRY$Q#!uT[a'&ewPz#~vnv#l#MVqjl+'a]mh#z[[e#Or#X~}],(]qYV#vpwR#m#b%}a^Y3)XVvDrUeAB7Xqjy%*Tkc3njQ0<)ZY||$+!!:!iS^p$,njQ0Tkc3<*ZY||$-rUeAXVvDB8Xqjy%"),
 (rowData% "R3m$w$aBS#,f46i#S3j#:y5<y#g4l$A^79y#z5;x#q8f#a#_7:x#U:n$Cr8g#`#i;S#[#V:X#Q#|<ECj;q%U#a>+C}<FDt?*?b>,DXA<;u?)@lBT#+YA;<t3Q#`%W5X$GfDU#X&s:g#u#V<l$c$oHV#W&hDV#W&pHU#X&!uTnc%`T]`%i#R%k[od1#qiZQ%[ix|$U#R$PoR~-$m}vn$W}ek$Q$X#P^uS.%icd]$ScRY$S#!RShk'&ewPz#~vnv#M9m|ik''a]mh#z[[e#W#S$cux].(]qYV#vpwR#&^$qluv-)XVvDrUeA{$x#VZYo1*Tkc3njQ0<!{~Sh$+!!4&V_fP$,njQ0Tkc34&VpT}#-rUeAXVvD:2P}ox$"),
 (rowData% "R3~$U#aBg#^#f4Q#U#S3T#U#y5=;g4}$M^7)=z5><q8*=_7*>U:>;r8)>i;}$LV:=<|<T#X#j;Q#X#a>g#_#}<~$T#t?:y#b>f#^#XA9y#u?9x#lBf#_#YA:x#t3{#]$W5z#T$fD!`&V<z#S$i={#[$RJ!a&hD!a&SJ!`&!a]mh#z[[e#h#d$XXvo0#]qYV#vpwR#$[$}udl-$XVvDrUeAa$h#gQjp.%Tkc3njQ06#{TsQ$&!!2!PrXu#'njQ0Tkc36${TsQ$(rUeAXVvDa$g#}sjg.)vpwR#]qYV#$a$eW{Q.*z[[e#a]mh#h#c$wnkf0+~vnv#ewPz#M<ehWq',ScRY$icd]$Q#!uT[a'-W}ek$m}vn$M;ehWq'"),
 (rowData% "R3P#e$aBY$-f4:{#S3[$Iy5j#{#g49z#^7d#i#z59p$q8`$%_7e#h#U:W$9r8i%f$i;[#[#V:X$:|<5j#j;]#]#a>6n#}<6k#t?k#f#b>5o#XAa&4u?j#g#lBi#BYAf#NpAx$`#SCB5dKX$u#u3]#j#gDLa%eKW$t#l6T$FxLW#k$hDK`%c9W#k$yLX#j$!qiZQ%[ix|$Y#X$sgwt.#m}vn$W}ek$r#R#mwbc,$icd]$ScRY$S$!kYgq,%ewPz#~vnv#|#W#XkXq-&a]mh#z[[e#Kl#yT]g+']qYV#vpwR#a#~$gheZ1(XVvDrUeALCkgbl')Tkc3njQ0H/a~pe&*!!J%kuff&+njQ0Tkc3V#*VYQf',rUeAXVvDu$y#Zi[`1-vpwR#]qYV#$o#y]Pg*"),
@@ -64,7 +64,5 @@ def db : List (List Row) := [(rowData% "R3T%R%aBh#2f4>a#S3j#4y5:y#g4U$K^79y#z59x
 (rowData% "R3c&.aBh$g$f4i#@S3h#Ny5V#X$g4W$-^7<R$z5U$U#q8b#R$_7;Q$U:j${#r81n%i;j$DV:m#d$|<h$U#j;k$Ca>|#[$}<Z%,t?7d$b>X$w#XAL^$u?@R$lBi$f$YA9i%t3x$Y#W5@3fDZ$m#_@)4qA3Y#eK<Hl6P#Q#zEZ#o$hDY$l#c9s#m#_G9R#{EY#n$v:N:rHf#:`G:Q#m=ALVJE3sHg#9Q?+6jK;GWJF4!yoQu%dooq%y#s$VU^}2#uTnc%`T]`%!m#}m~Z*$qiZQ%[ix|$Q#{#wfQX-%m}vn$W}ek$j#LXvh^+&icd]$ScRY$|#!s_qQ,'ewPz#~vnv#z$r#mSac3(a]mh#z[[e#Mp#XvZ~+)]qYV#vpwR#$x#uX[l+*XVvDrUeA]#Q$]uf_.+Tkc3njQ0q#=_Y[T+,!!k#-oZxQ*-njQ0Tkc3P$R#y[`k-"),
 (rowData% "R3k%c$aBd%]#f4w#w#S3|$*y5/T%g4v#v#^7?i$z5t#h$q8l$a#_7@h$U:l%@r8w#x%i;W%MV:Z%^#|<r#[$j;w$:a>K^%}<g%m$t?q#~%b>L_%XAV$z#u?1w$lBe%9YAY$g$U<26h=r#1nHc#%_@`#X#qA&;wL]#=v3=j$hDy#q$[N[#'m6T$;{E+]%iDx#p$d9Fi$`GOD|E,[%w:4@sHb#&aGP#CYC!C`N]#(|L[#>!uTnc%`T]`%(o%Xxzr4#qiZQ%[ix|$U#P$TTzt-$m}vn$W}ek$U$]#esUq.%icd]$ScRY$d$!wzjg.&ewPz#~vnv#|#W#XkXq-'a]mh#z[[e#t#Y%]m}x4(]qYV#vpwR#$[$}udl-)XVvDrUeAT#r#_p|h,*Tkc3njQ0k$AVdrW/+!!m$Aubdc/,njQ0Tkc3u#L_]e],-rUeAXVvDZ#}#P]sv-"),
 (rowData% "R3o%o#aBf%P$f4i#a$S3r$-y5*s$g4^$f#^7t#}%z5z#x%q8^$k#_7.v$U:[%(r8y#l$i;t$n#V:y$h#|<[$j$j;{%%a>3v$}<X${#t?u#|%b>q#}%XAR$t#u?/q$lBq%!YAU$g$t3Kb#W5H&fD&_#X5#Mk6s#V#gDp#)~7i#U#b9%R#^Gd#&c9:!u:=H_G&Gv:P#<Y<Q#<rH$U#m=&@P?^#U#VJZ#8d@f#]#vA&A|Lc#;]<%X#XJY#7uH_#A[C+~#bNm#e#~Lb#<eGa#DwH`#w#uO!j$pDm#U#vO!k$dNl#d#!uTnc%`T]`%*o%Zpnr4#qiZQ%[ix|$Y#T$Rebb.$m}vn$W}ek$U$]#esUq.%icd]$ScRY$p%&}VR|4&ewPz#~vnv#Q$[#uoz^.'a]mh#z[[e#b#f$otgk0(]qYV#vpwR#&W%R]Y^2)XVvDrUeAo#n$gi`Q2*Tkc3njQ0u#K_]e],+!!g%!cXzx3,njQ0Tkc3s#LX{eS,-rUeAXVvDk#g$exgQ1")]
-theorem verified : RimProjection.verifyAll 12 21 fs ts db = true := by decide +kernel
-theorem excluded : ∀ f ∈ fs, RimProjection.Excluded 12 f := RimProjection.excludeAll verified
-#print axioms excluded
+theorem excluded : ∀ f ∈ fs, RimProjection.Excluded 12 f := rimExcludeAll_kernel% (12) (21) (fs) (ts) (db)
 end DiskCover.FaceProjection.Rim12Geo0

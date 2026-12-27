@@ -110,8 +110,6 @@ theorem toClosing {m : ℕ} {A : Pack n} (surf : Surface (mesh R T))
       (by rw [card_insert_of_notMem c]; omega)
 termination_by m
 
-#print axioms liftSurface
-#print axioms toClosing
 end DiskCover.TwentyOne
 
 namespace DiskCover.TwentyOne
@@ -153,6 +151,4 @@ theorem look_ok (surf : Surface (mesh R T)) (pool : T ⊆ U) (size : T.card ≤ 
   have h := (mem_sdiff.mp u).1
   exact ⟨x,pool h,p,test _ (insert_subset h sub)⟩
 
-#print axioms dual_jobs
-#print axioms look_ok
 end DiskCover.TwentyOne

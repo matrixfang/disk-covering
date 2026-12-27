@@ -1,15 +1,6 @@
-import DiskCovering.N11.Classification.Tables.EB0
-import DiskCovering.N11.Classification.Tables.EB5
-import DiskCovering.N11.Classification.Tables.EB10
-import DiskCovering.N11.Classification.Tables.EB15
-import DiskCovering.N11.Classification.Tables.EB20
-import DiskCovering.N11.Classification.Tables.EB25
-import DiskCovering.N11.Classification.Tables.EB30
-import DiskCovering.N11.Classification.Tables.EB35
-import DiskCovering.N11.Classification.Tables.EB40
-import DiskCovering.N11.Classification.Tables.EB45
-import DiskCovering.N11.Classification.Tables.ET9D4G0
-import DiskCovering.N11.Classification.Tables.ET10D5G0
+import DiskCovering.N11.Classification.Tables.EBBatch
+import DiskCovering.N11.Classification.Tables.ET9Top
+import DiskCovering.N11.Classification.Tables.ET10Top
 namespace DiskCover.Plantri.FixedRim.Eleven
 open Grid Real
 set_option maxHeartbeats 6000000
@@ -166,9 +157,4 @@ open DiskCover.Eleven in
 theorem preserved : ImprovementPreserved {targetRow} ((bound:ℝ)^2) :=
   single (by norm_num [bound,limit])
 
-#print axioms initial49
-#print axioms seven
-#print axioms single
-#print axioms iff_target
-#print axioms preserved
 end DiskCover.Plantri.FixedRim.Eleven

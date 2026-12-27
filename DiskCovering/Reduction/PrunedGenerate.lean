@@ -110,7 +110,4 @@ theorem preserve_generation (start : ImprovementPreserved (generate R allow) t)
   obtain ⟨B,b,q⟩ := stages_retain safe (es := R) (fun _ h => h) init
   exact retain finish ⟨_,mem_image_of_mem (mesh R) b,q⟩
 
-#print axioms generated_subset
-#print axioms stages_retain
-#print axioms preserve_generation
 end DiskCover.Plantri.FixedRim

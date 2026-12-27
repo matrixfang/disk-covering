@@ -42,5 +42,4 @@ theorem Copies.dominates {σ f} (e : Copies g h σ f) : Dominates h g := by
     rwa [r]
   exact ⟨q,hq,hit _ (by simp),hit _ (by simp),hit _ (by simp)⟩
 
-#print axioms Copies.dominates
 end DiskCover.Plantri

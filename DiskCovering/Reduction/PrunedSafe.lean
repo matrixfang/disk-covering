@@ -207,11 +207,4 @@ theorem dead_of_invariant (P : Mesh n → Prop)
   | stop => exact exclude _ d p full w
   | step m _ ih => exact ih (child_progress d m).1 full w (step _ d p _ m)
 
-#print axioms PrunedSafe.filter
-#print axioms pruned_iff
-#print axioms pruned_witness
-#print axioms pruned_same_radius
-#print axioms pruned_target
-#print axioms pruned_exclude
-#print axioms dead_of_invariant
 end DiskCover.Plantri

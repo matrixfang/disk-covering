@@ -75,5 +75,4 @@ theorem domain_ok {m} {ks : List (Fin n)} (surf : Surface g)
     exact w (mem_union_right _ (mem_image.mpr ⟨_,e,t.symm⟩))
   exact ⟨v,take v le_rfl jv vi a,a⟩
 
-#print axioms domain_ok
 end DiskCover.Frontier

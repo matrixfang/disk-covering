@@ -109,5 +109,4 @@ theorem Line.crossing (h : Line S L) (ha : a ∈ S) (hb : b ∈ S) (hk : k ∈ S
   obtain ⟨x,hx,kx,fx⟩ := reaches a ha ak
   obtain ⟨y,hy,ky,fy⟩ := reaches b hb bk
   exact ⟨x,hx,y,hy,kx,ky,by rw [fx,fy]; exact fa⟩
-#print axioms Line.crossing
 end DiskCover.Plantri

@@ -45,7 +45,5 @@ theorem stress21 {u : Fin 68 → ℝ} {v : Fin 12 → ℝ} {Q : ℝ}
     hu hv (fun i _ => budget21 i) (by norm_num) (by norm_num) (by norm_num)
     FiniteStress.radius21 balance drop rigid
 
-#print axioms budget21
-#print axioms stress21
 end
 end Cover21

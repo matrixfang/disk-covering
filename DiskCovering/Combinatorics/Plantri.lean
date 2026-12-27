@@ -396,9 +396,4 @@ theorem catalogue_of_target (h : Target) : CatalogueTarget := by
   obtain ⟨k,hk,σ,iso⟩ := complete g ok full
   exact ⟨k,hk,c ∘ σ.symm,s,lt,transfer iso w⟩
 
-#print axioms prepare
-#print axioms extract
-#print axioms pad
-#print axioms target_of_dualization
-#print axioms catalogue_of_target
 end DiskCover.Plantri

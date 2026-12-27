@@ -106,6 +106,4 @@ theorem lower_iff (t : ℝ) :
   intro h c s cov
   exact le_of_not_gt fun lt => h ⟨c,s,lt,(covers_iff_tests c s).mp cov⟩
 
-#print axioms covers_iff_tests
-#print axioms lower_iff
 end DiskCover

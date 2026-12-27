@@ -137,14 +137,14 @@ def Excluded (F : Pattern) : Prop :=
 abbrev Trace := Trail
 def verifyCase (F : Pattern) (t : Trace) (rs : List Row) :=
   t.input.all (primitive F) && rs.all (site F) &&
-  needs t rs && check 131423 500000 rs
+  needs t rs && checkUninflated 131423 500000 rs
 
 theorem exclude {t : Trace} {rs : List Row} (ok : verifyCase F t rs) : Excluded F := by
   intro n z u θ s lt a lap m
   simp only [verifyCase,Bool.and_eq_true,List.all_eq_true] at ok
   obtain ⟨⟨⟨pr,st⟩,paths⟩,ck⟩ := ok
   obtain ⟨p,h⟩ := realize a lap m t.anchor
-  apply reject_trail (s:=s) (θ:=θ) (p:=p) ck paths
+  apply reject_trail_uninflated (s:=s) (θ:=θ) (p:=p) ck paths
   · exact fun e b => primitive_ok lt a lap m e (pr _ b)
   · norm_num [limit] at lt ⊢; exact lt.le
   · exact fun r b => h _ (st _ b)
@@ -187,7 +187,26 @@ theorem safe {fs : List Pattern} {ts : List Trace} {db : List (List Row)}
   intro n g z u θ s lt w a lap f m
   exact no_branch (excludeAll ok _ m) lt w a lap
 
-#print axioms primitive_ok
-#print axioms excludeAll
-#print axioms safe
+theorem safeOfExcluded {fs : List Pattern} (h : ∀ f ∈ fs, Excluded f) : Safe fs := by
+  intro n g z u θ s lt w a lap f m
+  exact no_branch (h _ m) lt w a lap
+
+theorem excludeAllExplicit (fs : List Pattern) (ts : List Trace) (db : List (List Row))
+    (ok : verifyAll fs ts db = true) : ∀ f ∈ fs, Excluded f :=
+  excludeAll ok
+
+open Lean in
+elab "excludeAll_kernel%" "(" fsS:term ")" "(" tsS:term ")" "(" dbS:term ")" : term => do
+  let listNatTy := mkApp (mkConst ``List [.zero]) (mkConst ``Nat)
+  let patTy := mkApp (mkConst ``List [.zero]) listNatTy
+  let listPatTy := mkApp (mkConst ``List [.zero]) patTy
+  let listTraceTy := mkApp (mkConst ``List [.zero]) (mkConst ``AngleDag.Trail)
+  let listRowTy := mkApp (mkConst ``List [.zero]) (mkConst ``LocalProjection.Row)
+  let dbTy := mkApp (mkConst ``List [.zero]) listRowTy
+  let fsE ← Elab.Term.elabTerm fsS (some listPatTy)
+  let tsE ← Elab.Term.elabTerm tsS (some listTraceTy)
+  let dbE ← Elab.Term.elabTerm dbS (some dbTy)
+  let okProof := mkApp2 (mkConst ``Eq.refl [Level.one]) (mkConst ``Bool) (mkConst ``Bool.true)
+  return mkAppN (mkConst ``excludeAllExplicit) #[fsE, tsE, dbE, okProof]
+
 end DiskCover.FaceProjection

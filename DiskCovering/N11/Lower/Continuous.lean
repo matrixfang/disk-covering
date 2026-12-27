@@ -20,6 +20,4 @@ theorem exact_minimum {X : Frame11} {r : ℝ} (pos : 0 ≤ r) (cap : r^2 ≤ cap
   by_contra! h
   exact exact_lower cap aligned cert ⟨z,_,by nlinarith,cov⟩
 
-#print axioms exact_lower
-#print axioms exact_minimum
 end DiskCover.Plantri.FixedRim.Eleven

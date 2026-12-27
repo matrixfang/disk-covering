@@ -107,6 +107,5 @@ theorem local_lower {X Y : Frame11} {s : ℝ} (cert : Stress X s)
     exact mul_le_mul_of_nonneg_left (diff j e).le e.le
   · simpa only [wu2,vr] using cert.stiffness Y fix
 
-#print axioms local_lower
 end
 end DiskCover.Plantri.Grid

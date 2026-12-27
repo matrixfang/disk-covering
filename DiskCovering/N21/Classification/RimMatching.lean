@@ -1,5 +1,5 @@
 import DiskCovering.N21.Classification.RimProjection
-import DiskCovering.N21.Classification.FastOrder
+import DiskCovering.N21.Classification.FastDag
 namespace DiskCover.RimProjection
 open Plantri Plantri.FixedRim TwentyOne Real FaceProjection Frontier
 variable {n B : ℕ} {g : Mesh n} {z : Layout n} {s : ℝ} {u : ℕ → Fin n} {θ : ℕ → ℝ}
@@ -62,19 +62,22 @@ def naming (h : B ≤ n) (t : Match B n) (i : ℕ) :=
   if hi : i<B then (⟨slot t.shift t.rev i,lt_of_lt_of_le (Nat.mod_lt _ (by omega)) h⟩ : Fin n)
   else t.inner (i-B)
 
-def hit (book : Book B) (A : Pack n) (h : Match B n) : Bool :=
+def hitEntries (B : ℕ) (entries : List Pattern) (A : Pack n) (h : Match B n) : Bool :=
   if k : B ≤ n then
-    match book.entries[h.id]? with
+    match entries[h.id]? with
     | none => false
     | some f => Matches A (naming k h) f
   else false
+
+abbrev hit (book : Book B) (A : Pack n) (h : Match B n) : Bool :=
+  hitEntries B book.entries A h
 
 theorem hit_ok (book : Book B) (t : Match B n) (w : Witness g z s) (lt : s < limit)
     (a : Arcs z s B u θ) (lap : θ B=θ 0+2*π)
     (seq : ∀ i<B, (u i).val=i) {R} {A : Pack n}
     (fix : ∀ σ : Equiv.Perm (Fin n), (∀ e ∈ R, σ e.1=e.1 ∧ σ e.2=e.2) →
       ∀ i : Fin n, i.val<B → σ i=i) (p : hit book A t) : ¬ embeds g R A := by
-  unfold hit at p
+  unfold hit hitEntries at p
   split at p
   · rename_i k
     cases e : book.entries[t.id]? with
@@ -97,5 +100,4 @@ theorem hit_ok (book : Book B) (t : Match B n) (w : Witness g z s) (lt : s < lim
       exact ⟨y,my,fun i hi => c _ (b i hi)⟩
   contradiction
 
-#print axioms hit_ok
 end DiskCover.RimProjection

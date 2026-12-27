@@ -73,4 +73,3 @@ theorem check_iff [NeZero n] (c : Fin n → Point) (s : ℚ) :
 
 end DiskCover.Rational
 
-#print axioms DiskCover.Rational.check_iff

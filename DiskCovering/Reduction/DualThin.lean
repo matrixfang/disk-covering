@@ -145,6 +145,4 @@ theorem rim_fan_thin (strict : StrictCells c v) (one : Single c v)
   have ray : Ray c v z i j := ⟨a.mj,a.ij,jz,p,a.inside,pz,a.ni,a.nj⟩
   exact (b.ki (rim_one_ray strict one b.mj (onCircle _) hy zy jz jy (b.spoke pi)
     (ray.back a.mi iz))).elim
-#print axioms fan_thin
-#print axioms rim_fan_thin
 end DiskCover.Plantri

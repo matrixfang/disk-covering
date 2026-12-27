@@ -114,6 +114,4 @@ theorem wings_ok (w : Witness g z s) (lt : s < limit) {B : ℕ} (a : Arcs z s B 
   norm_num [cap,Grid.unit] at b ⊢
   linarith
 
-#print axioms anchor_ban
-#print axioms wings_ok
 end DiskCover.TwentyOne

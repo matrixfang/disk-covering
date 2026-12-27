@@ -114,7 +114,4 @@ theorem no_pair (w : Witness g z s) (lt : s < limit)
 
 end
 end FixedRim.Ten
-#print axioms negative_cycle
-#print axioms anchor_angle
-#print axioms FixedRim.Ten.no_pair
 end DiskCover.Plantri

@@ -262,9 +262,5 @@ theorem PrunedSafe.restrict_rim {cat : Finset (Mesh n)} {a b c : Fin n}
   rw [e.rim_eq] at bnd
   exact ⟨h,mem_filter.mpr ⟨u,bnd⟩,e⟩
 
-#print axioms witness_origin
-#print axioms rim_lt_sites
-#print axioms rim_bounds
-#print axioms PrunedSafe.restrict_rim
 end
 end DiskCover.Plantri
