@@ -12,7 +12,7 @@ repository-code: "https://github.com/matrixfang/disk-covering"
 license: MIT
 abstract: >-
   Lean 4 proofs of optimal coverings of the closed unit disk by congruent
-  closed disks, including n = 11 and n = 21. Original research text, figures
+  closed disks, including n = 11, 21 and 22. Original research text, figures
   and data are licensed separately under CC BY 4.0. Third-party credits and
   licensing details are in REFERENCES.md.
 keywords:
@@ -29,6 +29,12 @@ references:
     version: "2026-12-26T02:22:34.581Z"
     license: CC-BY-4.0
     notes: "Instances p87-n11-v1 and p87-n21-v1. Version is the generatedAt timestamp."
+  - type: website
+    authors:
+      - name: MinMax Arena
+    title: "P87 — Equal discs covering a disc, p87-n22-v1"
+    url: "https://minmaxarena.com/en/problems/circles-cover-disc/p87-n22-v1"
+    notes: "Problem and input format. The 22-center JSON is generated from the trigonometric construction."
   - type: website
     authors:
       - given-names: Erich

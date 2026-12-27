@@ -25,7 +25,13 @@ $$
 
 构型署名依据数据集的 `knownBest.source` 及 Erich Friedman 汇编的 [*Circles Covering Circles*](https://erich-friedman.github.io/packing/circovcir/)。这些署名指历史构型。九位小数的具体坐标取自 MinMax Arena，两个实例的 `holder` 均为空。
 
-**改动说明**　将圆心平移 $(-1,-1)$，重排、旋转，重新计算接触点和方程组根，再生成有理圆心。二十一圆另调整非活跃盘的位置。详见[复算步骤](docs/arena.md)。平台编辑器要求圆心互异且位于目标盘内，两个 Lean 全局定理允许任意平面圆心，包括重合圆心。平台分数和状态均不作为证明前提。
+**改动说明**　将圆心平移 $(-1,-1)$，重排、旋转，重新计算接触点和方程组根，再生成有理圆心。二十一圆另调整非活跃盘的位置。详见[复算步骤](docs/arena.md)。平台编辑器要求圆心互异且位于目标盘内，本仓库三个 Lean 全局定理允许任意平面圆心，包括重合圆心。平台分数和状态均不作为证明前提。
+
+### 二十二圆的构型与输入
+
+[MinMax Arena · p87-n22-v1](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n22-v1) 与 Erich Friedman 的 [*Circles Covering Circles*](https://erich-friedman.github.io/packing/circovcir/) 将二十二圆构型归于 **Jeremy Tan（2018）**。竞技场上「空投」的成绩 3.94864456 可作显示精度下的比较。这里不主张首创构型或刷新纪录。
+
+[九位小数输入](docs/n22/p87-n22-v1.json)由 matrixfang 根据[三角式](docs/n22/README.md)旋转、平移和舍入生成，采用 CC BY 4.0。未复制参赛者坐标。题页用于核对输入格式和计分方式。上面的双实例快照只用于十一圆和二十一圆。
 
 ## PiKaChu345 的视频与公开基准
 
@@ -38,7 +44,9 @@ $$
 
 本项目早期版本使用了 Ma 的 [n11.json](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/data/configurations/n11.json) 和 [n21.json](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/data/configurations/n21.json) 作为有理覆盖输入和求根初值，也参考了其[二十一圆形式化](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N21)的接触与筛选思路。探索阶段的预算估计曾采用 [ResourcePairs.lean](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N21/Lower/Classification/ResourcePairs.lean) 的斜率和截距。历史版本中的相应材料保留 [Apache-2.0 许可](third_party/disk-covering-lean-LICENSE)。
 
-当前版本沿用已建立的方程组和证明结构，从 MinMax Arena 的输入重新计算数值解。复算不读取 Ma 的数据文件，Lean 不导入其库，也不假设其最优性定理。复现相同的根不构成独立发现原构型的主张。
+十一圆和二十一圆当前版本沿用已建立的方程组和证明结构，从 MinMax Arena 的输入重新计算数值解。复算不读取 Ma 的数据文件，Lean 不导入其库，也不假设其最优性定理。复现相同的根不构成独立发现原构型的主张。
+
+二十二圆已有 Ma 的 [`DiskCovering.N22.optimalRadius_22`](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N22/Completion.lean)。研究剩余构型时也参考了其[标量排除方法](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N22/Lower/Residual/ActualScalarExclusion.lean#L218)。本仓库用[精确扇区覆盖](DiskCovering/N22/Upper/Exact22.lean)和[能量不等式](DiskCovering/N22/Lower/Last22.lean)完成验证，不导入上游定理或坐标文件。
 
 ## 二十一圆证书版本
 

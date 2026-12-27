@@ -2,6 +2,8 @@
 
 [数据快照](../third_party/minmax-p87.json)保留了 [MinMax Arena P87](https://minmaxarena.com/en/problems/circles-cover-disc) 的两组九位小数输入。历史构型分别归于 Hans Melissen 和 Jeremy Tan。数据许可为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，详见[来源、版本和改动说明](../REFERENCES.md)。
 
+二十二圆由三角式生成九位小数输入，见[构型及复算](n22/README.md#p87-九位小数构型)。下面的求根步骤仅适用于十一圆和二十一圆。
+
 ## 两种检查
 
 在仓库根目录运行。数值复算使用 Python 3.12、NumPy 2.5.5 和 python-flint 0.9.0，读取仓库内文件即可。使用已装好这些依赖的解释器。

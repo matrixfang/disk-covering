@@ -9,7 +9,9 @@ NR == FNR {
         expected[name] = "[propext, Classical.choice, Quot.sound]"
         # Some declarations use fewer axioms. Pin these subsets explicitly.
         if ($4 == "--") {
-            if ($5 == "[propext]" && NF == 5)
+            if ($5 == "[]" && NF == 5)
+                expected[name] = "[]"
+            else if ($5 == "[propext]" && NF == 5)
                 expected[name] = "[propext]"
             else if ($5 == "[propext," && $6 == "Quot.sound]" && NF == 6)
                 expected[name] = "[propext, Quot.sound]"
@@ -19,6 +21,15 @@ NR == FNR {
             }
         }
     }
+    next
+}
+/ does not depend on any axioms$/ {
+    if (!($1 in expected) || expected[$1] != "[]" || $0 != $1 " does not depend on any axioms") {
+        print "Unexpected report:", $0
+        bad = 1
+    }
+    delete expected[$1]
+    count++
     next
 }
 / depends on axioms: / {

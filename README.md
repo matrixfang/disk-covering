@@ -18,10 +18,13 @@ $$
 | --- | --- | --- | --- | --- |
 | [11](docs/n11/README.md) | 0.37998385311983868972 | [隔离根、构型与证明](docs/n11/proof.md) | [global11 / global11_metric](DiskCovering/N11/Statement.lean) | 未完成 |
 | [21](docs/n21/README.md) | 0.26284507240358458065 | [隔离根、构型与证明](docs/n21/proof.md) | [Cover21.global21 / global21_metric](DiskCovering/N21/Statement.lean) | 未完成 |
+| [22](docs/n22/README.md) | 0.25325145983509235808 | [七重对称构型与精确三角式](docs/n22/README.md) | [Cover22.global22 / global22_metric](DiskCovering/N22/Statement.lean) | 未形式化 |
 
 <p align="center"><img src="assets/n11/layout.svg" width="360" alt="十一圆构型，外圈九个圆盘，内部两个圆盘"> <img src="assets/n21/layout.svg" width="360" alt="二十一圆构型，外圈十三个圆盘，内部八个圆盘"></p>
 
-两项定理均将最小半径夹在相邻的两个 $10^{-60}$ 的整数倍之间，同时提供初等实坐标形式与基于 [Spec.lean](DiskCovering/Spec.lean) 中 `EuclideanSpace ℝ (Fin 2)` 及 `Metric.closedBall` 的标准度量空间形式（并提供规范命名 `DiskCovering.N11.global`、`DiskCovering.N21.global` 及其 `_metric` 版本）。定理允许任意竞争布局，未断言最优布局唯一。二十一圆的[子盘推论](DiskCovering/N21/Transfer.lean)还可用于其他规模的覆盖下界。后续研究方向见[路线图](ROADMAP.md)。
+三项定理均将最小半径夹在相邻的两个 $10^{-60}$ 的整数倍之间，同时提供初等实坐标形式与基于 [Spec.lean](DiskCovering/Spec.lean) 中 `EuclideanSpace ℝ (Fin 2)` 及 `Metric.closedBall` 的标准度量空间形式（并提供规范命名 `DiskCovering.N11.global`、`DiskCovering.N21.global`、`DiskCovering.N22.global` 及其 `_metric` 版本）。定理允许任意竞争布局，未断言最优布局唯一。二十一圆的[子盘推论](DiskCovering/N21/Transfer.lean)还可用于其他规模的覆盖下界。后续研究方向见[路线图](ROADMAP.md)。
+
+二十二圆有闭式解。令 $c=\cos(\pi/7)$，则 $r_{22}=1/\sqrt{32c^4-8c^2+1}$。[精确值定理](DiskCovering/N22/Statement.lean)还给出了 P87 的最大目标半径。若输入半径最多保留九位小数，最小可行值为 **0.253251460**，见[构型和验证方法](docs/n22/README.md#p87-九位小数构型)。
 
 ## 证明路线
 
@@ -45,7 +48,7 @@ lake exe cache get
 
 - [MinMax Arena](https://minmaxarena.com/) 的 [P87 · Equal discs covering a disc](https://minmaxarena.com/en/problems/circles-cover-disc) 可用于比较不同构型。竞技场公布的目标半径为 $R=1/r$，目标半径越大，对应本项目的覆盖半径越小。本项目从[十一圆](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n11-v1)和[二十一圆](https://minmaxarena.com/en/problems/circles-cover-disc/p87-n21-v1)的九位小数坐标出发，重新求解两个方程组。[数据快照](third_party/minmax-p87.json)沿用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，可按[复算说明](docs/arena.md)核对每一个隔离盒分子和有理圆心。
 - PiKaChu345 的 [Unit Disk Covering Benchmark](https://pikaaa345.github.io/disk-covering-benchmark/) 同时考查构型、全局最优性和最小多项式。两种平台与本仓库证明的关系见[引用说明](REFERENCES.md)。
-- [PiKaChu345 的视频](https://www.bilibili.com/video/BV1pjkQzrES5/?t=1642)介绍了构型枚举与筛选。[Yixuan Ma 的 Lean 项目](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d)已包含十一圆和二十一圆最优性证明。早期探索曾参考其坐标、接触关系和筛选方法。
+- [PiKaChu345 的视频](https://www.bilibili.com/video/BV1pjkQzrES5/?t=1642)介绍了构型枚举与筛选。[Yixuan Ma 的 Lean 项目](https://github.com/TonyMaYiXuan/disk-covering-lean/tree/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d)已包含十一圆、二十一圆和二十二圆最优性证明。早期探索曾参考其坐标、接触关系和筛选方法。
 
 [引用与数据来源](REFERENCES.md)列出历史文献、其他公开证明、坐标转换与第三方许可。本仓库从 `circles_on_circle` 的十一圆成果起步，保留原定理名称。
 

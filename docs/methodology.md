@@ -11,7 +11,7 @@
 - [same_radius](../DiskCovering/Reduction/Dualization.lean) 将平方半径 $s<1$ 的覆盖转成同一平方半径的合法剖分见证，允许改变布局。
 - [witness_covers](../DiskCovering/Certificates/WitnessCover.lean) 由合法剖分及其见证推出整个闭盘的覆盖，包括弧端点和内部。
 
-对于给定的有理圆心，还可以直接用 [covers_iff_tests](../DiskCovering/Geometry/Reduction.lean) 把覆盖条件变成有限的弦与顶点测试。[有理数检查器](../DiskCovering/Certificates/Rational.lean)用于验证十一圆的初始上界。最终精确构型则使用上面的剖分见证。
+对于给定的有理圆心，还可以直接用 [covers_iff_tests](../DiskCovering/Geometry/Reduction.lean) 把覆盖条件变成有限的弦与顶点测试。[有理数检查器](../DiskCovering/Certificates/Rational.lean)用于验证十一圆的初始上界和[二十二圆的九位小数构型](../DiskCovering/N22/Upper/Grid.lean)。后者按第一个圆心的编号拆分三元组检查，避免一次展开所有有理数运算。最终精确构型则使用上面的剖分见证。
 
 ## 2. 保留任何可能的严格改进
 
@@ -34,6 +34,12 @@
 [二十一圆](n21/proof.md)将局部几何排除合并到待补边的整行候选上，最后在一张 27 面图上使用[有限指标集的受力不等式](../DiskCovering/Optimization/FiniteStress.lean)与[二次型消元](../DiskCovering/Optimization/QuadraticElimination.lean)。两条通用工具都不导入具体案例。
 
 已证半径也能限制更大的布局。在完全位于目标内的测试子盘上，把长度按子盘半径缩放，便可应用小规模下界。[moving21](../DiskCovering/N21/Transfer.lean)给出何时至少需要 22 个圆盘。合并多个子盘的计数时必须控制重复使用的圆盘数。
+
+## 6. 二十二圆的对称构造和一般下界
+
+[二十二圆](n22/README.md)用一个中心和三组七个圆心给出上界。覆盖一个半扇区后可旋转、反射到整个闭盘。下界从任意布局出发。分类只留下外圈长 14 的一张网络，再利用平衡权重和两次二次型消元排除严格缩短。
+
+[最小值存在性](../DiskCovering/Geometry/Minimum.lean)单独放在几何目录。二十二圆直接复用 [N21 的分类工具](../DiskCovering/N21/Classification/)中的枚举、角度投影与径向界，保留原导入路径和名称。它不依赖二十一圆的最优性结论。压缩证书将枚举树分成 37 组、投影分成 13 批，以减少重复模块开销。解码结果仍须通过 Lean 判据。
 
 ## 源码组织
 

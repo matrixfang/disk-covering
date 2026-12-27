@@ -4,9 +4,9 @@ import Lean
 /-!
 # Independent Kernel Constant-DAG & Signature Audit
 
-1. Verifies by kernel definitional equality that all public theorems (`global11`,
+1. Verifies by kernel definitional equality that public theorem signatures for n = 11, 21 and 22 (including `global11`,
    `global11_metric`, `Cover21.global21`, `Cover21.global21_metric`, `Cover21.moving21`,
-   `DiskCovering.feasibleRadiiSq_eq_metric`) have their exact expected mathematical types.
+   `DiskCovering.N22.global_max_disc`, `DiskCovering.N22.exact`, `DiskCovering.feasibleRadiiSq_eq_metric`) have their exact expected mathematical types.
 2. Walks the complete transitive `ConstantInfo` dependency DAG in the Lean kernel
    `Environment` starting from those public entry points, rejecting:
    - any missing constant,
@@ -135,6 +135,63 @@ example :
           ∃ i : Fin 21, (p.1 - (c i).1)^2 + (p.2 - (c i).2)^2 ≤ 1} R :=
   Cover21.global21_max_disc
 
+section Check22
+open Real DiskCover.TwentyTwo
+set_option maxRecDepth 16000
+
+example :
+    ∃ r : ℝ,
+    (253251459835092358077649055387843359594568644621451609304243 : ℝ) / 10^60 < r ∧
+    r < (253251459835092358077649055387843359594568644621451609304244 : ℝ) / 10^60 ∧
+    IsLeast {r : ℝ | 0 ≤ r ∧ ∃ c : Fin 22 → ℝ × ℝ,
+        ∀ p : ℝ × ℝ, p.1^2 + p.2^2 ≤ 1 →
+          ∃ i : Fin 22, (p.1-(c i).1)^2 + (p.2-(c i).2)^2 ≤ r^2} r :=
+  DiskCovering.N22.global
+
+example :
+    ∃ r : ℝ,
+    (253251459835092358077649055387843359594568644621451609304243 : ℝ) / 10^60 < r ∧
+    r < (253251459835092358077649055387843359594568644621451609304244 : ℝ) / 10^60 ∧
+    IsLeast (DiskCovering.FeasibleRadii 22) r :=
+  DiskCovering.N22.global_metric
+
+example :
+    (253251459835092358077649055387843359594568644621451609304243 : ℝ) / 10^60 < candidate ∧
+    candidate < (253251459835092358077649055387843359594568644621451609304244 : ℝ) / 10^60 ∧
+    ∀ p : ℝ × ℝ, p.1^2 + p.2^2 ≤ 1 →
+      ∃ i : Fin 22, (p.1-(ring22 i).1)^2 + (p.2-(ring22 i).2)^2 ≤ candidate^2 :=
+  DiskCovering.N22.covering_construction
+
+example :
+    ∀ (r : ℝ) (c : Fin 22 → ℝ × ℝ), 0 ≤ r →
+    (∀ p : ℝ × ℝ, p.1^2 + p.2^2 ≤ 1 →
+      ∃ i : Fin 22, (p.1-(c i).1)^2 + (p.2-(c i).2)^2 ≤ r^2) →
+    candidate ≤ r ∧ (253251459835092358077649055387843359594568644621451609304243 : ℝ) / 10^60 < r :=
+  DiskCovering.N22.lower_bound
+
+example :
+    ∃ r : ℝ,
+    (253251459835092358077649055387843359594568644621451609304243 : ℝ) / 10^60 < r ∧
+    r < (253251459835092358077649055387843359594568644621451609304244 : ℝ) / 10^60 ∧
+    IsLeast (DiskCovering.FeasibleRadiiArena 22) r :=
+  DiskCovering.N22.global_arena
+
+example :
+    ∃ R : ℝ,
+    (3948644563198813004697495956820417941011918160730850594872867 : ℝ) / 10^60 < R ∧
+    R < (3948644563198813004697495956820417941011918160730850594872868 : ℝ) / 10^60 ∧
+    IsGreatest (DiskCovering.CoverableRadiiUnitDisks 22) R :=
+  DiskCovering.N22.global_max_disc
+
+example :
+    IsLeast (DiskCovering.FeasibleRadii 22) (1 / √(32*cos (π/7)^4 - 8*cos (π/7)^2 + 1)) :=
+  DiskCovering.N22.exact
+
+example : IsLeast {k : ℕ | (k : ℝ) / 10^9 ∈ DiskCovering.FeasibleRadiiArena 22} 253251460 :=
+  DiskCovering.N22.grid_minimum
+
+end Check22
+
 end SignatureFreeze
 
 section KernelDAG
@@ -143,6 +200,7 @@ open Lean Elab Command
 private def isProjectDecl (n : Name) : Bool :=
   let root := n.getRoot.toString
   root == "DiskCovering" || root == "DiskCover" || root == "Cover21" ||
+  root == "Cover22" || root == "C22" || root == "Disk8" ||
   root == "Cover11" || root == "B12Forest" || root == "B13Forest" ||
   root == "B14Forest" || n == ``global11 || n == ``global11_metric ||
   n == ``covering_construction11 || n == ``lower_bound11 ||
@@ -178,6 +236,26 @@ private def allowedAxioms : List Name :=
     ``DiskCovering.N21.lower_bound,
     ``DiskCovering.N21.global_arena,
     ``DiskCovering.N21.global_max_disc,
+    ``Cover22.global22,
+    ``Cover22.global22_metric,
+    ``Cover22.covering_construction22,
+    ``Cover22.lower_bound22,
+    ``Cover22.global22_arena,
+    ``Cover22.global22_max_disc,
+    ``Cover22.exact22,
+    ``DiskCovering.N22.Grid.sites,
+    ``DiskCovering.N22.Grid.covers,
+    ``DiskCovering.N22.grid_covering,
+    ``DiskCovering.N22.grid_minimum,
+    ``DiskCovering.N22.global,
+    ``DiskCovering.N22.global_metric,
+    ``DiskCovering.N22.covering_construction,
+    ``DiskCovering.N22.lower_bound,
+    ``DiskCovering.N22.global_arena,
+    ``DiskCovering.N22.global_max_disc,
+    ``DiskCovering.N22.exact,
+    ``DiskCover.TwentyTwo.explicit22,
+    ``DiskCover.TwentyTwo.global22,
     ``Cover21.exact_bound,
     ``Cover21.rational_bound,
     ``Cover21.moving21,
