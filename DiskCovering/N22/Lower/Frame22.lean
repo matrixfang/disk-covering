@@ -81,48 +81,48 @@ theorem advance (t : ℝ) (x y : ℝ) : V (base t 0) x y = V (base t 6+tau) x y 
 theorem retreat (t : ℝ) (x y : ℝ) : V (base t 6) x y = V (base t 0-tau) x y := by
   rw [show base t 6 = base t 0-tau+2*π by norm_num [base,tau,h]; ring]
   simp [V]
-theorem up0 (t : ℝ) : base t 1 = base t 0+tau := by norm_num [base] <;> ring
+theorem up0 (t : ℝ) : base t 1 = base t 0+tau := by norm_num [base]
 theorem down1 (t : ℝ) : base t 0 = base t 1-tau := by rw [up0]; ring
-theorem up1 (t : ℝ) : base t 2 = base t 1+tau := by norm_num [base] <;> ring
+theorem up1 (t : ℝ) : base t 2 = base t 1+tau := by norm_num [base]; ring
 theorem down2 (t : ℝ) : base t 1 = base t 2-tau := by rw [up1]; ring
-theorem up2 (t : ℝ) : base t 3 = base t 2+tau := by norm_num [base] <;> ring
+theorem up2 (t : ℝ) : base t 3 = base t 2+tau := by norm_num [base]; ring
 theorem down3 (t : ℝ) : base t 2 = base t 3-tau := by rw [up2]; ring
-theorem up3 (t : ℝ) : base t 4 = base t 3+tau := by norm_num [base] <;> ring
+theorem up3 (t : ℝ) : base t 4 = base t 3+tau := by norm_num [base]; ring
 theorem down4 (t : ℝ) : base t 3 = base t 4-tau := by rw [up3]; ring
-theorem up4 (t : ℝ) : base t 5 = base t 4+tau := by norm_num [base] <;> ring
+theorem up4 (t : ℝ) : base t 5 = base t 4+tau := by norm_num [base]; ring
 theorem down5 (t : ℝ) : base t 4 = base t 5-tau := by rw [up4]; ring
-theorem up5 (t : ℝ) : base t 6 = base t 5+tau := by norm_num [base] <;> ring
+theorem up5 (t : ℝ) : base t 6 = base t 5+tau := by norm_num [base]; ring
 theorem down6 (t : ℝ) : base t 5 = base t 6-tau := by rw [up5]; ring
 theorem anchor (t : ℝ) (i : ℕ) (hi : i < 14) :
     frame t (50+i) = (cos (phase t i),sin (phase t i)) := by
   interval_cases i
   · change V (base t 0) X (-q) = _
-    rw [(polarV _).2,show phase t 0 = base t 0-β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).2,show phase t 0 = base t 0-β by norm_num [phase,base]]
   · change V (base t 0) X q = _
-    rw [(polarV _).1,show phase t 1 = base t 0+β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).1,show phase t 1 = base t 0+β by norm_num [phase,base]; ring]
   · change V (base t 1) X (-q) = _
-    rw [(polarV _).2,show phase t 2 = base t 1-β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).2,show phase t 2 = base t 1-β by norm_num [phase,base]; ring]
   · change V (base t 1) X q = _
-    rw [(polarV _).1,show phase t 3 = base t 1+β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).1,show phase t 3 = base t 1+β by norm_num [phase,base]; ring]
   · change V (base t 2) X (-q) = _
-    rw [(polarV _).2,show phase t 4 = base t 2-β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).2,show phase t 4 = base t 2-β by norm_num [phase,base]; ring]
   · change V (base t 2) X q = _
-    rw [(polarV _).1,show phase t 5 = base t 2+β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).1,show phase t 5 = base t 2+β by norm_num [phase,base]; ring]
   · change V (base t 3) X (-q) = _
-    rw [(polarV _).2,show phase t 6 = base t 3-β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).2,show phase t 6 = base t 3-β by norm_num [phase,base]; ring]
   · change V (base t 3) X q = _
-    rw [(polarV _).1,show phase t 7 = base t 3+β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).1,show phase t 7 = base t 3+β by norm_num [phase,base]; ring]
   · change V (base t 4) X (-q) = _
-    rw [(polarV _).2,show phase t 8 = base t 4-β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).2,show phase t 8 = base t 4-β by norm_num [phase,base]; ring]
   · change V (base t 4) X q = _
-    rw [(polarV _).1,show phase t 9 = base t 4+β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).1,show phase t 9 = base t 4+β by norm_num [phase,base]; ring]
   · change V (base t 5) X (-q) = _
-    rw [(polarV _).2,show phase t 10 = base t 5-β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).2,show phase t 10 = base t 5-β by norm_num [phase,base]; ring]
   · change V (base t 5) X q = _
-    rw [(polarV _).1,show phase t 11 = base t 5+β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).1,show phase t 11 = base t 5+β by norm_num [phase,base]; ring]
   · change V (base t 6) X (-q) = _
-    rw [(polarV _).2,show phase t 12 = base t 6-β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).2,show phase t 12 = base t 6-β by norm_num [phase,base]; ring]
   · change V (base t 6) X q = _
-    rw [(polarV _).1,show phase t 13 = base t 6+β by norm_num [phase,base] <;> ring]
+    rw [(polarV _).1,show phase t 13 = base t 6+β by norm_num [phase,base]; ring]
 end
 end DiskCover.TwentyTwo.Stress

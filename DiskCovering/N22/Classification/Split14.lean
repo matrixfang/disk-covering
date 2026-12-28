@@ -1,142 +1,84 @@
-import DiskCovering.N21.Classification.FastDag
-import DiskCovering.N22.Classification.Window13
+import DiskCovering.N22.Classification.NoChord14
+import DiskCovering.N22.Classification.Limits14
 
-namespace DiskCover.TwentyTwo.Tree14
-open Finset Plantri Plantri.FixedRim TwentyOne Real Frontier
-variable {n : ℕ} {g : Mesh n} {R : List (Pair n)} {u : ℕ → Fin n}
-variable {i j k : Fin n} {L : List (Face n)}
-def Aligned14 (R : List (Pair n)) (u : ℕ → Fin n) :=
-  ∀ i < 14, (u i).val=i ∧ ∃ e ∈ R, e.1=u i
+namespace DiskCover.TwentyTwo.Annulus.Band.Ring
+open Real Plantri Finset Polar Polar.Center Winding
+noncomputable section
+set_option maxHeartbeats 2400000
+variable {g : Mesh 22} {z : Layout 22} {s : ℝ} {A : Band g z s} (T : A.Ring)
+def left (i : I) := Winding.turn (A.D.φ (T.o i)-A.D.φ (T.q i))
+def right (i : I) := Winding.turn (A.D.φ (T.q (i+1))-A.D.φ (T.o i))
+def delta (i : I) := T.right i + T.left (i+1)
 
-def simple14 (A : Pack n) :=
-  compatible A && decide (∀ x ∈ A, ∀ e ∈ sides x, permitted n 14 10 e.1 e.2 = true)
+theorem split (i) : T.gap i = T.left i + T.right i := by
+  have f := T.face i
+  obtain ⟨t,x,lo,_,a,b,c⟩ := A.tightFace f.face f.out
+  have u := outer A.D _ f.out
+  have co (k) (h : Polar.Hit t (A.D.r k) (x-A.D.φ k)) : 0 < cos (A.D.φ k-x) :=
+    fromHit (by linarith : 1 ≤ t) (A.D.pos k) (by rwa [neg_sub])
+  unfold gap left right jump
+  rw [local_delta (co _ c) (co _ b),diff (co _ c) (co _ a),diff (co _ a) (co _ b)]
+  ring
 
-theorem simple_ok (surf : Surface g) (poolOK : g.f ⊆ pool (permitted n 14 10))
-    (seq : Aligned14 (cycle n 14) u) (A : Pack n) (h : embeds g (cycle n 14) A) :
-    simple14 A = true := by
-  rw [simple14,Bool.and_eq_true,decide_eq_true_eq]
-  refine ⟨compatible_ok surf h,?_⟩
-  obtain ⟨σ,rim,ok⟩ := h
-  have fix (i : Fin n) (b : i.val < 14) : σ i=i := by
-    obtain ⟨v,e,m,l⟩ := seq _ b
-    have q : e.1=i := l.trans (Fin.ext v)
-    exact q ▸ (rim _ m).1
-  rintro x a ⟨i,j⟩ b
-  by_cases p : 14 ≤ i.val
-  · exact decide_eq_true (.inl p)
-  by_cases q : 14 ≤ j.val
-  · exact decide_eq_true (.inr (.inl q))
-  obtain ⟨y,k,r⟩ := ok _ a
-  have e := (side_relabel σ _ _).mpr b
-  rw [← r,fix i (by omega),fix j (by omega),sides_mem] at e
-  obtain ⟨i',j',k'⟩ := y
-  obtain ⟨_,_,_,_,e1,e2,e3⟩ := mem_filter.mp (poolOK k)
-  rcases e with e|e|e <;> rw [e] <;> assumption
+theorem totalDelta : ∑ i, T.delta i = 2*π := by
+  have h : ∑ i, T.gap i = 2*π := T.lap
+  unfold delta
+  rw [sum_add_distrib,show ∑ i, T.left (i+1)=∑ i, T.left i from
+    Equiv.sum_comp (Equiv.addRight 1) T.left,add_comm,← sum_add_distrib]
+  simpa only [← T.split] using h
 
-theorem align14 (seq : ∀ i < 14, (u i).val=i) :
-    Aligned14 (cycle _ 14) u := by
-  intro i hi
-  have h := seq _ hi
-  have hn := (u i).isLt
-  refine ⟨h,?_⟩
-  have b : i < n := by omega
-  unfold cycle
-  refine ⟨(⟨i,b⟩,if q : i+1 < 14 ∧ i+1 < n then ⟨i+1,q.2⟩ else ⟨0,by omega⟩),List.mem_filterMap.mpr ⟨i,List.mem_range.mpr hi,?_⟩,?_⟩
-  · rw [dite_eq_left b]
-  · exact Fin.ext h.symm
+theorem deltaLift (i) : ∃ k : ℤ, T.delta i =
+    A.D.φ (T.o (i+1))-A.D.φ (T.o i) - k*(2*π) := by
+  obtain ⟨k,p,_⟩ := spec (A.D.φ (T.q (i+1))-A.D.φ (T.o i))
+  obtain ⟨j,q,_⟩ := spec (A.D.φ (T.o (i+1))-A.D.φ (T.q (i+1)))
+  refine ⟨k+j,?_⟩
+  unfold delta right left
+  rw [p,q,Int.cast_add,zsmul_eq_mul,zsmul_eq_mul]
+  ring
 
-def legal14 (L : List (Face n)) (i j k : Fin n) :=
-  decide (j ≠ k ∧ k ≠ i) && permitted n 14 10 j k && permitted n 14 10 k i &&
-    !hasSide L j k && !hasSide L k i
+structure Shape (i : I) (t x y : ℝ) : Prop where
+  lo : A.D.r (T.o i)-1 ≤ t
+  hi : t ≤ R
+  cone : Cone t x
+  pos : 0 ≤ y
+  cap : y ≤ π
+  hit : Polar.Hit t (A.D.r (T.o i)) y
+  upper : T.gap i ≤ 2*x
+  l : T.left i ≤ x+y
+  r : T.right i ≤ x+y
+  shortL : 0.52*T.gap i-0.23*T.left i ≤ 0.81*x+0.23*y
+  shortR : 0.52*T.gap i-0.23*T.right i ≤ 0.81*x+0.23*y
+  diagL : 0.4*T.gap i-0.17*T.left i ≤ 0.63*x+0.17*y
+  diagR : 0.4*T.gap i-0.17*T.right i ≤ 0.63*x+0.17*y
 
-theorem legal_ok (p : demand R L i j) (a : j ≠ k) (b : k ≠ i)
-    (ok : simple14 (insert (i,j,k) L.toFinset)) : legal14 L i j k := by
-  simp only [simple14,Bool.and_eq_true,decide_eq_true_eq] at ok
-  have w := ok.2 _ (mem_insert_self _ _)
-  simp [legal14]
-  simp only [Bool.eq_false_iff]
-  exact ⟨⟨⟨⟨⟨a,b⟩,w (j,k) (by simp [sides])⟩,w (k,i) (by simp [sides])⟩,
-    fun h => new_side p ok.1 (e:=(j,k)) (by simp [sides]) (has_iff.mp h)⟩,fun h => new_side p ok.1 (e:=(k,i)) (by simp [sides]) (has_iff.mp h)⟩
+theorem shape (i) : ∃ t x y, T.Shape i t x y := by
+  have f := T.face i
+  obtain ⟨t,a,lo,hi,p,q,r⟩ := A.tightFace f.face f.out
+  have u := outer A.D _ f.out
+  have ht : 1.94863 ≤ t := by linarith
+  let k (j) := Winding.turn (A.D.φ j-a)
+  have co (j) (h : Polar.Hit t (A.D.r j) (a-A.D.φ j)) :
+      0 < cos (A.D.φ j-a) ∧ |k j| ≤ π ∧ Polar.Hit t (A.D.r j) |k j| ∧ Cone t |k j| := by
+    obtain ⟨_,_,l,b⟩ := spec (A.D.φ j-a)
+    have le : |k j| ≤ π := abs_le.mpr ⟨l,b.le⟩
+    rw [← neg_sub] at h
+    exact ⟨fromHit (by linarith) (A.D.pos _) h,le,absTurn h,
+      coneHit ht (A.D.pos _) (abs_nonneg _) le (absTurn h)⟩
+  obtain ⟨cp,p₁,p₂,_⟩ := co _ p
+  obtain ⟨cq,_,_,q₁⟩ := co _ q
+  obtain ⟨cr,_,_,r₁⟩ := co _ r
+  let x := max |k (T.q i)| |k (T.q (i+1))|
+  have z : Cone t x := by
+    unfold x
+    rcases le_total |k (T.q i)| |k (T.q (i+1))| with h|h
+    · rwa [max_eq_right h]
+    · rwa [max_eq_left h]
+  have l : T.left i = k (T.o i)-k (T.q i) := diff cr cp
+  have b : T.right i = k (T.q (i+1))-k (T.o i) := diff cp cq
+  have ll : -k (T.q i) ≤ x := (neg_le_abs _).trans (le_max_left ..)
+  have rr : k (T.q (i+1)) ≤ x := (le_abs_self _).trans (le_max_right ..)
+  refine ⟨t,x,|k (T.o i)|,lo,hi,z,abs_nonneg _,p₁,p₂,?_,?_,?_,?_,?_,?_,?_⟩
+  all_goals linarith only [ll,rr,l,b,T.split i,le_abs_self (k (T.o i)),neg_le_abs (k (T.o i))]
 
-
-def expand14 (R : List (Pair n)) (L : List (Face n)) (i j : Fin n) (m : ℕ)
-    (ks : List (Fin n)) :=
-  demand R L i j && below R L m &&
-    (List.finRange n).all fun k => !(decide (k.val ≤ m) && legal14 L i j k) || ks.contains k
-
-def children14 (L : List (Face n)) (i j : Fin n) (ks : List (Fin n)) :=
-  ks.map fun k => insert (i,j,k) L.toFinset
-
-theorem expand_ok {m} {ks : List (Fin n)} (h : expand14 R L i j m ks) (lt : m < n) :
-    choices R L.toFinset i j (some ⟨m,lt⟩)
-      simple14 (children14 L i j ks) = true := by
-  simp only [expand14,Bool.and_eq_true,List.all_eq_true] at h
-  obtain ⟨⟨p,b⟩,c⟩ := h
-  rw [choices,decide_eq_true_eq]
-  refine ⟨demand_ok p,?_,?_⟩
-  · intro k missing
-    exact ⟨_,rfl,fun u => (Nat.lt_irrefl m) (below_ok b u)⟩
-  intro k e jk ki test
-  have l : k.val ≤ m := by
-    rcases e with u|u
-    · exact (below_ok b u).le
-    obtain rfl := Option.some.inj u
-    exact le_rfl
-  have v := c k (by simp)
-  rw [decide_eq_true l,legal_ok p jk ki test] at v
-  have mem : k ∈ ks := by simpa using v
-  exact List.mem_map.mpr ⟨k,mem,rfl⟩
-
-theorem branch14 {m} {ks : List (Fin n)} (surf : Surface g) (boundary : g.b=R.toFinset)
-    (valid : ∀ A, embeds g R A → simple14 A = true)
-    (h : expand14 R L i j m ks) (emb : embeds g R L.toFinset) :
-    ∃ k ∈ ks, embeds g R ((i,j,k)::L).toFinset := by
-  simp only [List.toFinset_cons]
-  by_cases lt : m<n
-  · obtain ⟨y,p,q⟩ := (rules surf boundary simple14 valid).sound
-      L.toFinset ((i,j),some ⟨m,lt⟩) (children14 L i j ks) (expand_ok h lt) emb
-    obtain ⟨k,hk,rfl⟩ := List.mem_map.mp p
-    exact ⟨k,hk,q⟩
-  simp only [expand14,Bool.and_eq_true,List.all_eq_true] at h
-  obtain ⟨σ,rim,ok⟩ := emb
-  obtain ⟨k,_,jk,ki,x⟩ := extend surf boundary (demand_ok h.1.1) rim ok
-  have a : embeds g R (insert (i,j,k) L.toFinset) := by
-    refine ⟨σ,rim,?_⟩
-    intro f t
-    rcases mem_insert.mp t with rfl|t
-    · exact x
-    exact ok _ t
-  have v := h.2 k (by simp)
-  rw [decide_eq_true (show k.val ≤ m by omega),legal_ok h.1.1 jk ki (valid _ a)] at v
-  exact ⟨k,by simpa using v,a⟩
-
-
-theorem counted_cons14 (p : demand R L i j) (a : j ≠ k) (b : k ≠ i)
-    (ok : simple14 (insert (i,j,k) L.toFinset)) (old : Counted L) :
-    Counted ((i,j,k)::L) := by
-  have c := (Bool.and_eq_true _ _).mp ok |>.1
-  have dis : Disjoint (sides (i,j,k)) (L.toFinset.biUnion sides) :=
-    disjoint_left.mpr fun _ m => new_side p c m
-  have count : (sides (i,j,k)).card = 3 := by
-    simp [sides,a,b,Ne.symm b]
-  unfold Counted at *
-  rw [List.toFinset_cons,biUnion_insert,card_union_of_disjoint dis,count,old,List.length_cons]
-  omega
-
-def splitCheck14 (R : List (Pair n)) (L : List (Face n)) (i j : Fin n)
-    (m : ℕ) (ks : List (Fin n)) :=
-  expand14 R L i j m ks && ks.all fun k => decide (j ≠ k ∧ k ≠ i)
-
-theorem split_ok14 {m} {ks : List (Fin n)} (surf : Surface g) (boundary : g.b=R.toFinset)
-    (valid : ∀ A, embeds g R A → simple14 A = true)
-    (h : splitCheck14 R L i j m ks) (emb : viable g R L) :
-    ∃ k ∈ ks, viable g R ((i,j,k)::L) := by
-  simp only [splitCheck14,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq] at h
-  obtain ⟨k,t,e⟩ := branch14 surf boundary valid h.1 emb.2
-  refine ⟨k,t,?_,e⟩
-  rw [List.toFinset_cons] at e
-  have p := h.1
-  simp only [expand14,Bool.and_eq_true] at p
-  exact counted_cons14 p.1.1 (h.2 k t).1 (h.2 k t).2 (valid _ e) emb.1
-
-end DiskCover.TwentyTwo.Tree14
+end
+end DiskCover.TwentyTwo.Annulus.Band.Ring

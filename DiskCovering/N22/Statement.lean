@@ -209,3 +209,31 @@ theorem grid_minimum :
     linarith only [low, upper]
 
 end DiskCovering.N22
+
+namespace DiskCovering.N22
+open Real DiskCover.TwentyTwo
+
+/-- Two optimal covers differ only by a permutation and a rotation about the origin. -/
+theorem congruent {c z : Fin 22 → ℝ × ℝ}
+    (hc : ∀ p : ℝ × ℝ, p.1^2 + p.2^2 ≤ 1 →
+      ∃ i : Fin 22, (p.1-(c i).1)^2 + (p.2-(c i).2)^2 ≤ candidate^2)
+    (hz : ∀ p : ℝ × ℝ, p.1^2 + p.2^2 ≤ 1 →
+      ∃ i : Fin 22, (p.1-(z i).1)^2 + (p.2-(z i).2)^2 ≤ candidate^2) :
+    ∃ (σ : Equiv.Perm (Fin 22)) (t : ℝ), ∀ i,
+      z (σ i) = ((c i).1*cos t - (c i).2*sin t, (c i).1*sin t + (c i).2*cos t) :=
+  Direct.congruent22 hc hz
+
+/-- Any cover at or below the optimal squared radius attains equality and is
+a rotated, relabelled copy of the explicit sevenfold construction. -/
+theorem unique (c : Fin 22 → ℝ × ℝ) (s : ℝ)
+    (hc : ∀ p : ℝ × ℝ, p.1^2 + p.2^2 ≤ 1 →
+      ∃ i : Fin 22, (p.1-(c i).1)^2 + (p.2-(c i).2)^2 ≤ s)
+    (le : s ≤ candidate^2) :
+    s = candidate^2 ∧ ∃ (σ : Equiv.Perm (Fin 22)) (t : ℝ), ∀ i,
+      c (σ i) = ((ring22 i).1*cos t - (ring22 i).2*sin t,
+                 (ring22 i).1*sin t + (ring22 i).2*cos t) := by
+  have eq := (Direct.unique22.2 c s hc le).1
+  rw [eq] at hc
+  exact ⟨eq, congruent exactUpper hc⟩
+
+end DiskCovering.N22

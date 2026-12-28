@@ -21,13 +21,13 @@ lake exe cache get
 | --- | ---: | --- | ---: |
 | [十一圆](n11/README.md) | 127 | [N11.lean](../audits/N11.lean) | 796 |
 | [二十一圆及子盘推论](n21/README.md) | 156 | [N21.lean](../audits/N21.lean) | 1,281 |
-| [二十二圆](n22/README.md) | 199 | [N22.lean](../audits/N22.lean) | 445 |
+| [二十二圆](n22/README.md) | 148 | [N22.lean](../audits/N22.lean) | 183 |
 
-十一圆与二十一圆仅共享 42 个与具体圆盘数无关的核心模块（包括 [Spec](../DiskCovering/Spec.lean)、[CosineBounds](../DiskCovering/Optimization/CosineBounds.lean)、[AngleGrid](../DiskCovering/Optimization/AngleGrid.lean)、[UniqueSides](../DiskCovering/Reduction/UniqueSides.lean)、[QuadraticElimination](../DiskCovering/Optimization/QuadraticElimination.lean) 等），`DiskCovering/N11/` 与 `DiskCovering/N21/` 之间零交叉导入，二十二圆与前两例共用 81 个模块，其中 30 个位于 `N21/Classification/`。加上统一入口共 360 个本地库模块。
+十一圆与二十一圆共用 42 个核心模块，两者的案例目录之间没有交叉导入。二十二圆的 148 个模块包括 93 个专属模块、最小值存在性引理和与前两例共用的 54 个模块，其中 8 个位于 `N21/Classification/`。加上统一入口，全仓共 336 个本地库模块。二十二圆删除了枚举与投影批次的审计项，加入三支直接证明、等号刚性和唯一性。
 
-随后脚本在 Lake 环境中依次执行三份公理清单与独立内核常量图审计：
+随后脚本执行三份公理清单、二十二圆依赖检查和全仓内核常量图审计。
 
-1. [核对程序](../scripts/check-axioms.awk)按名称和预期公理列表逐条检查 `audits/N11.lean`、`audits/N21.lean` 与 `audits/N22.lean`，拒绝缺项、重复和任何非标公理。成功时输出：
+1. [核对程序](../scripts/check-axioms.awk)按名称和预期公理列表逐条检查 `audits/N11.lean`、`audits/N21.lean` 与 `audits/N22.lean`，拒绝缺项、重复和任何非标公理。以下是三份清单通过时的输出。
 
 ```text
 'global11' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -35,12 +35,14 @@ lake exe cache get
 'Cover21.global21' depends on axioms: [propext, Classical.choice, Quot.sound]
 1281 axiom reports verified
 'Cover22.global22' depends on axioms: [propext, Classical.choice, Quot.sound]
-445 axiom reports verified
+183 axiom reports verified
 ```
 
-2. [KernelAudit.lean](../audits/KernelAudit.lean) 首先通过无证明转换的 `example` 锁死主要公开定理（包括 `DiskCovering.N22.exact`、`DiskCovering.N22.grid_minimum`、`global11`、`global11_metric`、`DiskCovering.N11.global`、`DiskCovering.N11.global_metric`、`Cover21.global21`、`Cover21.global21_metric`、`DiskCovering.N21.global`、`DiskCovering.N21.global_metric`、`DiskCovering.feasibleRadiiSq_eq_metric`）的字面类型签名，随后遍历内核 `Environment` 中上述公开入口与推论传递可达的全部 `ConstantInfo` 依赖 DAG，确保零 `unsafe`、零项目 `opaque`、零 `@[extern]` / `@[implemented_by]` 替换，且公理严格限于 `[propext, Classical.choice, Quot.sound]`（不含 `sorryAx`、`Lean.ofReduceBool` 或 `Lean.trustCompiler`）。
+2. [Direct22.lean](../audits/Direct22.lean) 在仅导入二十二圆入口的进程中核对模块名，并从公开结论沿类型和证明项追踪项目声明。共享库中有通用枚举工具，其导入路径也提供面集合、边关系的可判定实例和阈值见证。审计限制这些模块中可用的声明，并检查最终证明实际用到了 `geometric15`、`geometric13`、`geometric14` 和 `rigid`。
 
-请同时阅读 [Spec.lean](../DiskCovering/Spec.lean) 与各案例 `Statement.lean`，可直接对照初等实坐标形式与 Mathlib `Metric.closedBall` 标准度量空间形式。定理允许任意平面圆心，半径非负，覆盖整个闭单位圆盘。最小多项式和布局唯一性不在结论中。
+3. [KernelAudit.lean](../audits/KernelAudit.lean) 用 Lean 的 `example` 核对主要公开定理的类型，包括 `DiskCovering.N22.exact`、`unique`、`congruent` 和 `grid_minimum`。随后遍历各案例公开入口及推论的传递依赖，检查 `unsafe`、项目中的 `opaque` 及外部实现替换。公理只允许 `propext`、`Classical.choice`、`Quot.sound`，排除 `sorryAx`、`Lean.ofReduceBool` 和 `Lean.trustCompiler`。
+
+请同时阅读 [Spec.lean](../DiskCovering/Spec.lean) 和各案例的 `Statement.lean`。所有案例都允许任意平面圆心，要求半径非负并覆盖整个闭单位盘。布局唯一性只针对二十二圆的连续最优值。三例均未形式化最小多项式。
 
 ## 单独复核十一圆
 
@@ -63,6 +65,7 @@ lake env lean audits/N21.lean
 ```sh
 lake build +DiskCovering.N22.Statement
 lake env lean DiskCovering/N22/Statement.lean
+lake env lean audits/Direct22.lean
 lake env lean audits/N22.lean
 ```
 
@@ -72,12 +75,13 @@ lake env lean audits/N22.lean
 
 [十一圆](n11/README.md) · [二十一圆](n21/README.md) · [证明方法](methodology.md) · [版本与来源](../REFERENCES.md)
 
-## 额外重放二十二圆的三个入口
+## 额外重放二十二圆的主要入口
 
-以下可选步骤逐个重放编译产物中的新增声明。请先完成上面的构建。在本次 macOS 验证中，Lean 4.36.0 的 `leanchecker` 同时处理两个入口时发生过进程崩溃，分别运行均通过。
+以下可选步骤逐个重放编译产物中的新增声明。请先完成上面的构建。每个模块单独启动一次 `leanchecker`，避免在同一进程处理多个入口。
 
 ```sh
 LEAN_NUM_THREADS=1 lake env leanchecker -v DiskCovering.N22.Upper.Grid
+LEAN_NUM_THREADS=1 lake env leanchecker -v DiskCovering.N22.Unique22
 LEAN_NUM_THREADS=1 lake env leanchecker -v DiskCovering.N22.Optimal22
 LEAN_NUM_THREADS=1 lake env leanchecker -v DiskCovering.N22.Statement
 ```

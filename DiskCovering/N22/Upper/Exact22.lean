@@ -1,5 +1,6 @@
 import DiskCovering.N22.Upper.Rings22
 
+-- Sharp covering construction from the compact proof. Only the upper bound is needed.
 namespace DiskCover.TwentyTwo
 open Real Disk8.Wheel
 noncomputable section
@@ -95,13 +96,4 @@ theorem exactMem : candidate ∈ radii := by
   positivity
 
 end
-end DiskCover.TwentyTwo
-
-namespace DiskCover.TwentyTwo
-theorem upperSharp : R ≤ candidate := attained.2 exactMem
-
-theorem byExclusion
-    (a : ¬ retained 13 (candidate^2)) (b : ¬ retained 14 (candidate^2))
-    (c : ¬ retained 15 (candidate^2)) : IsLeast radii candidate :=
-  finish exactMem candidateCut a b c
 end DiskCover.TwentyTwo

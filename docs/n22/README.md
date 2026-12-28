@@ -1,4 +1,4 @@
-# 二十二圆的精确最优覆盖
+# 二十二圆的精确最优覆盖与唯一性
 
 设 $c=\cos(\pi/7)$。用 22 个等半径闭圆盘覆盖闭单位圆盘，最小半径及 P87 最大得分为
 
@@ -6,7 +6,7 @@ $$
 r_{22}=\frac{1}{\sqrt{32c^4-8c^2+1}},\qquad R_{22}=\frac{1}{r_{22}}.
 $$
 
-[Statement.lean](../../DiskCovering/N22/Statement.lean) 的 `DiskCovering.N22.exact` 直接给出欧氏平面闭球形式的精确值。其余入口与 n=21 对齐。下界对任意布局成立，允许圆心重合或位于目标盘外。没有证明最优布局唯一。
+[Statement.lean](../../DiskCovering/N22/Statement.lean) 的 `DiskCovering.N22.exact` 直接给出欧氏平面闭球形式的精确值。下界对任意布局成立，允许圆心重合或位于目标盘外。**达到连续最优半径的每个布局都是下表构型的整体旋转和换标。** 这也包括镜像构型。九位小数输入的最小半径另行验证，唯一性结论只针对连续最优值。
 
 | 含义 | 公开定理 |
 | --- | --- |
@@ -15,6 +15,8 @@ $$
 | 任意非负可行半径的下界 | `Cover22.lower_bound22` |
 | 目标圆心平移到 $(1,1)$ | `Cover22.global22_arena` |
 | 22 个单位盘能覆盖的最大圆盘 | `Cover22.global22_max_disc` |
+| 任意最优覆盖与显式构型之间的旋转和置换 | `DiskCovering.N22.unique` |
+| 任意两个最优覆盖之间的旋转和置换 | `DiskCovering.N22.congruent` |
 
 两个连续最优值的严格区间均由 Lean 验证，宽度为 $10^{-60}$。
 
@@ -41,12 +43,32 @@ $$
 
 [Wedge22](../../DiskCovering/N22/Upper/Wedge22.lean) 用距离不等式处理一个半扇区。[Exact22](../../DiskCovering/N22/Upper/Exact22.lean) 将任意盘内点归到相应扇区，证明 `exactUpper`。计算区间时利用 $a=2\cos(2\pi/7)$ 满足的[三次方程](../../DiskCovering/Geometry/Rim/Seven.lean) $a^3+a^2-2a-1=0$ 和 $R_{22}^2=5+6a+2a^2$。
 
-## 为什么不能更小
+## 为什么不能更小，等号何时成立
 
-1. [Reduce22](../../DiskCovering/N22/Classification/Reduce22.lean) 和 [Canonical22](../../DiskCovering/N22/Classification/Canonical22.lean) 将任何严格改进归约为边界长度为 13、14 或 15 的剖分见证。七重旋转对称性只用于构造候选。
-2. [After13](../../DiskCovering/N22/Classification/After13.lean) 排除 13 外盘。[FinalTopology22](../../DiskCovering/N22/Classification/FinalTopology22.lean) 与 [Optimal22](../../DiskCovering/N22/Optimal22.lean) 排除 15 外盘。[After14_22](../../DiskCovering/N22/Classification/After14_22.lean) 将剩余情形归约到一张有 28 个面的网络。
-3. [Last22](../../DiskCovering/N22/Lower/Last22.lean) 把 28 个面见证、22 个圆心和 14 个弧端点组成 64 点网络。严格改进会使 112 条杆都缩短。由平衡关系得到位移能量的严格上界，再由[内部消元](../../DiskCovering/N22/Lower/Interior22.lean)、[弧端点估计](../../DiskCovering/N22/Lower/SumPairs22.lean)和[边界消元](../../DiskCovering/N22/Lower/Boundary22.lean)得到相反的不等式。[Impossible22](../../DiskCovering/N22/Lower/Impossible22.lean) 给出矛盾。
-4. [Optimal22](../../DiskCovering/N22/Optimal22.lean) 将上界和三支排除合成 `DiskCover.TwentyTwo.optimal22`。压缩证书在 Lean 展开阶段解码，[枚举树](../../DiskCovering/N22/Certificates/Sieve22.lean)和[投影](../../DiskCovering/N22/Certificates/Trail22.lean)的判定由内核核验。重放无需外部枚举程序。
+[完整证明导读](proof.md)列出三支的角度、投影和能量不等式。对任意 22 个圆心，假定它们以平方半径 $s\le r_{22}^2$ 覆盖单位盘。[Direct22](../../DiskCovering/N22/Direct22.lean) 通过 `prepare`、`dualization`、`extract` 提取原布局的剖分见证。边界允许零长度弧，圆心连线无需给出平面嵌入。[外盘数界](../../DiskCovering/N22/Classification/Reduce22.lean)把边界顶点数 $B$ 限制在 13 至 15 之间。
+
+| 外盘数 | 直接证明 |
+|---|---|
+| [15](../../DiskCovering/N22/Classification/Fifteen22.lean) | 将原点盘以外的六个内盘按方向排序。要补上六个方向间隔，外盘所需的弧长损失超过总预算。 |
+| [13](../../DiskCovering/N22/Classification/Thirteen22.lean) | 投影和与内角估计迫使一外两内的面恰有八张。再选一个至多属于五张面的内点，推出同一个量既大于 43.069 又至多为 43.0553。 |
+| [14](../../DiskCovering/N22/Classification/Fourteen22.lean) | 提取七个内点组成的环，证明七个外支撑沿边界每次恰好前进两步，恢复全部 28 张面。 |
+
+这三步无需生成或遍历候选剖分目录。Lean 仍检查有限指标、角度分段和有理不等式。
+
+在 $B=14$ 时，28 个面见证、22 个圆心和 14 个弧端点组成 64 点网络。112 条杆长均不超过候选值。固定第一个弧端点后，[能量估计](../../DiskCovering/N22/Lower/Margin22.lean)保留了余量 $7000\sum_i u_i^2$，迫使所有端点的角位移为零。[刚性证明](../../DiskCovering/N22/Lower/Rigid22.lean)沿正权杆传播零位移，固定全部 64 个点。因此 $s=r_{22}^2$。
+
+[Unique22](../../DiskCovering/N22/Unique22.lean) 将两组圆心分别换标到同一个参考构型，转角之差给出两组圆心之间的旋转。取其中一组为 `ring22`，便得到 [Statement](../../DiskCovering/N22/Statement.lean) 的 `unique`。这一步从覆盖条件推出七重对称性，竞争布局没有对称性假设。
+
+## 与早期证明的关系
+
+[最初发布的二十二圆证明](https://github.com/matrixfang/disk-covering/tree/1b4bfa01bc69a0e38eebbbcf3b806fbcdf6fef5e/DiskCovering/N22)通过枚举证书排除严格改进。当前版本保留精确构型、半径区间、P87 数据和原公开接口，删除了该案例的搜索树与投影批次。两版均按 `DiskCovering/N22/` 下的 Lean 文件统计，包括案例接口和九位小数构型，不含共享库。
+
+| 版本 | Lean 文件数 | UTF-8 字节数 | 结论 |
+|---|---:|---:|---|
+| [1b4bfa0](https://github.com/matrixfang/disk-covering/commit/1b4bfa01bc69a0e38eebbbcf3b806fbcdf6fef5e) | 117 | 1,349,408 | 最优性 |
+| 直接几何证明 | 93 | 525,378 | 最优性及连续最优布局唯一性 |
+
+[独立依赖审计](../../audits/Direct22.lean)随全仓验证运行。它核对共享库中实际使用的声明，并检查三支直接证明及等号刚性均参与结论。
 
 ## P87 九位小数构型
 
@@ -63,6 +85,7 @@ $$
 python3 scripts/check_p87_22.py
 lake build +DiskCovering.N22.Statement
 lake env lean audits/N22.lean
+lake env lean audits/Direct22.lean
 ```
 
 [全仓验证](../verification.md) · [学术引用及构型来源](../../REFERENCES.md)

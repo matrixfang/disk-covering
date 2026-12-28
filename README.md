@@ -18,19 +18,19 @@ $$
 | --- | --- | --- | --- | --- |
 | [11](docs/n11/README.md) | 0.37998385311983868972 | [隔离根、构型与证明](docs/n11/proof.md) | [global11 / global11_metric](DiskCovering/N11/Statement.lean) | 未完成 |
 | [21](docs/n21/README.md) | 0.26284507240358458065 | [隔离根、构型与证明](docs/n21/proof.md) | [Cover21.global21 / global21_metric](DiskCovering/N21/Statement.lean) | 未完成 |
-| [22](docs/n22/README.md) | 0.25325145983509235808 | [七重对称构型与精确三角式](docs/n22/README.md) | [Cover22.global22 / global22_metric](DiskCovering/N22/Statement.lean) | 未形式化 |
+| [22](docs/n22/README.md) | 0.25325145983509235808 | [七重对称构型、精确值与唯一性](docs/n22/README.md) | [Cover22.global22 / global22_metric](DiskCovering/N22/Statement.lean) | 未形式化 |
 
 <p align="center"><img src="assets/n11/layout.svg" width="360" alt="十一圆构型，外圈九个圆盘，内部两个圆盘"> <img src="assets/n21/layout.svg" width="360" alt="二十一圆构型，外圈十三个圆盘，内部八个圆盘"></p>
 
-三项定理均将最小半径夹在相邻的两个 $10^{-60}$ 的整数倍之间，同时提供初等实坐标形式与基于 [Spec.lean](DiskCovering/Spec.lean) 中 `EuclideanSpace ℝ (Fin 2)` 及 `Metric.closedBall` 的标准度量空间形式（并提供规范命名 `DiskCovering.N11.global`、`DiskCovering.N21.global`、`DiskCovering.N22.global` 及其 `_metric` 版本）。定理允许任意竞争布局，未断言最优布局唯一。二十一圆的[子盘推论](DiskCovering/N21/Transfer.lean)还可用于其他规模的覆盖下界。后续研究方向见[路线图](ROADMAP.md)。
+三项定理均将最小半径夹在相邻的两个 $10^{-60}$ 的整数倍之间，同时提供初等实坐标形式与基于 [Spec.lean](DiskCovering/Spec.lean) 中 `EuclideanSpace ℝ (Fin 2)` 及 `Metric.closedBall` 的标准度量空间形式（并提供规范命名 `DiskCovering.N11.global`、`DiskCovering.N21.global`、`DiskCovering.N22.global` 及其 `_metric` 版本）。所有案例都允许任意竞争布局。二十一圆的[子盘推论](DiskCovering/N21/Transfer.lean)还可用于其他规模的覆盖下界。后续研究方向见[路线图](ROADMAP.md)。
 
-二十二圆有闭式解。令 $c=\cos(\pi/7)$，则 $r_{22}=1/\sqrt{32c^4-8c^2+1}$。[精确值定理](DiskCovering/N22/Statement.lean)还给出了 P87 的最大目标半径。若输入半径最多保留九位小数，最小可行值为 **0.253251460**，见[构型和验证方法](docs/n22/README.md#p87-九位小数构型)。另附 [P87 英文投稿草稿](docs/n22/minmax-arena.md)和[可导入的 JSON](docs/n22/p87-n22-v1.json)。
+**二十二圆的连续最优布局在整体旋转和换标意义下唯一**，见 [unique 与 congruent](DiskCovering/N22/Statement.lean)。令 $c=\cos(\pi/7)$，则 $r_{22}=1/\sqrt{32c^4-8c^2+1}$。[精确值定理](DiskCovering/N22/Statement.lean)还给出了 P87 的最大目标半径。若输入半径最多保留九位小数，最小可行值为 **0.253251460**，见[构型和验证方法](docs/n22/README.md#p87-九位小数构型)。另附 [P87 英文投稿草稿](docs/n22/minmax-arena.md)和[可导入的 JSON](docs/n22/p87-n22-v1.json)。
 
 ## 证明路线
 
-1. [几何与归约](docs/methodology.md)将任意严格改进转化为有限组合问题。
-2. [构型筛选](docs/n11/reduction.md)用面、边和角差约束排除不可能的情形。
-3. [精确构造与下界](docs/n11/proof.md)验证覆盖并排除剩余的严格改进。
+1. [几何与归约](docs/methodology.md)从任意覆盖提取边界弧和三角面的见证。
+2. 十一圆与二十一圆通过[构型筛选](docs/n11/reduction.md)排除分支。[二十二圆](docs/n22/proof.md)直接分析 13、14、15 个外盘的情形，无需枚举剖分。
+3. [精确构造与下界](docs/n11/proof.md)验证覆盖并排除严格改进。二十二圆进一步用[网络刚性](DiskCovering/N22/Lower/Rigid22.lean)确定等号情形。
 4. Lean 逐项检查[证书](docs/n11/certificates.md)，再[审计定理依赖](docs/verification.md)。
 
 ## 重放

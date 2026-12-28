@@ -179,7 +179,7 @@ theorem gap6_0 (t u v : ℝ)
       (by linarith) (by linarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
 theorem gap7_0 (t u v : ℝ)
-    (lo : 0 ≤ ((3:ℝ)*tau + 2*β)+(v-u)) (hi : ((3:ℝ)*tau + 2*β)+(v-u) ≤ 7*0.51271) :
+    (_lo : 0 ≤ ((3:ℝ)*tau + 2*β)+(v-u)) (_hi : ((3:ℝ)*tau + 2*β)+(v-u) ≤ 7*0.51271) :
     (-134572749:ℝ)*(v-u)^2 + 268976325*(radial u+radial v)+(6747986:ℝ)*(turn v-turn u)-1000*(u^2+v^2)
       ≤ 134572749*dist2 (motion t u) (motion (t+((3:ℝ)*tau + 2*β)) v) := by
   have z : Near ((3:ℝ)*tau + 2*β) (-0.998742009393) (0.050143780001) 0.0000000001 :=

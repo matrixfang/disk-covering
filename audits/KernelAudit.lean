@@ -6,7 +6,8 @@ import Lean
 
 1. Verifies by kernel definitional equality that public theorem signatures for n = 11, 21 and 22 (including `global11`,
    `global11_metric`, `Cover21.global21`, `Cover21.global21_metric`, `Cover21.moving21`,
-   `DiskCovering.N22.global_max_disc`, `DiskCovering.N22.exact`, `DiskCovering.feasibleRadiiSq_eq_metric`) have their exact expected mathematical types.
+   `DiskCovering.N22.global_max_disc`, `DiskCovering.N22.exact`, `DiskCovering.N22.unique`, `DiskCovering.N22.congruent`,
+   `DiskCovering.feasibleRadiiSq_eq_metric`) have their exact expected mathematical types.
 2. Walks the complete transitive `ConstantInfo` dependency DAG in the Lean kernel
    `Environment` starting from those public entry points, rejecting:
    - any missing constant,
@@ -190,6 +191,24 @@ example :
 example : IsLeast {k : ℕ | (k : ℝ) / 10^9 ∈ DiskCovering.FeasibleRadiiArena 22} 253251460 :=
   DiskCovering.N22.grid_minimum
 
+example {c z : Fin 22 → ℝ × ℝ}
+    (hc : ∀ p : ℝ × ℝ, p.1^2 + p.2^2 ≤ 1 →
+      ∃ i : Fin 22, (p.1-(c i).1)^2 + (p.2-(c i).2)^2 ≤ candidate^2)
+    (hz : ∀ p : ℝ × ℝ, p.1^2 + p.2^2 ≤ 1 →
+      ∃ i : Fin 22, (p.1-(z i).1)^2 + (p.2-(z i).2)^2 ≤ candidate^2) :
+    ∃ (σ : Equiv.Perm (Fin 22)) (t : ℝ), ∀ i,
+      z (σ i) = ((c i).1*cos t - (c i).2*sin t, (c i).1*sin t + (c i).2*cos t) :=
+  DiskCovering.N22.congruent hc hz
+
+example (c : Fin 22 → ℝ × ℝ) (s : ℝ)
+    (hc : ∀ p : ℝ × ℝ, p.1^2 + p.2^2 ≤ 1 →
+      ∃ i : Fin 22, (p.1-(c i).1)^2 + (p.2-(c i).2)^2 ≤ s)
+    (le : s ≤ candidate^2) :
+    s = candidate^2 ∧ ∃ (σ : Equiv.Perm (Fin 22)) (t : ℝ), ∀ i,
+      c (σ i) = ((ring22 i).1*cos t - (ring22 i).2*sin t,
+                 (ring22 i).1*sin t + (ring22 i).2*cos t) :=
+  DiskCovering.N22.unique c s hc le
+
 end Check22
 
 end SignatureFreeze
@@ -197,9 +216,13 @@ end SignatureFreeze
 section KernelDAG
 open Lean Elab Command
 
-private def isProjectDecl (n : Name) : Bool :=
+private def isProjectDecl (env : Environment) (n : Name) : Bool :=
+  -- Private helpers have mangled names. Check their defining modules too.
+  let localModule := match env.getModuleIdxFor? n with
+    | some i => (env.header.moduleNames[i.toNat]!).getRoot == `DiskCovering
+    | none => false
   let root := n.getRoot.toString
-  root == "DiskCovering" || root == "DiskCover" || root == "Cover21" ||
+  localModule || root == "DiskCovering" || root == "DiskCover" || root == "Cover21" ||
   root == "Cover22" || root == "C22" || root == "Disk8" ||
   root == "Cover11" || root == "B12Forest" || root == "B13Forest" ||
   root == "B14Forest" || n == ``global11 || n == ``global11_metric ||
@@ -254,6 +277,8 @@ private def allowedAxioms : List Name :=
     ``DiskCovering.N22.global_arena,
     ``DiskCovering.N22.global_max_disc,
     ``DiskCovering.N22.exact,
+    ``DiskCovering.N22.unique,
+    ``DiskCovering.N22.congruent,
     ``DiskCover.TwentyTwo.explicit22,
     ``DiskCover.TwentyTwo.global22,
     ``Cover21.exact_bound,
@@ -278,7 +303,7 @@ private def allowedAxioms : List Name :=
       | throwError "Kernel audit FAILED: missing constant `{curr}`"
     if info.isUnsafe then
       throwError "Kernel audit FAILED: unsafe declaration `{curr}` reachable"
-    if isProjectDecl curr then
+    if isProjectDecl env curr then
       projectCount := projectCount + 1
       if Lean.isExtern env curr then
         throwError "Kernel audit FAILED: @[extern] declaration `{curr}` reachable"
@@ -291,7 +316,7 @@ private def allowedAxioms : List Name :=
       if !allowedAxioms.contains v.name then
         throwError "Kernel audit FAILED: disallowed axiom `{v.name}`"
     | .opaqueInfo v =>
-      if isProjectDecl v.name then
+      if isProjectDecl env v.name then
         throwError "Kernel audit FAILED: project opaque declaration `{v.name}`"
     | _ => pure ()
     for c in info.type.getUsedConstants do

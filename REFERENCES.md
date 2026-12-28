@@ -46,7 +46,7 @@ $$
 
 十一圆和二十一圆当前版本沿用已建立的方程组和证明结构，从 MinMax Arena 的输入重新计算数值解。复算不读取 Ma 的数据文件，Lean 不导入其库，也不假设其最优性定理。复现相同的根不构成独立发现原构型的主张。
 
-二十二圆已有 Ma 的 [`DiskCovering.N22.optimalRadius_22`](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N22/Completion.lean)。研究剩余构型时也参考了其[标量排除方法](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N22/Lower/Residual/ActualScalarExclusion.lean#L218)。本仓库用[精确扇区覆盖](DiskCovering/N22/Upper/Exact22.lean)和[能量不等式](DiskCovering/N22/Lower/Last22.lean)完成验证，不导入上游定理或坐标文件。
+二十二圆已有 Ma 的 [`DiskCovering.N22.optimalRadius_22`](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N22/Completion.lean)。研究剩余构型时也参考了其[标量排除方法](https://github.com/TonyMaYiXuan/disk-covering-lean/blob/88645cdcbf05f58dde6e8ec48b9a3a8817c8769d/DiskCovering/N22/Lower/Residual/ActualScalarExclusion.lean#L218)。本仓库用[精确扇区覆盖](DiskCovering/N22/Upper/Exact22.lean)、[直接几何归约](docs/n22/proof.md)和[等号刚性](DiskCovering/N22/Lower/Rigid22.lean)证明最优性和唯一性，不导入上游定理或坐标文件。
 
 ## 二十一圆证书版本
 

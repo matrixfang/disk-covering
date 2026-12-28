@@ -1,136 +1,85 @@
-import DiskCovering.N22.Classification.Split13
-import DiskCovering.N22.Classification.Screen22
+import DiskCovering.N22.Classification.Cuts15
 
-namespace DiskCover.TwentyTwo.Tree13
-open Plantri Plantri.FixedRim TwentyOne Real Frontier
-abbrev Site := Fin 22
-abbrev Faces := List (Face 22)
-abbrev rim := cycle 22 13
-variable {g : Mesh 22} {z : Layout 22} {s : ℝ} {u : ℕ → Site} {θ : ℕ → ℝ}
-variable {L : Faces} {σ : Equiv.Perm Site}
+namespace DiskCover.TwentyTwo.Polar
+open Real
+set_option maxHeartbeats 4000000
 
-structure Good (g : Mesh 22) (z : Layout 22) (s : ℝ) (u : ℕ → Site) (θ : ℕ → ℝ) : Prop where
-  surface : Surface g
-  boundary : g.b = rim.toFinset
-  poolOK : g.f ⊆ pool (permitted 22 13 10)
-  seq : Aligned13 rim u
-  arcs : Arcs z s 13 u θ
-  lap : θ 13 = θ 0 + 2*π
-  hit : Witness g z s
-  small : s < cutoff
-  origin : ∃ v, d (0,0) (z v) ≤ s
-  mark : first 13 g.f
-  safe : avoids 13 g u
+theorem halfStep {d w t r x : ℝ} (lo : 2.948 ≤ d) (rim : Hit 3.948 d w)
+    (hw : w ≤ π) (ht : d-1 ≤ t) (hr : 0 ≤ r) (hit : Hit t r x) (hx : x ≤ π) :
+    x + w ≤ 1068000*U := by
+  have hd : 0 ≤ d := by linarith
+  by_cases h : d ≤ 3.05914
+  · have a := boundRim rim (by norm_num) hd h hw (by have := up; positivity)
+      (cosBound 210006 991307137 (by decide +kernel)) (by norm_num)
+    have b := boundAny hit hr (show 1.94800 ≤ t by linarith) hx (by have := up; positivity)
+      (cosBound 857994 858174380 (by decide +kernel)) (by norm_num)
+    norm_num only [Int.cast_ofNat] at a b
+    linarith only [a,b,up]
+  by_cases h : d ≤ 3.13028
+  · have a := boundRim rim (by norm_num) hd h hw (by have := up; positivity)
+      (cosBound 260913 986592486 (by decide +kernel)) (by norm_num)
+    have b := boundAny hit hr (show 2.05914 ≤ t by linarith) hx (by have := up; positivity)
+      (cosBound 807087 874152803 (by decide +kernel)) (by norm_num)
+    norm_num only [Int.cast_ofNat] at a b
+    linarith only [a,b,up]
+  by_cases h : d ≤ 3.18448
+  · have a := boundRim rim (by norm_num) hd h hw (by have := up; positivity)
+      (cosBound 290291 983412058 (by decide +kernel)) (by norm_num)
+    have b := boundAny hit hr (show 2.13028 ≤ t by linarith) hx (by have := up; positivity)
+      (cosBound 777709 882967881 (by decide +kernel)) (by norm_num)
+    norm_num only [Int.cast_ofNat] at a b
+    linarith only [a,b,up]
+  by_cases h : d ≤ 3.23116
+  · have a := boundRim rim (by norm_num) hd h hw (by have := up; positivity)
+      (cosBound 311212 980942842 (by decide +kernel)) (by norm_num)
+    have b := boundAny hit hr (show 2.18448 ≤ t by linarith) hx (by have := up; positivity)
+      (cosBound 756788 889062146 (by decide +kernel)) (by norm_num)
+    norm_num only [Int.cast_ofNat] at a b
+    linarith only [a,b,up]
+  by_cases h : d ≤ 3.27594
+  · have a := boundRim rim (by norm_num) hd h hw (by have := up; positivity)
+      (cosBound 328310 978798951 (by decide +kernel)) (by norm_num)
+    have b := boundAny hit hr (show 2.23116 ≤ t by linarith) hx (by have := up; positivity)
+      (cosBound 739690 893928744 (by decide +kernel)) (by norm_num)
+    norm_num only [Int.cast_ofNat] at a b
+    linarith only [a,b,up]
+  by_cases h : d ≤ 3.32390
+  · have a := boundRim rim (by norm_num) hd h hw (by have := up; positivity)
+      (cosBound 343972 976735980 (by decide +kernel)) (by norm_num)
+    have b := boundAny hit hr (show 2.27594 ≤ t by linarith) hx (by have := up; positivity)
+      (cosBound 724028 898296092 (by decide +kernel)) (by norm_num)
+    norm_num only [Int.cast_ofNat] at a b
+    linarith only [a,b,up]
+  by_cases h : d ≤ 3.38255
+  · have a := boundRim rim (by norm_num) hd h hw (by have := up; positivity)
+      (cosBound 359999 974527015 (by decide +kernel)) (by norm_num)
+    have b := boundAny hit hr (show 2.32390 ≤ t by linarith) hx (by have := up; positivity)
+      (cosBound 708001 902675162 (by decide +kernel)) (by norm_num)
+    norm_num only [Int.cast_ofNat] at a b
+    linarith only [a,b,up]
+  by_cases h : d ≤ 3.47010
+  · have a := boundRim rim (by norm_num) hd h hw (by have := up; positivity)
+      (cosBound 378624 971835840 (by decide +kernel)) (by norm_num)
+    have b := boundAny hit hr (show 2.38255 ≤ t by linarith) hx (by have := up; positivity)
+      (cosBound 689376 907649060 (by decide +kernel)) (by norm_num)
+    norm_num only [Int.cast_ofNat] at a b
+    linarith only [a,b,up]
+  by_cases h : d ≤ 3.50000
+  · have a := boundRim rim (by norm_num) hd h hw (by have := up; positivity)
+      (cosBound 404612 967858442 (by decide +kernel)) (by norm_num)
+    have b := boundAny hit hr (show 2.47010 ≤ t by linarith) hx (by have := up; positivity)
+      (cosBound 663388 914381417 (by decide +kernel)) (by norm_num)
+    norm_num only [Int.cast_ofNat] at a b
+    linarith only [a,b,up]
+  have b := boundAny hit hr (show 2.5 ≤ t by linarith) hx (by have := up; positivity)
+    (cosBound 660000 915241174 (by decide +kernel)) (by norm_num)
+  norm_num only [Int.cast_ofNat] at b
+  linarith only [b,rimWidth hd rim hw,up]
 
-def fixes (σ : Equiv.Perm Site) := ∀ e ∈ rim, σ e.1=e.1 ∧ σ e.2=e.2
-theorem owner (a : Good g z s u θ) (r : fixes σ) {i : Site} (h : i.val < 13) :
-    σ i = u i.val := by
-  obtain ⟨b,e,m,l⟩ := a.seq _ h
-  have q : e.1=i := l.trans (Fin.ext b)
-  exact (congrArg σ q.symm).trans ((r _ m).1.trans l)
+theorem shadow {d r x : ℝ} (lo : 2.948 ≤ d) (hr : 0 ≤ r)
+    (h : Hit (d/2) (r/2) x) (hx : x ≤ π) : x ≤ 1200000*U := by
+  have a := boundAny h (by positivity) (show 1.474 ≤ d/2 by linarith)
+    hx (by have := up; positivity) (cosBound 1200000 728968629 (by decide +kernel)) (by norm_num)
+  simpa only [Int.cast_ofNat] using a
 
-theorem fixed13 (a : Good g z s u θ) (τ : Equiv.Perm Site) (r : fixes τ)
-    (i : Site) (h : i.val < 13) : τ i=i :=
-  (owner a r h).trans (Fin.ext (a.seq _ h).1)
-
-structure Bridge where
-  i : Site
-  j : Site
-  v : Site
-  x : ℕ
-  y : ℕ
-
-def links (L : Faces) (b : Bridge) :=
-  decide (b.i.val < 13 ∧ b.j.val < 13) && linkAt L b.x b.i b.v && linkAt L b.y b.j b.v
-
-theorem linked (a : Good g z s u θ) (r : fixes σ) (ok : ∀ f ∈ L.toFinset, seen g σ f)
-    {b : Bridge} (h : links L b) :
-    b.i.val < 13 ∧ b.j.val < 13 ∧ edge g (u b.i.val) (σ b.v) ∧ edge g (u b.j.val) (σ b.v) := by
-  simp only [links,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨⟨⟨i,j⟩,x⟩,y⟩ := h
-  exact ⟨i,j,owner a r i ▸ edge_at ok x,owner a r j ▸ edge_at ok y⟩
-
-def wide (L : Faces) (b : Bridge) :=
-  links L b && decide (b.i.val < b.j.val ∧ 3 < min (b.j.val-b.i.val) (13-(b.j.val-b.i.val)))
-
-theorem wide_ok (a : Good g z s u θ) {b : Bridge} (h : wide L b) :
-    ¬ embeds g rim L.toFinset := by
-  rintro ⟨σ,r,ok⟩
-  simp only [wide,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨_,j,e,f⟩ := linked a r ok h.1
-  have q : edge g (σ b.v) (u b.j.val) := by
-    obtain ⟨x,m,t,v⟩ := f
-    exact ⟨x,m,v,t⟩
-  have lt := a.small.trans_le (show cutoff ≤ limit by norm_num [cutoff,limit])
-  have := shared lt a.hit a.arcs a.lap h.2.1 j e q (by decide)
-  omega
-
-def win (L : Faces) (b : Bridge) := links L b && decide (b.j.val = (b.i.val+3)%13)
-theorem win_ok (a : Good g z s u θ) (r : fixes σ) (ok : ∀ f ∈ L.toFinset, seen g σ f)
-    {b : Bridge} (h : win L b) : b.i.val < 13 ∧ Window g u b.i.val := by
-  simp only [win,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨i,_,x,y⟩ := linked a r ok h.1
-  exact ⟨i,_,x,by rw [← h.2]; exact y⟩
-
-def separate (L : Faces) (b c : Bridge) (k : ℕ) :=
-  win L b && win L c && decide (4 ≤ k ∧ k ≤ 9 ∧ c.i.val = (b.i.val+k)%13)
-theorem separate_ok (a : Good g z s u θ) {b c : Bridge} {k : ℕ} (h : separate L b c k) :
-    ¬ embeds g rim L.toFinset := by
-  rintro ⟨σ,r,ok⟩
-  simp only [separate,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨⟨x,y⟩,lo,up,e⟩ := h
-  obtain ⟨i,t⟩ := win_ok a r ok x
-  have m := (win_ok a r ok y).2
-  rw [e] at m
-  exact twoWindows a.hit a.small a.arcs a.lap i lo up t m
-
-inductive RejectOrigin
-  | pair (b : Bridge)
-  | apart (b : Bridge) (i : Site) (x k : ℕ)
-
-def veto (L : Faces) (v : Site) : RejectOrigin → Bool
-  | .pair b => links L b && decide (b.v = v ∧ b.i.val < b.j.val)
-  | .apart b i x k => win L b && linkAt L x i v &&
-      decide (4 ≤ k ∧ k < 13 ∧ i.val = (b.i.val+k)%13)
-
-theorem veto_ok (a : Good g z s u θ) (r : fixes σ) (ok : ∀ f ∈ L.toFinset, seen g σ f)
-    {v : Site} (o : d (0,0) (z (σ v)) ≤ s) {t : RejectOrigin} (h : veto L v t) : False := by
-  cases t with
-  | pair b =>
-    simp only [veto,Bool.and_eq_true,decide_eq_true_eq] at h
-    obtain ⟨_,j,e,f⟩ := linked a r ok h.1
-    rw [h.2.1] at e f
-    exact originUnique13 a.hit a.small a.arcs a.lap o h.2.2 j e f
-  | apart b i x k =>
-    simp only [veto,Bool.and_eq_true,decide_eq_true_eq] at h
-    obtain ⟨⟨t,m⟩,lo,up,e⟩ := h
-    obtain ⟨i',q⟩ := win_ok a r ok t
-    have v' := edge_at ok m
-    rw [owner a r (show i.val < 13 by omega),e] at v'
-    exact originWindow a.hit a.small a.arcs a.lap i' lo up q o v'
-
-def allVeto (L : Faces) (ts : List RejectOrigin) :=
-  (List.finRange 22).all fun v => decide (v.val < 13) ||
-    ((ts[v.val-13]?).any (veto L v))
-theorem allVeto_ok (a : Good g z s u θ) {ts : List RejectOrigin} (h : allVeto L ts) :
-    ¬ embeds g rim L.toFinset := by
-  rintro ⟨σ,r,ok⟩
-  obtain ⟨x,c⟩ := a.origin
-  obtain ⟨v,rfl⟩ := σ.surjective x
-  have q := List.all_eq_true.mp h v (by simp)
-  by_cases p : v.val < 13
-  · rw [owner a r p] at c
-    obtain ⟨ord,hit⟩ := a.arcs v.val p
-    have k := diameter_sq (hit _ ⟨le_rfl,ord⟩) c
-    have t := onCircle (θ v.val)
-    simp only [d,sub_zero] at k
-    unfold sq at t
-    have l := a.small
-    unfold cutoff at l
-    linarith
-  simp only [decide_eq_false p,Bool.false_or] at q
-  cases e : ts[v.val-13]? with
-  | none => simp [e] at q
-  | some t => exact veto_ok a r ok c (t:=t) (by simpa [e] using q)
-
-end DiskCover.TwentyTwo.Tree13
+end DiskCover.TwentyTwo.Polar

@@ -23,19 +23,5 @@ theorem slackEnergy (u : ℕ → ℝ) :
   unfold slack rem0 rem1 rem2 rem3 rem4 rem5 rem6 rem7 rem8 rem9 rem10 rem11 rem12 totalRad shiftSq
   ring
 
-theorem capEnergy (t : ℝ) (u : ℕ → ℝ) (a : Window t u) (h : u 0=0) :
-    (10:ℝ)^10*load*totalRad u ≤ cost (fun i => motion (phase t i) (u i)) := by
-  have main : budget u + slack u ≤ cost (fun i => motion (phase t i) (u i)) := by
-    unfold budget slack cost
-    linear_combination row0 t u a + row1 t u a + row2 t u a + row3 t u a + row4 t u a + row5 t u a + row6 t u a + row7 t u a + row8 t u a + row9 t u a + row10 t u a + row11 t u a + row12 t u a
-  rw [quadEnergy u h,slackEnergy] at main
-  have sq : 0 ≤ shiftSq u := by unfold shiftSq; positivity
-  have rad : 0 ≤ totalRad u := by
-    unfold totalRad
-    exact add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg ((radialBound (u 0)).1) (radialBound (u 1)).1) (radialBound (u 2)).1) (radialBound (u 3)).1) (radialBound (u 4)).1) (radialBound (u 5)).1) (radialBound (u 6)).1) (radialBound (u 7)).1) (radialBound (u 8)).1) (radialBound (u 9)).1) (radialBound (u 10)).1) (radialBound (u 11)).1) (radialBound (u 12)).1) (radialBound (u 13)).1
-  have le : (10:ℝ)^10*load ≤ 3840429441 := by
-    unfold load b
-    linarith [aRange.2,a2Range.1]
-  linarith only [main,sq,mul_le_mul_of_nonneg_right le rad,BoundaryNonneg u]
 end
 end DiskCover.TwentyTwo.Stress
