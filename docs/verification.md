@@ -42,6 +42,8 @@ lake exe cache get
 
 3. [KernelAudit.lean](../audits/KernelAudit.lean) 用 Lean 的 `example` 核对主要公开定理的类型，包括 `DiskCovering.N22.exact`、`unique`、`congruent` 和 `grid_minimum`。随后遍历各案例公开入口及推论的传递依赖，检查 `unsafe`、项目中的 `opaque` 及外部实现替换。公理只允许 `propext`、`Classical.choice`、`Quot.sound`，排除 `sorryAx`、`Lean.ofReduceBool` 和 `Lean.trustCompiler`。
 
+[证明版本 226875d](https://github.com/matrixfang/disk-covering/tree/226875d1996be7dd32088246b107d7f32a729864) 的二十二圆独立审计遍历了 133 个项目模块中的 3,076 个声明。全仓内核审计遍历了 64,900 个常量，其中 30,792 个来自项目。前者跟踪二十二圆公开结论的项目依赖，后者从全部案例入口出发并计入外部库。模块导入数与证明项实际引用的模块数可以不同。
+
 请同时阅读 [Spec.lean](../DiskCovering/Spec.lean) 和各案例的 `Statement.lean`。所有案例都允许任意平面圆心，要求半径非负并覆盖整个闭单位盘。布局唯一性只针对二十二圆的连续最优值。三例均未形式化最小多项式。
 
 ## 单独复核十一圆

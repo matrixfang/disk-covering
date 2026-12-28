@@ -75,15 +75,15 @@ Gunnar Brinkmann, Heidi Van den Camp and Brendan McKay, [*plantri* 5.8](https://
 
 建议在论文或研究报告中注明实际使用的 Git 提交及定理名。[CITATION.cff](CITATION.cff) 提供软件引用元数据。以下示例指向收录三个案例且通过 Lean 审计的证明版本。引用其他版本时，请将提交号、链接和年份换成相应版本的信息。
 
-> matrixfang (2026). *Disk Covering — 单位圆盘最优覆盖的 Lean 证明* [Lean 4 软件与形式化证明]. GitHub, [1b4bfa0](https://github.com/matrixfang/disk-covering/tree/1b4bfa01bc69a0e38eebbbcf3b806fbcdf6fef5e). 定理 [global11](DiskCovering/N11/Statement.lean)、[Cover21.global21](DiskCovering/N21/Statement.lean) 与 [Cover22.global22](DiskCovering/N22/Statement.lean)。
+> matrixfang (2026). *Disk Covering — 单位圆盘最优覆盖的 Lean 证明* [Lean 4 软件与形式化证明]. GitHub, [226875d](https://github.com/matrixfang/disk-covering/tree/226875d1996be7dd32088246b107d7f32a729864). 定理 [global11](DiskCovering/N11/Statement.lean)、[Cover21.global21](DiskCovering/N21/Statement.lean)、[Cover22.global22](DiskCovering/N22/Statement.lean) 与 [DiskCovering.N22.unique](DiskCovering/N22/Statement.lean)。
 
 ```bibtex
 @misc{matrixfang2026diskcovering,
   author = {{matrixfang}},
   title  = {{Disk Covering} — 单位圆盘最优覆盖的 {Lean} 证明},
   year   = {2026},
-  url    = {https://github.com/matrixfang/disk-covering/tree/1b4bfa01bc69a0e38eebbbcf3b806fbcdf6fef5e},
-  note   = {Lean 4, commit 1b4bfa0, theorems global11, Cover21.global21 and Cover22.global22}
+  url    = {https://github.com/matrixfang/disk-covering/tree/226875d1996be7dd32088246b107d7f32a729864},
+  note   = {Lean 4, commit 226875d, theorems global11, Cover21.global21, Cover22.global22 and DiskCovering.N22.unique}
 }
 ```
 
