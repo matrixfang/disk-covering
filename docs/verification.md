@@ -2,7 +2,7 @@
 
 ## 从干净的克隆开始
 
-需要 Git、elan、POSIX shell、awk 和 mktemp。使用 [lean-toolchain](../lean-toolchain) 指定的 Lean 4.36.0 和 [lake-manifest.json](../lake-manifest.json) 锁定的 Mathlib 与传递依赖。首次获取工具链、源码和 Mathlib 缓存需要网络。进入仓库根目录后运行
+需要 Python 3.9+、Git、elan、POSIX shell、awk 和 mktemp。使用 [lean-toolchain](../lean-toolchain) 指定的 Lean 4.36.0 和 [lake-manifest.json](../lake-manifest.json) 锁定的 Mathlib 与传递依赖。首次获取工具链、源码和 Mathlib 缓存需要网络。进入仓库根目录后运行
 
 ```sh
 lake exe cache get
@@ -11,7 +11,11 @@ lake exe cache get
 
 缓存用于外部依赖。所有本地证明和证书都以 Lean 源文件提供。要测试从零构建，请在新的克隆中运行以上命令。有内存压力时可用 `LEAN_NUM_THREADS=4 ./scripts/verify.sh` 限制并发。
 
-若要另外复算两个 Newton 根，参见[从竞技场数据重建候选](arena.md)。Lean 重放无需执行 Python。
+若要另外复算两个 Newton 根，参见[从竞技场数据重建候选](arena.md)。二十三圆的编译调度仅使用 Python 标准库。
+
+## 二十三圆的独立编译
+
+[verify.sh](../scripts/verify.sh) 在其余三个案例审计结束后运行 [verify23.py](../scripts/verify23.py)。单独复验见[二十三圆](n23/README.md)。该步骤检查 585 个本地证明模块与一个公开入口，并单独导入共享的 Spec。它对 Optimal23 和 Statement 分别运行 leanchecker，再核对 [13 项公理报告](../audits/N23.lean)。下文的统一入口统计和 KernelAudit 仅涵盖原三个案例。
 
 ## 验证了什么
 

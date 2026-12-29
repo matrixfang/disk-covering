@@ -12,7 +12,7 @@ repository-code: "https://github.com/matrixfang/disk-covering"
 license: MIT
 abstract: >-
   Lean 4 proofs of optimal coverings of the closed unit disk by congruent
-  closed disks for n = 11, 21 and 22. For n = 22 a direct geometric proof
+  closed disks for n = 11, 21, 22 and 23. For n = 22 a direct geometric proof
   also establishes uniqueness up to rotation and permutation of the centers.
   Original research text, figures
   and data are licensed separately under CC BY 4.0. Third-party credits and

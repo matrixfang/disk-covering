@@ -19,10 +19,11 @@ $$
 | [11](docs/n11/README.md) | 0.37998385311983868972 | [隔离根、构型与证明](docs/n11/proof.md) | [global11 / global11_metric](DiskCovering/N11/Statement.lean) | 未完成 |
 | [21](docs/n21/README.md) | 0.26284507240358458065 | [隔离根、构型与证明](docs/n21/proof.md) | [Cover21.global21 / global21_metric](DiskCovering/N21/Statement.lean) | 未完成 |
 | [22](docs/n22/README.md) | 0.25325145983509235808 | [七重对称构型、精确值与唯一性](docs/n22/README.md) | [Cover22.global22 / global22_metric](DiskCovering/N22/Statement.lean) | 未形式化 |
+| [23](docs/n23/README.md) | 0.24995377658605018325 | [隔离根、组合排除与修正能量](docs/n23/proof.md) | [DiskCovering.N23.global / global_metric](N23/Statement.lean) | 未完成 |
 
 <p align="center"><img src="assets/n11/layout.svg" width="360" alt="十一圆构型，外圈九个圆盘，内部两个圆盘"> <img src="assets/n21/layout.svg" width="360" alt="二十一圆构型，外圈十三个圆盘，内部八个圆盘"></p>
 
-三项定理均将最小半径夹在相邻的两个 $10^{-60}$ 的整数倍之间，同时提供初等实坐标形式与基于 [Spec.lean](DiskCovering/Spec.lean) 中 `EuclideanSpace ℝ (Fin 2)` 及 `Metric.closedBall` 的标准度量空间形式（并提供规范命名 `DiskCovering.N11.global`、`DiskCovering.N21.global`、`DiskCovering.N22.global` 及其 `_metric` 版本）。所有案例都允许任意竞争布局。二十一圆的[子盘推论](DiskCovering/N21/Transfer.lean)还可用于其他规模的覆盖下界。后续研究方向见[路线图](ROADMAP.md)。
+四项定理均将最小半径夹在相邻的两个 $10^{-60}$ 的整数倍之间，同时提供初等实坐标形式与基于 [Spec.lean](DiskCovering/Spec.lean) 中 `EuclideanSpace ℝ (Fin 2)` 及 `Metric.closedBall` 的标准度量空间形式（并提供规范命名 `DiskCovering.N11.global`、`DiskCovering.N21.global`、`DiskCovering.N22.global`、`DiskCovering.N23.global` 及其 `_metric` 版本）。所有案例都允许任意竞争布局。二十一圆的[子盘推论](DiskCovering/N21/Transfer.lean)还可用于其他规模的覆盖下界。后续研究方向见[路线图](ROADMAP.md)。
 
 **二十二圆的连续最优布局在整体旋转和换标意义下唯一**，见 [unique 与 congruent](DiskCovering/N22/Statement.lean)。令 $c=\cos(\pi/7)$，则 $r_{22}=1/\sqrt{32c^4-8c^2+1}$。[精确值定理](DiskCovering/N22/Statement.lean)还给出了 P87 的最大目标半径。若输入半径最多保留九位小数，最小可行值为 **0.253251460**，见[构型和验证方法](docs/n22/README.md#p87-九位小数构型)。另附 [P87 英文投稿草稿](docs/n22/minmax-arena.md)和[可导入的 JSON](docs/n22/p87-n22-v1.json)。
 
@@ -35,14 +36,14 @@ $$
 
 ## 重放
 
-安装 elan 和 Git 后，在仓库根目录运行
+安装 elan、Python 3.9+ 和 Git 后，在仓库根目录运行
 
 ```sh
 lake exe cache get
 ./scripts/verify.sh
 ```
 
-[统一入口](DiskCovering.lean)导入已完成的案例。验证所需的证书已随源码提交，无需 Python、plantri 或数值求解器。详见[验证指南](docs/verification.md)。
+[统一入口](DiskCovering.lean)导入十一、二十一、二十二圆。[二十三圆](docs/n23/README.md)独立编译，共用标准题面。Python 标准库负责调度二十三圆的 Lean 编译和审计。证书均为 Lean 源码，无需 plantri 或数值求解器。详见[验证指南](docs/verification.md)。
 
 ## 相关工作与平台
 

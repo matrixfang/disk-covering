@@ -22,3 +22,6 @@ lake env lean audits/Direct22.lean
 
 # Run independent kernel ConstantInfo-DAG and theorem-signature audit.
 lake env lean audits/KernelAudit.lean
+
+# Separate environment for the independent 23-disc proof.
+lake env python3 scripts/verify23.py
