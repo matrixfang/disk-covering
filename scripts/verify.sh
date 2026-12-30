@@ -25,3 +25,6 @@ lake env lean audits/KernelAudit.lean
 
 # Separate environment for the independent 23-disc proof.
 lake env python3 scripts/verify23.py
+
+# Restore the compact 24-disc certificates and verify their isolated closure.
+python3 -B scripts/verify24.py

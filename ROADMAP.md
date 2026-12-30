@@ -2,7 +2,7 @@
 
 ## 当前成果
 
-[十一圆](docs/n11/README.md)、[二十一圆](docs/n21/README.md)和[二十二圆](docs/n22/README.md)均已给出精确构型、闭盘覆盖和全局最优性证明。前两例证明了隔离盒中的方程组解唯一。[二十二圆的直接证明](docs/n22/proof.md)给出最优半径的精确三角式，并证明所有连续最优布局仅相差整体旋转和换标。P87 九位小数输入的最小半径也已验证。[二十三圆](docs/n23/README.md)已用 234 元方程组、组合排除和修正能量证明精确最优半径。十一、二十一、二十三圆的最优布局唯一性仍需单独论证。
+[十一圆](docs/n11/README.md)、[二十一圆](docs/n21/README.md)和[二十二圆](docs/n22/README.md)均已给出精确构型、闭盘覆盖和全局最优性证明。前两例证明了隔离盒中的方程组解唯一。[二十二圆的直接证明](docs/n22/proof.md)给出最优半径的精确三角式，并证明所有连续最优布局仅相差整体旋转和换标。P87 九位小数输入的最小半径也已验证。[二十三圆](docs/n23/README.md)已用 234 元方程组、组合排除和修正能量证明精确最优半径。[二十四圆](docs/n24/README.md)以 219 元方程组确定最优半径，用弧长限制和整面排除缩小组合搜索树。十一、二十一、二十三、二十四圆的定理均未断言最优布局唯一。
 
 ## 后续方向
 
@@ -15,6 +15,6 @@
 ## 新增案例
 
 1. 在 `DiskCovering/N<n>/` 中按需要建立 `Classification`、`Exact`、`Upper` 和 `Lower`。从[共享框架](docs/methodology.md)导入几何与证明工具。
-2. 在 `Optimal.lean` 合并上下界，在 `Statement.lean` 展开圆心、闭盘与半径的量词。把案例入口加入 [DiskCovering.lean](DiskCovering.lean)。
+2. 在 `Optimal.lean` 合并上下界，在 `Statement.lean` 展开圆心、闭盘与半径的量词。共用命名空间的案例可加入 [DiskCovering.lean](DiskCovering.lean)。若基础声明重名，可参照二十三、二十四圆独立编译并导入标准题面。
 3. 在 [audits](audits/) 增加相应定理清单，并在[验证脚本](scripts/verify.sh)中注册。检查完整导入链和公理依赖。
 4. 补充案例文档、构型图和[引用](REFERENCES.md)。空目录构建和审计通过后，更新[首页结果表](README.md)。
